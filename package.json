@@ -1,0 +1,29 @@
+{
+  "name": "g2-assistant",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Voice Q&A with Claude and photo translation for Even Realities G2 glasses",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "test": "vitest run",
+    "check": "tsc",
+    "sim": "evenhub-simulator http://localhost:5173/ --automation-port 9898",
+    "sim:mock": "evenhub-simulator \"http://localhost:5173/?mock\" --automation-port 9898",
+    "qr": "evenhub qr --port 5173",
+    "pack": "npm run build && evenhub pack app.json dist -o g2-assistant.ehpk"
+  },
+  "devDependencies": {
+    "@evenrealities/evenhub-cli": "^0.2.0",
+    "@evenrealities/evenhub-simulator": "^0.9.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.6",
+    "vitest": "^5.1.0"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.6.0",
+    "@evenrealities/even_hub_sdk": "^0.0.16",
+    "@evenrealities/pretext": "^0.1.4"
+  }
+}

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>G2 Assistant</title>
+    <style>
+      :root {
+        --bg: #f6f6f4;
+        --card: #ffffff;
+        --text: #1b1b1a;
+        --muted: #62625e;
+        --border: #dcdcd6;
+        --accent: #1f6f50;
+        --glass-bg: #0c0f0d;
+        --glass-text: #5cf08f;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #121312;
+          --card: #1b1c1b;
+          --text: #ececea;
+          --muted: #a2a29c;
+          --border: #343532;
+          --accent: #5fd39a;
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font: 16px/1.45 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      }
+      main { max-width: 640px; margin: 0 auto; padding: 16px; }
+      h1 { font-size: 1.4rem; margin: 4px 0 2px; }
+      h2 { font-size: 1.05rem; margin: 24px 0 8px; }
+      #status { color: var(--muted); margin: 0 0 12px; }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 14px;
+      }
+      #preview {
+        margin: 0;
+        background: var(--glass-bg);
+        color: var(--glass-text);
+        border-radius: 10px;
+        padding: 10px 12px;
+        min-height: 8.5em;
+        white-space: pre-wrap;
+        word-break: break-word;
+        font: 14px/1.35 ui-monospace, 'Cascadia Mono', Menlo, monospace;
+      }
+      ul.help { margin: 0; padding-left: 20px; }
+      ul.help li { margin: 4px 0; }
+      label { display: block; font-weight: 600; margin: 12px 0 4px; }
+      label small { font-weight: 400; color: var(--muted); }
+      input,
+      select {
+        width: 100%;
+        padding: 10px;
+        font: inherit;
+        color: var(--text);
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+      }
+      .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; align-items: center; }
+      button {
+        font: inherit;
+        font-weight: 600;
+        padding: 10px 16px;
+        border-radius: 8px;
+        border: 1px solid var(--accent);
+        background: var(--accent);
+        color: var(--card);
+        cursor: pointer;
+      }
+      button.secondary { background: transparent; color: var(--accent); }
+      #saveStatus { color: var(--muted); }
+      #log { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+      #log li { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+      #log .q { font-weight: 600; }
+      #log .a { white-space: pre-wrap; margin-top: 4px; }
+      #log time { display: block; color: var(--muted); font-size: 0.8rem; margin-top: 4px; }
+      #log li.error .q { color: #c2410c; }
+      #empty { color: var(--muted); }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>G2 Assistant</h1>
+      <p id="status">Connecting to the glasses...</p>
+
+      <h2>On the glasses now</h2>
+      <pre id="preview"></pre>
+
+      <h2>How to use</h2>
+      <div class="card">
+        <ul class="help">
+          <li><strong>Ask:</strong> hold the ring (or a temple), speak, let go. Or tap once to start and tap again to send.</li>
+          <li><strong>Long answers:</strong> swipe down for the next page, up to go back.</li>
+          <li><strong>Follow-ups</strong> remember the conversation. Use <em>New chat</em> in the glasses menu to start over.</li>
+          <li><strong>Translate a sign or menu:</strong> glasses menu, then <em>Translate photo</em>. Take the photo on your phone and read the English on the glasses.</li>
+        </ul>
+      </div>
+
+      <h2>Settings</h2>
+      <form id="settings" class="card" autocomplete="off">
+        <label for="anthropicKey">Claude API key <small>(console.anthropic.com)</small></label>
+        <input id="anthropicKey" name="anthropicKey" type="password" placeholder="sk-ant-..." spellcheck="false" />
+
+        <label for="sttProvider">Speech-to-text <small>(turns the glasses mic into text; Claude can't take audio)</small></label>
+        <select id="sttProvider" name="sttProvider">
+          <option value="groq">Groq: free, no card (console.groq.com)</option>
+          <option value="openai">OpenAI (platform.openai.com)</option>
+        </select>
+
+        <label for="sttKey">Speech-to-text API key</label>
+        <input id="sttKey" name="sttKey" type="password" placeholder="gsk_... or sk-..." spellcheck="false" />
+
+        <label for="model">Claude model</label>
+        <input id="model" name="model" list="models" spellcheck="false" />
+        <datalist id="models">
+          <option value="claude-opus-5-5"></option>
+          <option value="claude-sonnet-5-5"></option>
+          <option value="claude-haiku-5-5"></option>
+        </datalist>
+
+        <label for="sttModel">Speech-to-text model <small>(leave empty for the default)</small></label>
+        <input id="sttModel" name="sttModel" list="sttModels" spellcheck="false" placeholder="default" />
+        <datalist id="sttModels">
+          <option value="whisper-large-v3-turbo"></option>
+          <option value="whisper-large-v3"></option>
+          <option value="gpt-4o-mini-transcribe"></option>
+          <option value="gpt-4o-transcribe"></option>
+        </datalist>
+
+        <div class="row">
+          <button type="submit">Save</button>
+          <button type="button" id="testClaude" class="secondary">Test Claude key</button>
+          <span id="saveStatus" role="status"></span>
+        </div>
+      </form>
+
+      <h2>History</h2>
+      <p id="empty">Your questions and answers show up here.</p>
+      <ol id="log"></ol>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

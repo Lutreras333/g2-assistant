@@ -1,0 +1,85 @@
+# G2 Assistant
+
+Ask Claude anything by voice and read the answer on Even Realities G2 glasses.
+It can also translate a photographed sign or menu, for the Japan trip.
+
+## Where the code runs
+
+```
+G2 glasses  <-- Bluetooth -->  your phone: Even app  <-- phone's internet -->  speech-to-text (Groq) + Claude API
+(display, mic,                 runs THIS web app
+ ring/touch input)             (HTML + TypeScript)
+```
+
+- **The glasses don't run any of this code.** They show text, record audio, and send taps and long-presses.
+- **The app runs on your phone, inside the Even app**, as a small web page. Through Even's SDK it draws text on the glasses, opens the glasses mic, and receives ring and temple input.
+- **The thinking happens in the cloud:** a speech-to-text service turns the glasses-mic recording into text, and Claude answers. Claude itself can't take audio (no audio input in the API, checked November 2026), so the speech-to-text step is a separate service: Groq by default (free tier, no card), or OpenAI.
+- **While developing,** the app is served from this PC, and the Even app loads it over your Wi-Fi from a QR code. `npm run pack` builds a package (`.ehpk`) you can upload to Even Hub, so the app no longer depends on the PC.
+
+## Using it
+
+| Do this | What happens |
+|---|---|
+| Hold the ring (or a temple) | "Starting mic..." then "Listening - speak now." |
+| Speak, then let go | The question appears as `Q: ...` and just the answer under it: `A: 2x` |
+| Ask for the working | Ask any way you like: "step by step", "show your work", "walk me through it", "unpack that", "how'd you get that?". You get the steps one per line, like on paper, then `A: ...` |
+| Want only the answer, even after asking about steps? | Say "just the answer" or "no steps" |
+| Tap once, then tap again | Same as holding, without holding |
+| Swipe down / up | Next / previous page of a long answer (`2/4 ▼` at the bottom right) |
+| Glasses menu, then **Translate photo** | Take a photo on the phone; the English appears on the glasses |
+| Glasses menu, then **New chat** | Forget the conversation (follow-up questions otherwise remember it) |
+
+The phone page mirrors what the glasses show, keeps a history of questions and answers, and holds the settings.
+
+## Setup
+
+1. **Keys.**
+   - **Claude:** console.anthropic.com → API Keys (add a few dollars of credit under Billing).
+   - **Speech-to-text:** console.groq.com → API Keys. It's free with no card; the free tier allows 2,000 questions a day. You can use an OpenAI key instead if you prefer.
+2. **Run the dev server** (PC and phone on the same Wi-Fi):
+   ```
+   npm install
+   npm run dev
+   npm run qr        # in a second terminal; shows a QR code
+   ```
+3. **Open it on the phone.** In the Even app, turn on developer mode and scan the QR code. If the phone can't load it, allow Node.js through Windows Firewall on private networks.
+4. **Enter both keys** under Settings on the phone page, tap **Save**, then **Test Claude key**. The keys are stored by the Even app on your phone and never leave it except to call those two APIs.
+
+## Testing without the glasses
+
+```
+npm run dev
+npm run sim:mock   # official G2 simulator; canned answers, no API calls, no keys needed
+npm run sim        # same, but real API calls (needs keys in Settings)
+npm test           # unit tests: paging, symbols, audio format, the whole hold-to-talk flow
+```
+
+`test/fixtures/modes-phrasings.json` holds about 1,260 spoken questions labeled "brief" or "detailed". They were written by independent reviewers (about 400 of them without seeing the code) and cover math, Japan travel, opt-outs ("no long explanation"), requests for steps, and trap words like stairs "steps" or "proof" of address. The word patterns must never force the wrong mode on any of them.
+
+In the simulator, hold the touch area (or use its long-press control) to talk through your PC mic. Add `?debug` to the URL to log events and screen updates to the simulator console.
+
+## Choices worth knowing
+
+- **Answers only, unless you ask.** Claude replies in separate fields: `wants_steps`, `steps` and `answer`. The glasses show only `answer` unless you explicitly asked for the working. Clear wording settles it in the app (`src/modes.ts`): "step by step" always gives steps, and "just the answer" or "no long explanation" always gives only the answer. For anything else Claude judges, by the same rule, whether you asked; this catches phrasings like "unpack that" or "give me the how, not just the what". In a test on 569 such questions, Claude's judgment matched the labels on all of them. That test was simulated with Claude agents, not run through the API.
+- **Code on the glasses.** Code answers are laid out to fit: no blank lines, a lone `{` joins the line above, and indents are 2 spaces. Pages break only between lines, keep every indent, and the page number sits at the end of the last line, not on its own line. The C program from the first test session went from 4 pages to 3.
+- **Accuracy over speed for math.** Math questions and requested steps get Claude's `medium` effort (more thinking before it answers); other questions use `low`, so they're fast. The thinking is never shown, so it doesn't make the answer longer.
+- **Model:** `claude-opus-5-5`. You can switch to `claude-haiku-5-5` in Settings for faster, cheaper answers, or to `claude-sonnet-5-5` for something in between.
+- **Safety fallback is on.** If Claude's safety filters wrongly decline a normal question, the request is retried on another model automatically (`fallbacks: "default"`).
+- **Display rules.** The screen is 576x288 with about 10 lines of roughly 55 characters. Answers are plain text. Math symbols the font can draw (² ³ √ π ∫ ≤ →) are kept; others are rewritten (`xⁿ⁻¹` becomes `x^(n-1)`). Text is split into pages using Even's own font measurements (`@evenrealities/pretext`).
+- **Privacy.** Your voice goes to the speech-to-text service you picked (Groq or OpenAI); question text and photos go to Anthropic. Nothing else is sent anywhere.
+- **Later: speech-to-text on the phone itself.** An open model (Moonshine, via transformers.js) can run inside the app with no extra account, and works offline. Research measured 0.3–1.9 s per question on a laptop core; it needs a one-time 32–67 MB download and hasn't been tried on a phone yet.
+
+## Files
+
+| File | What it does |
+|---|---|
+| `src/app.ts` | Controller: hold or tap to talk, menu, conversation memory, cancelling |
+| `src/glasses.ts` | The glasses screen: one full-screen text container, paging, throttled updates |
+| `src/display.ts` | Fits text to the display: symbol cleanup, pages, the `Q:` header |
+| `src/modes.ts` | Brief, detailed, or let Claude decide? Reads clear requests and opt-outs; picks how hard Claude thinks |
+| `src/answer.ts` | The `{wants_steps, steps, answer}` reply format: parsing (also mid-stream) and what gets shown |
+| `src/claude.ts` | Claude calls (streaming, instructions, photo translation, errors) |
+| `src/stt.ts` | Speech-to-text (Groq or OpenAI; same request format) |
+| `src/wav.ts` | Wraps raw 16 kHz mic audio in a WAV file |
+| `src/main.ts`, `index.html` | Phone page: settings, live preview, history |
+| `app.json` | Even Hub manifest: permissions and the list of allowed sites |

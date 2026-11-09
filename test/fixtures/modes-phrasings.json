@@ -1,0 +1,5188 @@
+[
+ {
+  "q": "A 70 kilogram student walks up a flight of 14 steps that are each 18 centimeters high. How much potential energy did they gain?",
+  "expect": "brief"
+ },
+ {
+  "q": "And how do you work out the area of a circle?",
+  "expect": "brief"
+ },
+ {
+  "q": "And in yen?",
+  "expect": "brief"
+ },
+ {
+  "q": "And the integral?",
+  "expect": "brief"
+ },
+ {
+  "q": "Answer in one line, no long explanation.",
+  "expect": "brief"
+ },
+ {
+  "q": "Answer only, I'll check the work myself. What's 17 times 23?",
+  "expect": "brief"
+ },
+ {
+  "q": "Answer only: solve 4x equals 20.",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "Answer without explaining: what's the boiling point of water in Fahrenheit?",
+  "expect": "brief"
+ },
+ {
+  "q": "Any steps at the hotel entrance?",
+  "expect": "brief"
+ },
+ {
+  "q": "Are steps counted in the Health app?",
+  "expect": "brief"
+ },
+ {
+  "q": "Are the Spanish Steps in Rome?",
+  "expect": "brief"
+ },
+ {
+  "q": "Are the Spanish Steps open at night?",
+  "expect": "brief"
+ },
+ {
+  "q": "Are the steps at Fushimi Inari steep?",
+  "expect": "brief"
+ },
+ {
+  "q": "Are the steps at Gion crowded at night?",
+  "expect": "brief"
+ },
+ {
+  "q": "Are the steps at Kotohira-gu worth it?",
+  "expect": "brief"
+ },
+ {
+  "q": "Are the steps at Meiji Shrine paved?",
+  "expect": "brief"
+ },
+ {
+  "q": "Are the steps at Mount Inari busy in the morning?",
+  "expect": "brief"
+ },
+ {
+  "q": "Are the steps at the Kyoto Station Skyway open?",
+  "expect": "brief"
+ },
+ {
+  "q": "Are the steps at Yamadera hard for older people?",
+  "expect": "brief"
+ },
+ {
+  "q": "Are the steps lit at night?",
+  "expect": "brief"
+ },
+ {
+  "q": "Are the steps really that bad at Fushimi Inari?",
+  "expect": "brief"
+ },
+ {
+  "q": "Are the steps slippery after rain?",
+  "expect": "brief"
+ },
+ {
+  "q": "Are the steps to Kiyomizu-dera lined with shops?",
+  "expect": "brief"
+ },
+ {
+  "q": "Are the steps to the top lit at night?",
+  "expect": "brief"
+ },
+ {
+  "q": "Are the steps wet today?",
+  "expect": "brief"
+ },
+ {
+  "q": "Are the steps wheelchair accessible?",
+  "expect": "brief"
+ },
+ {
+  "q": "Are there a lot of steps at Fushimi Inari?",
+  "expect": "brief"
+ },
+ {
+  "q": "Are there any steps to get into the onsen?",
+  "expect": "brief"
+ },
+ {
+  "q": "Are there fewer steps if I start from the back entrance?",
+  "expect": "brief"
+ },
+ {
+  "q": "Are there handrails on the steps?",
+  "expect": "brief"
+ },
+ {
+  "q": "Are there loads of steps at Nikko?",
+  "expect": "brief"
+ },
+ {
+  "q": "Are there many steps inside Himeji Castle?",
+  "expect": "brief"
+ },
+ {
+  "q": "Are there stairs, or is there an elevator?",
+  "expect": "brief"
+ },
+ {
+  "q": "Are there steps at every exit?",
+  "expect": "brief"
+ },
+ {
+  "q": "Are there steps between the platforms?",
+  "expect": "brief"
+ },
+ {
+  "q": "Are there steps down to the beach?",
+  "expect": "brief"
+ },
+ {
+  "q": "Are there steps inside the subway stations?",
+  "expect": "brief"
+ },
+ {
+  "q": "Are there steps or a slope at Shinjuku station south exit?",
+  "expect": "brief"
+ },
+ {
+  "q": "Are there steps or an elevator at Kyoto Station?",
+  "expect": "brief"
+ },
+ {
+  "q": "Are those steps safe in the rain?",
+  "expect": "brief"
+ },
+ {
+  "q": "Are those stone steps original?",
+  "expect": "brief"
+ },
+ {
+  "q": "Are you sure?",
+  "expect": "brief"
+ },
+ {
+  "q": "area of a circle with radius four its pie are squared right",
+  "expect": "brief"
+ },
+ {
+  "q": "Brief please, no detailed explanation, what is quantum entanglement?",
+  "expect": "brief"
+ },
+ {
+  "q": "Can I avoid the steps with a stroller?",
+  "expect": "brief"
+ },
+ {
+  "q": "Can I break a 10,000 yen note at a convenience store?",
+  "expect": "brief"
+ },
+ {
+  "q": "Can I bring a printed copy on paper instead of the app?",
+  "expect": "brief"
+ },
+ {
+  "q": "Can I bring luggage up the steps?",
+  "expect": "brief"
+ },
+ {
+  "q": "Can I bring Sudafed into Japan?",
+  "expect": "brief"
+ },
+ {
+  "q": "Can I get work in Japan on a tourist visa?",
+  "expect": "brief"
+ },
+ {
+  "q": "Can I just walk it?",
+  "expect": "brief"
+ },
+ {
+  "q": "Can I prove my age with a passport at a bar?",
+  "expect": "brief"
+ },
+ {
+  "q": "Can I see the steps from the main gate?",
+  "expect": "brief"
+ },
+ {
+  "q": "Can I show my e-ticket on my phone, or do I need it on paper?",
+  "expect": "brief"
+ },
+ {
+  "q": "Can I skip some of the steps by taking the ropeway?",
+  "expect": "brief"
+ },
+ {
+  "q": "Can I use a photo of my passport for tax-free, or do they need the real one?",
+  "expect": "brief"
+ },
+ {
+  "q": "can i walk from shibuya to harajuku or is that too far",
+  "expect": "brief"
+ },
+ {
+  "q": "Can I walk through Nara Park at night?",
+  "expect": "brief"
+ },
+ {
+  "q": "Can I walk through the park at night?",
+  "expect": "brief"
+ },
+ {
+  "q": "Can kids manage the steps at Yamadera?",
+  "expect": "brief"
+ },
+ {
+  "q": "Can my mom handle the steps at Kiyomizu-dera?",
+  "expect": "brief"
+ },
+ {
+  "q": "Can you break a 5,000 yen bill at a vending machine?",
+  "expect": "brief"
+ },
+ {
+  "q": "Can you not explain and just answer? What is 9 squared?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "Can you show me how much a Suica card costs?",
+  "expect": "brief"
+ },
+ {
+  "q": "Can you show me the truth table for XOR?",
+  "expect": "brief"
+ },
+ {
+  "q": "Can you show me the way to the Ginza line?",
+  "expect": "brief"
+ },
+ {
+  "q": "Can you show me which payment method works at vending machines?",
+  "expect": "brief"
+ },
+ {
+  "q": "Can you sit on the steps at the Kyoto Station building?",
+  "expect": "brief"
+ },
+ {
+  "q": "Can you write down my hotel address in Japanese so I can show the taxi driver?",
+  "expect": "brief"
+ },
+ {
+  "q": "Can you write it out in hiragana? I can't read kanji yet.",
+  "expect": "brief"
+ },
+ {
+  "q": "Can you write that in hiragana?",
+  "expect": "brief"
+ },
+ {
+  "q": "Convert 72 degrees Fahrenheit to Celsius.",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "Did I walk enough steps today?",
+  "expect": "brief"
+ },
+ {
+  "q": "Did the Tokyo metro break down today?",
+  "expect": "brief"
+ },
+ {
+  "q": "Did you know Fushimi Inari has 10,000 gates and endless steps?",
+  "expect": "brief"
+ },
+ {
+  "q": "Differentiate 3x to the 4th.",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "Do hotels in Japan ask for proof of identity?",
+  "expect": "brief"
+ },
+ {
+  "q": "Do I have to show my passport to check in at a hotel?",
+  "expect": "brief"
+ },
+ {
+  "q": "Do I have to take the steps or is there an escalator?",
+  "expect": "brief"
+ },
+ {
+  "q": "Do I need a detailed itinerary for immigration?",
+  "expect": "brief"
+ },
+ {
+  "q": "Do I need a detailed itinerary?",
+  "expect": "brief"
+ },
+ {
+  "q": "Do I need a paper copy of my hotel reservation?",
+  "expect": "brief"
+ },
+ {
+  "q": "Do I need a printed ticket on paper for the Ghibli Museum?",
+  "expect": "brief"
+ },
+ {
+  "q": "Do I need my JR Pass on paper, or is the phone okay?",
+  "expect": "brief"
+ },
+ {
+  "q": "Do I need proof of a return ticket at immigration?",
+  "expect": "brief"
+ },
+ {
+  "q": "do i need proof of address to get a sim card in japan",
+  "expect": "brief"
+ },
+ {
+  "q": "Do I need proof of address to get a SIM card in Japan?",
+  "expect": "brief"
+ },
+ {
+  "q": "Do I need proof of onward travel to enter Japan?",
+  "expect": "brief"
+ },
+ {
+  "q": "do i need proof of onward travel to get into thailand",
+  "expect": "brief"
+ },
+ {
+  "q": "Do I need proof of vaccination to enter Japan?",
+  "expect": "brief"
+ },
+ {
+  "q": "Do I need to carry my bag up the steps?",
+  "expect": "brief"
+ },
+ {
+  "q": "do i need to get the rental car detailed before i return it",
+  "expect": "brief"
+ },
+ {
+  "q": "Do I need to prove I'm a tourist to shop tax-free?",
+  "expect": "brief"
+ },
+ {
+  "q": "Do I need to show my work visa at hotel check-in, or is my residence card enough?",
+  "expect": "brief"
+ },
+ {
+  "q": "Do the next one. Just the answer, no steps.",
+  "expect": "brief"
+ },
+ {
+  "q": "Do the steps at Senso-ji get crowded?",
+  "expect": "brief"
+ },
+ {
+  "q": "Do the steps get icy in winter?",
+  "expect": "brief"
+ },
+ {
+  "q": "Do the steps go all the way to the summit?",
+  "expect": "brief"
+ },
+ {
+  "q": "Do the steps have a railing?",
+  "expect": "brief"
+ },
+ {
+  "q": "Do the temple steps close after dark?",
+  "expect": "brief"
+ },
+ {
+  "q": "Do the voltage drops around a loop always add up to the source voltage?",
+  "expect": "brief"
+ },
+ {
+  "q": "Do they have the steps cleared of snow?",
+  "expect": "brief"
+ },
+ {
+  "q": "Do they need my passport details?",
+  "expect": "brief"
+ },
+ {
+  "q": "Do they show the steps of the tea ceremony to tourists?",
+  "expect": "brief"
+ },
+ {
+  "q": "Do you need to climb steps to see the Big Buddha?",
+  "expect": "brief"
+ },
+ {
+  "q": "Does an underdamped second order system always overshoot on a step input?",
+  "expect": "brief"
+ },
+ {
+  "q": "Does customs at Narita go through your bags in detail?",
+  "expect": "brief"
+ },
+ {
+  "q": "Does KCL still work at a node that has a capacitor on it?",
+  "expect": "brief"
+ },
+ {
+  "q": "Does Kyoto Station have steps or elevators?",
+  "expect": "brief"
+ },
+ {
+  "q": "Does my Visa debit card work at 7-Eleven ATMs here?",
+  "expect": "brief"
+ },
+ {
+  "q": "Does Osaka Castle have steps to the top floor?",
+  "expect": "brief"
+ },
+ {
+  "q": "Does Suica work on the Shinkansen?",
+  "expect": "brief"
+ },
+ {
+  "q": "Does the hike have a lot of steps?",
+  "expect": "brief"
+ },
+ {
+  "q": "Does the Narita Express go through Shinagawa?",
+  "expect": "brief"
+ },
+ {
+  "q": "Does the series 1 over n squared converge?",
+  "expect": "brief"
+ },
+ {
+  "q": "Does the show Shogun work as an intro to Japanese history?",
+  "expect": "brief"
+ },
+ {
+  "q": "Does the work function of the gate metal affect a MOSFET's threshold voltage?",
+  "expect": "brief"
+ },
+ {
+  "q": "does the yamanote line ever break down",
+  "expect": "brief"
+ },
+ {
+  "q": "Does the Yamanote line go through Shibuya?",
+  "expect": "brief"
+ },
+ {
+  "q": "Don't bother explaining, what's 9 times 13?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "Don't break it down, just the total.",
+  "expect": "brief"
+ },
+ {
+  "q": "Don't break it down, what's the total for 3 items at 450 yen?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "Don't elaborate, what's the capital of Canada?",
+  "expect": "brief"
+ },
+ {
+  "q": "Don't explain it to me, just the answer.",
+  "expect": "brief"
+ },
+ {
+  "q": "Don't explain it, just tell me 12 times 12.",
+  "expect": "brief"
+ },
+ {
+  "q": "Don't explain or show steps, what's 12 times 12?",
+  "expect": "brief"
+ },
+ {
+  "q": "Don't explain the steps, just solve it.",
+  "expect": "brief"
+ },
+ {
+  "q": "Don't explain, just answer. What's the capital of Peru?",
+  "expect": "brief"
+ },
+ {
+  "q": "Don't explain, just solve. 3x plus 7 equals 22.",
+  "expect": "brief"
+ },
+ {
+  "q": "Don't explain, what's 12 times 12?",
+  "expect": "brief"
+ },
+ {
+  "q": "Don't give me a breakdown, just the total cost.",
+  "expect": "brief"
+ },
+ {
+  "q": "Don't give me a long explanation, what's a Shinkansen?",
+  "expect": "brief"
+ },
+ {
+  "q": "Don't give me the steps, what's 3/8 as a decimal?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "Don't go into any details, what is inflation?",
+  "expect": "brief"
+ },
+ {
+  "q": "Don't go into detail, why do leaves change color?",
+  "expect": "brief"
+ },
+ {
+  "q": "Don't go step by step, just give me x.",
+  "expect": "brief"
+ },
+ {
+  "q": "Don't make it long, what's the population of Osaka?",
+  "expect": "brief"
+ },
+ {
+  "q": "Don't need a detailed breakdown, what's 20% of 150?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "Don't need an explanation, what's the derivative of x cubed?",
+  "expect": "brief"
+ },
+ {
+  "q": "Don't need the steps, just the voltage across the 2k in a divider with a 3k on top and 12 volts in.",
+  "expect": "brief"
+ },
+ {
+  "q": "Don't need the steps. Integrate x squared.",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "Don't over-explain. What's a Roth IRA?",
+  "expect": "brief"
+ },
+ {
+  "q": "Don't show me all the steps, what's 144 divided by 12?",
+  "expect": "brief"
+ },
+ {
+  "q": "Don't show me how you got it, just what's 15% of 85?",
+  "expect": "brief"
+ },
+ {
+  "q": "Don't show steps, just give me the derivative of x to the 5th.",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "Don't show the steps, just the answer.",
+  "expect": "brief"
+ },
+ {
+  "q": "Don't show your work, what's 45 times 12?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "Don't walk me through it, just give me the number.",
+  "expect": "brief"
+ },
+ {
+  "q": "Don't walk me through it, just tell me why Python says int object is not iterable.",
+  "expect": "brief"
+ },
+ {
+  "q": "Don't walk me through it. What's 30% of 90?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "Don't write it out, just give me the result of 45 times 3.",
+  "expect": "brief"
+ },
+ {
+  "q": "Factor x squared minus 5x plus 6.",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "Factorise x squared minus 16.",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "Find the derivative of x squared.",
+  "expect": "brief"
+ },
+ {
+  "q": "Find the inverse of y equals 2x plus 3.",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "Find the roots of x squared plus x minus 12.",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "Forget the explanation, what's the answer?",
+  "expect": "brief"
+ },
+ {
+  "q": "Give it to me straight, no explanation.",
+  "expect": "brief"
+ },
+ {
+  "q": "Give me directions avoiding steps.",
+  "expect": "brief"
+ },
+ {
+  "q": "Give me just the answer, not the long version.",
+  "expect": "brief"
+ },
+ {
+  "q": "Give me the answer without showing your work: 18 times 24.",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "Hey, can you walk me to the closest Lawson?",
+  "expect": "brief"
+ },
+ {
+  "q": "Hey, what's log base 2 of 64?",
+  "expect": "brief"
+ },
+ {
+  "q": "Hey, what's the cube root of 27?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "How detailed do I need to be on the landing card address? I only have the hotel name.",
+  "expect": "brief"
+ },
+ {
+  "q": "How detailed should my lab report be? Do I need to explain the procedure or just give the results?",
+  "expect": "brief"
+ },
+ {
+  "q": "How did Japan get the name Nippon?",
+  "expect": "brief"
+ },
+ {
+  "q": "How did the Edo period end?",
+  "expect": "brief"
+ },
+ {
+  "q": "How do I avoid the steps at Shinjuku station?",
+  "expect": "brief"
+ },
+ {
+  "q": "How do I break a string into a list of words in Python?",
+  "expect": "brief"
+ },
+ {
+  "q": "How do I charge my Suica at the machine?",
+  "expect": "brief"
+ },
+ {
+  "q": "How do I explain my peanut allergy to a waiter in Japanese?",
+  "expect": "brief"
+ },
+ {
+  "q": "How do I explain that to the front desk in Japanese?",
+  "expect": "brief"
+ },
+ {
+  "q": "how do i explain to the front desk in french that my room key isnt working",
+  "expect": "brief"
+ },
+ {
+  "q": "how do i explain to the front desk that i locked my key in the room",
+  "expect": "brief"
+ },
+ {
+  "q": "How do I explain to the hotel that my luggage is lost?",
+  "expect": "brief"
+ },
+ {
+  "q": "How do I explain to the staff that I'm allergic to peanuts?",
+  "expect": "brief"
+ },
+ {
+  "q": "How do I explain to the taxi driver that I need to go to Haneda?",
+  "expect": "brief"
+ },
+ {
+  "q": "How do I get from Shinjuku to Kawaguchiko?",
+  "expect": "brief"
+ },
+ {
+  "q": "How do I get to Asakusa from Shinjuku eki, and which line?",
+  "expect": "brief"
+ },
+ {
+  "q": "how do i get to shibuya from narita airport",
+  "expect": "brief"
+ },
+ {
+  "q": "How do I get to Shibuya station?",
+  "expect": "brief"
+ },
+ {
+  "q": "How do I get to Shinjuku from Narita airport?",
+  "expect": "brief"
+ },
+ {
+  "q": "How do I get to the Golden Pavilion from Kyoto Station? Just the bus number.",
+  "expect": "brief"
+ },
+ {
+  "q": "How do I justify text in Google Docs?",
+  "expect": "brief"
+ },
+ {
+  "q": "How do I say 'please explain' in Japanese?",
+  "expect": "brief"
+ },
+ {
+  "q": "How do I say I'm allergic to shrimp in Japanese?",
+  "expect": "brief"
+ },
+ {
+  "q": "How do I show line numbers in Vim?",
+  "expect": "brief"
+ },
+ {
+  "q": "how do i solve for x in 3x plus 5 equals 20 wait no just give me x",
+  "expect": "brief"
+ },
+ {
+  "q": "How do I walk through the Gion district at night safely?",
+  "expect": "brief"
+ },
+ {
+  "q": "How do I write a list comprehension in Python that squares every number in a list?",
+  "expect": "brief"
+ },
+ {
+  "q": "How do I write a switch statement in C?",
+  "expect": "brief"
+ },
+ {
+  "q": "How do I write out 10,000 yen in kanji?",
+  "expect": "brief"
+ },
+ {
+  "q": "How do you pronounce Kyoto correctly? Show me how.",
+  "expect": "brief"
+ },
+ {
+  "q": "How do you say 'can you write that down for me' in Japanese?",
+  "expect": "brief"
+ },
+ {
+  "q": "How do you say 'show me the way' in Japanese?",
+  "expect": "brief"
+ },
+ {
+  "q": "How do you say excuse me in Japanese?",
+  "expect": "brief"
+ },
+ {
+  "q": "How do you say step by step in Japanese?",
+  "expect": "brief"
+ },
+ {
+  "q": "how do you say step by step in spanish",
+  "expect": "brief"
+ },
+ {
+  "q": "How do you say steps in Japanese?",
+  "expect": "brief"
+ },
+ {
+  "q": "How do you say thank you in Japanese?",
+  "expect": "brief"
+ },
+ {
+  "q": "How do you say that in Japanese?",
+  "expect": "brief"
+ },
+ {
+  "q": "how do you say the check please in italian dont break it down just say it",
+  "expect": "brief"
+ },
+ {
+  "q": "How do you say where is the bathroom in Japanese?",
+  "expect": "brief"
+ },
+ {
+  "q": "How do you say where's the bathroom in Japanese?",
+  "expect": "brief"
+ },
+ {
+  "q": "How do you say, can you explain that again, in Japanese?",
+  "expect": "brief"
+ },
+ {
+  "q": "How do you say, can you write it down, in Japanese?",
+  "expect": "brief"
+ },
+ {
+  "q": "how do you write tokyo in kanji",
+  "expect": "brief"
+ },
+ {
+  "q": "how does a microwave actually work",
+  "expect": "brief"
+ },
+ {
+  "q": "How does quicksort work?",
+  "expect": "brief"
+ },
+ {
+  "q": "How does the JR Pass work?",
+  "expect": "brief"
+ },
+ {
+  "q": "how does the oyster card thing work in london",
+  "expect": "brief"
+ },
+ {
+  "q": "How does tipping work in Japan?",
+  "expect": "brief"
+ },
+ {
+  "q": "How hard are the steps up to the castle?",
+  "expect": "brief"
+ },
+ {
+  "q": "How late is the Ghibli Museum open?",
+  "expect": "brief"
+ },
+ {
+  "q": "How long are the steps at Mount Takao?",
+  "expect": "brief"
+ },
+ {
+  "q": "how long do you boil an egg for a soft boiled one",
+  "expect": "brief"
+ },
+ {
+  "q": "How long does it take a rock dropped from 20 meters to hit the ground, ignoring air resistance?",
+  "expect": "brief"
+ },
+ {
+  "q": "How long does it take to climb the 1,015 steps at Yamadera?",
+  "expect": "brief"
+ },
+ {
+  "q": "How long does it take to get to Nara?",
+  "expect": "brief"
+ },
+ {
+  "q": "How long does the refund process take?",
+  "expect": "brief"
+ },
+ {
+  "q": "How long is the flight to Tokyo?",
+  "expect": "brief"
+ },
+ {
+  "q": "How long is the walk, and are there steps?",
+  "expect": "brief"
+ },
+ {
+  "q": "How many calories are in 20,000 steps?",
+  "expect": "brief"
+ },
+ {
+  "q": "How many calories do 10,000 steps burn?",
+  "expect": "brief"
+ },
+ {
+  "q": "How many calories does climbing 2000 steps burn?",
+  "expect": "brief"
+ },
+ {
+  "q": "How many flights of steps are at the shrine?",
+  "expect": "brief"
+ },
+ {
+  "q": "How many minutes is it up the steps to the main hall?",
+  "expect": "brief"
+ },
+ {
+  "q": "How many moles are in 36 grams of water?",
+  "expect": "brief"
+ },
+ {
+  "q": "How many more steps to the top?",
+  "expect": "brief"
+ },
+ {
+  "q": "how many stairs to the top of the arc de triomphe",
+  "expect": "brief"
+ },
+ {
+  "q": "how many steps a day am i sposed to walk",
+  "expect": "brief"
+ },
+ {
+  "q": "How many steps are in the Fushimi Inari hike?",
+  "expect": "brief"
+ },
+ {
+  "q": "How many steps are there to the top of Fushimi Inari?",
+  "expect": "brief"
+ },
+ {
+  "q": "How many steps are there to the top of Tokyo Tower?",
+  "expect": "brief"
+ },
+ {
+  "q": "How many steps did I take today?",
+  "expect": "brief"
+ },
+ {
+  "q": "How many steps did Yamadera have?",
+  "expect": "brief"
+ },
+ {
+  "q": "How many steps does the Tokyo Skytree have?",
+  "expect": "brief"
+ },
+ {
+  "q": "How many steps is 5 km?",
+  "expect": "brief"
+ },
+ {
+  "q": "How many steps is a mile?",
+  "expect": "brief"
+ },
+ {
+  "q": "How many steps is it from the station to the shrine?",
+  "expect": "brief"
+ },
+ {
+  "q": "How many steps is it to the top at Fushimi Inari?",
+  "expect": "brief"
+ },
+ {
+  "q": "How many steps is that on foot?",
+  "expect": "brief"
+ },
+ {
+  "q": "How many steps until the first rest stop?",
+  "expect": "brief"
+ },
+ {
+  "q": "How many steps up to the Kiyomizu-dera main hall?",
+  "expect": "brief"
+ },
+ {
+  "q": "How many stone steps are there at Kotohira-gu?",
+  "expect": "brief"
+ },
+ {
+  "q": "How many subsets does a set with 6 elements have?",
+  "expect": "brief"
+ },
+ {
+  "q": "How many ways can you pick 3 people out of 10?",
+  "expect": "brief"
+ },
+ {
+  "q": "how much does it usually cost to get my car detailed",
+  "expect": "brief"
+ },
+ {
+  "q": "How much is 2000 yen in dollars?",
+  "expect": "brief"
+ },
+ {
+  "q": "How much is 3 bowls of ramen at 980 yen each plus 10% tax? Just the answer, no steps.",
+  "expect": "brief"
+ },
+ {
+  "q": "How much is 5,000 yen in dollars?",
+  "expect": "brief"
+ },
+ {
+  "q": "How much is a 20% tip on 85 dollars?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "How much power is a 220 ohm resistor burning with 30 milliamps through it?",
+  "expect": "brief"
+ },
+ {
+  "q": "How much work does a 10 newton force do pushing a box 3 meters across the floor?",
+  "expect": "brief"
+ },
+ {
+  "q": "How old are the steps at Kotohira?",
+  "expect": "brief"
+ },
+ {
+  "q": "How steep are the steps to the temple?",
+  "expect": "brief"
+ },
+ {
+  "q": "How strong is sake? Like, what proof is it?",
+  "expect": "brief"
+ },
+ {
+  "q": "How tiring are the steps at Hakone Shrine?",
+  "expect": "brief"
+ },
+ {
+  "q": "How wide are the steps at Kiyomizu-dera?",
+  "expect": "brief"
+ },
+ {
+  "q": "How would I say 'I need more details' in Japanese?",
+  "expect": "brief"
+ },
+ {
+  "q": "how'd they even build the pyramids",
+  "expect": "brief"
+ },
+ {
+  "q": "I do not need the steps, just give me the answer.",
+  "expect": "brief"
+ },
+ {
+  "q": "I don't have cash, can I pay by card on the train?",
+  "expect": "brief"
+ },
+ {
+  "q": "I don't need a breakdown, just the final number. What's the resultant of a 3 newton and a 4 newton force at right angles?",
+  "expect": "brief"
+ },
+ {
+  "q": "I don't need a detailed explanation, what's a mortgage?",
+  "expect": "brief"
+ },
+ {
+  "q": "I don't need a taxi, how far is the station?",
+  "expect": "brief"
+ },
+ {
+  "q": "I don't need all the steps, just the final answer.",
+  "expect": "brief"
+ },
+ {
+  "q": "I don't need an explanation, what's the population of Japan?",
+  "expect": "brief"
+ },
+ {
+  "q": "I don't need it broken down or nothing, what's the LCM of 12 and 18?",
+  "expect": "brief"
+ },
+ {
+  "q": "I don't need it step by step, just the final number for 15% of 80.",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "I don't need steps or an explanation, what's 12 times 12?",
+  "expect": "brief"
+ },
+ {
+  "q": "I don't need the explanation, what's 2 to the 12th?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "I don't need the full solution, just x. Solve 3x equals 12.",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "I don't want a breakdown, what's my tip on 60 dollars at 20%?",
+  "expect": "brief"
+ },
+ {
+  "q": "I don't want a detailed answer, just the gist. How does the JR Pass work?",
+  "expect": "brief"
+ },
+ {
+  "q": "I don't want a long explanation. What's the boiling point of ethanol?",
+  "expect": "brief"
+ },
+ {
+  "q": "I don't want a whole explanation, what is a JR Pass?",
+  "expect": "brief"
+ },
+ {
+  "q": "I don't want it broke down, just the total. Three nights at 18,000 yen plus 10% tax.",
+  "expect": "brief"
+ },
+ {
+  "q": "I don't want it explained, just the number. What's 25 squared?",
+  "expect": "brief"
+ },
+ {
+  "q": "I don't want the steps, just the answer for 18 times 22.",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "I don't want to hear the explanation, what's 2 to the 8th?",
+  "expect": "brief"
+ },
+ {
+  "q": "i dont need anything detailed whats the boiling point of water at sea level in fahrenheit",
+  "expect": "brief"
+ },
+ {
+  "q": "I think I have food poisoning. Is there a pharmacy open late near Namba?",
+  "expect": "brief"
+ },
+ {
+  "q": "I walked 15,000 steps today, how many calories is that?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "I want to see the steps at Fushimi Inari.",
+  "expect": "brief"
+ },
+ {
+  "q": "I'm a US men's 10. What size is that in Japanese shoes?",
+  "expect": "brief"
+ },
+ {
+  "q": "I'm at the bottom of the steps at Konpira-san. How long to the main shrine from here?",
+  "expect": "brief"
+ },
+ {
+  "q": "I'm not sure, just give me the answer.",
+  "expect": "brief"
+ },
+ {
+  "q": "If I have nested loops in C, does break get me out of both?",
+  "expect": "brief"
+ },
+ {
+  "q": "If I use Euler's method from 0 to 1 with 4 steps, what's my step size?",
+  "expect": "brief"
+ },
+ {
+  "q": "If it's 152 yen to the dollar, how much is 3,500 yen in dollars?",
+  "expect": "brief"
+ },
+ {
+  "q": "In C, what's the difference between char star s and char s with brackets?",
+  "expect": "brief"
+ },
+ {
+  "q": "In GDB, what's the difference between step and next?",
+  "expect": "brief"
+ },
+ {
+  "q": "In graph theory, can a walk repeat vertices?",
+  "expect": "brief"
+ },
+ {
+  "q": "In graph theory, what's the difference between a walk and a path?",
+  "expect": "brief"
+ },
+ {
+  "q": "Integrate 3x squared from 1 to 2.",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "Integrate x squared from 0 to 1, just the answer.",
+  "expect": "brief"
+ },
+ {
+  "q": "Is 0.999 repeating equal to 1?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "Is 10,000 steps a day actually necessary?",
+  "expect": "brief",
+  "math": false
+ },
+ {
+  "q": "Is 12,000 steps a day too much?",
+  "expect": "brief"
+ },
+ {
+  "q": "Is 7k steps a day good?",
+  "expect": "brief"
+ },
+ {
+  "q": "Is 91 a prime number?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "Is a D flip-flop edge triggered or level triggered?",
+  "expect": "brief"
+ },
+ {
+  "q": "Is a pram okay on the steps at Senso-ji?",
+  "expect": "brief"
+ },
+ {
+  "q": "Is a waterproof jacket enough for rainy season, or should I get an umbrella too?",
+  "expect": "brief"
+ },
+ {
+  "q": "Is e to the pi bigger than pi to the e?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "Is Fushimi Inari mostly steps or flat?",
+  "expect": "brief"
+ },
+ {
+  "q": "Is it 1,368 steps at Kotohira-gu?",
+  "expect": "brief"
+ },
+ {
+  "q": "Is it 500 steps to the top?",
+  "expect": "brief"
+ },
+ {
+  "q": "Is it a long climb with steep steps?",
+  "expect": "brief"
+ },
+ {
+  "q": "Is it a lot of steps up to Kiyomizu-dera from the bus stop?",
+  "expect": "brief"
+ },
+ {
+  "q": "Is it all steps from here to the top?",
+  "expect": "brief"
+ },
+ {
+  "q": "Is it going to rain in Kyoto tomorrow?",
+  "expect": "brief"
+ },
+ {
+  "q": "Is it hard to go down the steps in the dark?",
+  "expect": "brief"
+ },
+ {
+  "q": "Is it mostly steps or a paved path at Takao?",
+  "expect": "brief"
+ },
+ {
+  "q": "Is it okay to sit on the shrine steps?",
+  "expect": "brief"
+ },
+ {
+  "q": "Is it okay to walk through the middle of a torii gate?",
+  "expect": "brief"
+ },
+ {
+  "q": "Is it true that emoji isn't derived from the word emotion?",
+  "expect": "brief"
+ },
+ {
+  "q": "Is it worth walking through Nishiki Market, or is it just tourist stuff?",
+  "expect": "brief"
+ },
+ {
+  "q": "Is Kiyomizu-dera a lot of stairs? My mom has a bad knee.",
+  "expect": "brief"
+ },
+ {
+  "q": "Is less than or equal to an equivalence relation?",
+  "expect": "brief"
+ },
+ {
+  "q": "Is my phone waterproof?",
+  "expect": "brief"
+ },
+ {
+  "q": "Is my ticket printed on paper valid on the Shinkansen?",
+  "expect": "brief"
+ },
+ {
+  "q": "Is proof by contrapositive a valid way to show that if n squared is even, then n is even?",
+  "expect": "brief"
+ },
+ {
+  "q": "Is taking the steps faster than waiting for the elevator?",
+  "expect": "brief"
+ },
+ {
+  "q": "Is tap water safe to drink in Tokyo?",
+  "expect": "brief"
+ },
+ {
+  "q": "Is the alternating harmonic series absolutely convergent?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "Is the Fourier transform of a real, even signal always real?",
+  "expect": "brief"
+ },
+ {
+  "q": "Is the full JR Pass worth it for a week?",
+  "expect": "brief"
+ },
+ {
+  "q": "Is the full Nakasendo trail worth it?",
+  "expect": "brief"
+ },
+ {
+  "q": "Is the Fushimi Inari hike lots of steps?",
+  "expect": "brief"
+ },
+ {
+  "q": "Is the Fushimi Inari trail steps the whole way?",
+  "expect": "brief"
+ },
+ {
+  "q": "Is the harmonic series convergent?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "Is the Inari trail all steps after the gate?",
+  "expect": "brief"
+ },
+ {
+  "q": "Is the long-distance bus cheaper than the Shinkansen?",
+  "expect": "brief"
+ },
+ {
+  "q": "is the louvre walkable from notre dame or am i gonna need an uber",
+  "expect": "brief"
+ },
+ {
+  "q": "Is the path to the shrine all steps?",
+  "expect": "brief"
+ },
+ {
+  "q": "Is the route with steps shorter?",
+  "expect": "brief"
+ },
+ {
+  "q": "Is the show Shogun based on a true story?",
+  "expect": "brief"
+ },
+ {
+  "q": "Is the steps count on my phone accurate?",
+  "expect": "brief"
+ },
+ {
+  "q": "Is the tea ceremony too elaborate for kids?",
+  "expect": "brief"
+ },
+ {
+  "q": "Is the unit step function differentiable at 0?",
+  "expect": "brief"
+ },
+ {
+  "q": "Is the walk up Mount Inari mostly steps?",
+  "expect": "brief"
+ },
+ {
+  "q": "Is the whole subway working today after the earthquake?",
+  "expect": "brief"
+ },
+ {
+  "q": "Is the whole Tokaido line running?",
+  "expect": "brief"
+ },
+ {
+  "q": "is there a elevator at the eki or just stairs i got big luggage",
+  "expect": "brief"
+ },
+ {
+  "q": "Is there a long line at the museum?",
+  "expect": "brief"
+ },
+ {
+  "q": "Is there a shortcut that skips the steps?",
+  "expect": "brief"
+ },
+ {
+  "q": "Is there a show at the Robot Restaurant tonight?",
+  "expect": "brief"
+ },
+ {
+  "q": "Is there a step by step solutions manual for the Stewart calculus book?",
+  "expect": "brief"
+ },
+ {
+  "q": "Is there a way with no steps?",
+  "expect": "brief"
+ },
+ {
+  "q": "Is there an elevator, or only steps, at Shibuya station's south exit?",
+  "expect": "brief"
+ },
+ {
+  "q": "Is there an English explanation at Sensoji, like an audio guide?",
+  "expect": "brief"
+ },
+ {
+  "q": "Is there any proof that the moon landing happened?",
+  "expect": "brief"
+ },
+ {
+  "q": "Is there pork in tonkotsu ramen?",
+  "expect": "brief"
+ },
+ {
+  "q": "Is there proof that sake is good for your skin?",
+  "expect": "brief"
+ },
+ {
+  "q": "Is there seating halfway up the steps?",
+  "expect": "brief"
+ },
+ {
+  "q": "Is tipping expected in Japan?",
+  "expect": "brief"
+ },
+ {
+  "q": "Is Tokyo Skytree earthquake-proof?",
+  "expect": "brief"
+ },
+ {
+  "q": "Is walking 8,000 steps enough?",
+  "expect": "brief"
+ },
+ {
+  "q": "It doesn't need to be detailed, what's 18% of 50?",
+  "expect": "brief"
+ },
+ {
+  "q": "Just give me the answer, don't explain it.",
+  "expect": "brief"
+ },
+ {
+  "q": "Just give me the number, no working.",
+  "expect": "brief"
+ },
+ {
+  "q": "just the answer i dont need you to walk me through it whats the volume of a sphere with radius 3",
+  "expect": "brief"
+ },
+ {
+  "q": "just the answer no steps what's two to the tenth",
+  "expect": "brief"
+ },
+ {
+  "q": "Just the answer please. What's 2 microfarads and 3 microfarads in series?",
+  "expect": "brief"
+ },
+ {
+  "q": "Just the answer, no steps or explanation. What's 9 times 13?",
+  "expect": "brief"
+ },
+ {
+  "q": "Just the answer, no steps, no explanation.",
+  "expect": "brief"
+ },
+ {
+  "q": "Just the answer, no steps. What's the derivative of the natural log of x squared?",
+  "expect": "brief"
+ },
+ {
+  "q": "Just the answer, step by step is not needed.",
+  "expect": "brief"
+ },
+ {
+  "q": "Just the answer: what's 23 times 47?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "Just the answer.",
+  "expect": "brief"
+ },
+ {
+  "q": "Just the final answer, I don't want to see the steps.",
+  "expect": "brief"
+ },
+ {
+  "q": "Just the final answer, skip the steps.",
+  "expect": "brief"
+ },
+ {
+  "q": "Just the number, please.",
+  "expect": "brief"
+ },
+ {
+  "q": "Keep it brief, no need to explain. What's an ETF?",
+  "expect": "brief"
+ },
+ {
+  "q": "Keep it short, no big explanation. What's a yen worth in dollars?",
+  "expect": "brief"
+ },
+ {
+  "q": "Keep it short, no detailed explanation. What causes tides?",
+  "expect": "brief"
+ },
+ {
+  "q": "Keep it short, no step by step. 12 times 15?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "Less detailed please, what's 25% of 80?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "lets say i got a 82 a 91 and a 77 on my tests whats my average just the answer",
+  "expect": "brief"
+ },
+ {
+  "q": "Louder, please.",
+  "expect": "brief"
+ },
+ {
+  "q": "My feet are killing me from all the steps. What's good for blisters?",
+  "expect": "brief"
+ },
+ {
+  "q": "My key card doesn't work. How do I explain that to the front desk in Japanese?",
+  "expect": "brief"
+ },
+ {
+  "q": "my teacher said show your work on the test do i lose points if i dont",
+  "expect": "brief"
+ },
+ {
+  "q": "My watch says 12000 steps, is that good?",
+  "expect": "brief"
+ },
+ {
+  "q": "Never mind the long explanation, what's the answer to 6 times 7?",
+  "expect": "brief"
+ },
+ {
+  "q": "Never mind the steps, what's the final answer?",
+  "expect": "brief"
+ },
+ {
+  "q": "No detail, just the number. What's 13 squared?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "No details, just yes or no: is tap water safe in Japan?",
+  "expect": "brief"
+ },
+ {
+  "q": "No explanation needed. What year did Japan surrender?",
+  "expect": "brief"
+ },
+ {
+  "q": "No explanation or steps, what's 12 times 12?",
+  "expect": "brief"
+ },
+ {
+  "q": "No explanation please, what's the integral of cosine x?",
+  "expect": "brief"
+ },
+ {
+  "q": "No explanation, just tell me which one's cheaper.",
+  "expect": "brief"
+ },
+ {
+  "q": "No explanation, what is 15 percent of 80?",
+  "expect": "brief"
+ },
+ {
+  "q": "No explanation, what's the capital of Australia?",
+  "expect": "brief"
+ },
+ {
+  "q": "No in-depth explanation, what's an ETF?",
+  "expect": "brief"
+ },
+ {
+  "q": "No lengthy explanation, why are trains so punctual in Japan?",
+  "expect": "brief"
+ },
+ {
+  "q": "No long as explanation, just tell me the capital of Australia.",
+  "expect": "brief"
+ },
+ {
+  "q": "No long explanation please, what's the population of Tokyo?",
+  "expect": "brief"
+ },
+ {
+  "q": "No long explanation please. What's the moment of inertia of a solid disk about its center?",
+  "expect": "brief"
+ },
+ {
+  "q": "No long explanation, but what's the difference between Suica and Pasmo?",
+  "expect": "brief"
+ },
+ {
+  "q": "No long explanation, what's the capital of Australia?",
+  "expect": "brief"
+ },
+ {
+  "q": "No long-winded explanation, what is a 401k?",
+  "expect": "brief"
+ },
+ {
+  "q": "No need for a long explanation, what's 8 times 7?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "No need for details, what's the JR Pass price?",
+  "expect": "brief"
+ },
+ {
+  "q": "No need for steps, what's 6 factorial?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "No need to explain, what's 12 times 12?",
+  "expect": "brief"
+ },
+ {
+  "q": "No need to show the work, what is 7 cubed?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "No really long explanation please, what's the speed of light?",
+  "expect": "brief"
+ },
+ {
+  "q": "No step by step, what's 9 cubed?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "No step by step, what's the derivative of e to the 2x?",
+  "expect": "brief"
+ },
+ {
+  "q": "No step-by-step please, what's 18 squared?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "No steps and no long explanation, what's 6 factorial?",
+  "expect": "brief"
+ },
+ {
+  "q": "No steps needed, what is the cube root of 27?",
+  "expect": "brief"
+ },
+ {
+  "q": "No steps needed, what's 14 times 16?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "No steps or explanation, what's 12 times 12?",
+  "expect": "brief"
+ },
+ {
+  "q": "No steps, no explanation, just the answer.",
+  "expect": "brief"
+ },
+ {
+  "q": "No steps, no explanation, what's 12 times 12?",
+  "expect": "brief"
+ },
+ {
+  "q": "No steps, what's the derivative of ln x?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "No super detailed answer, what does GDP mean?",
+  "expect": "brief"
+ },
+ {
+  "q": "No working or explanation, just the number. What's 15% of 80?",
+  "expect": "brief"
+ },
+ {
+  "q": "No working, just the answer.",
+  "expect": "brief"
+ },
+ {
+  "q": "No, I meant what is 9 times 7?",
+  "expect": "brief"
+ },
+ {
+  "q": "No, what is 9 times 13?",
+  "expect": "brief"
+ },
+ {
+  "q": "Not a long answer please. What's the time difference between Tokyo and Miami?",
+  "expect": "brief"
+ },
+ {
+  "q": "Not in detail, just roughly, how far is Kyoto from Tokyo?",
+  "expect": "brief"
+ },
+ {
+  "q": "Not step by step, just tell me the answer.",
+  "expect": "brief"
+ },
+ {
+  "q": "Not step by step, just the answer. Derivative of x to the forth.",
+  "expect": "brief"
+ },
+ {
+  "q": "Not sure, but is Kyoto colder than Tokyo in March?",
+  "expect": "brief"
+ },
+ {
+  "q": "Not sure, what time is it in Tokyo?",
+  "expect": "brief"
+ },
+ {
+  "q": "Nothing detailed, just a quick answer: what's the tallest mountain in Japan?",
+  "expect": "brief"
+ },
+ {
+  "q": "Nothing long, what's the tallest mountain in Japan?",
+  "expect": "brief"
+ },
+ {
+  "q": "ok so solve 2x plus 7 equals 19 just gimme x no steps",
+  "expect": "brief"
+ },
+ {
+  "q": "ok thats way too long just tell me the answer",
+  "expect": "brief"
+ },
+ {
+  "q": "okay so i'm at kyoto station and i wanna get to the onsen in kinosaki and i've got the jr pass so is that covered or do i pay extra and like which train do i take",
+  "expect": "brief"
+ },
+ {
+  "q": "okay so like whats 3/8 as a decimal and dont do the whole step by step thing just tell me",
+  "expect": "brief"
+ },
+ {
+  "q": "Okay so, like, who was the first president to live in the White House?",
+  "expect": "brief"
+ },
+ {
+  "q": "Okay so, what's the probability of rolling 2 sixes in a row? Keep it short, I'm not trying to read an essay.",
+  "expect": "brief"
+ },
+ {
+  "q": "Okay, and what if the mass is doubled?",
+  "expect": "brief"
+ },
+ {
+  "q": "Okay, cutoff frequency for an RC low pass with 1k and 0.1 microfarads?",
+  "expect": "brief"
+ },
+ {
+  "q": "Okay, so what's the Laplace transform of e to the negative 3t?",
+  "expect": "brief"
+ },
+ {
+  "q": "Okay, so what's the square root of 144?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "Okay, what's the next step?",
+  "expect": "brief"
+ },
+ {
+  "q": "Okay, write 45% as a fraction in simplest form.",
+  "expect": "brief"
+ },
+ {
+  "q": "On paper, is the Shinkansen faster than flying from Tokyo to Osaka?",
+  "expect": "brief"
+ },
+ {
+  "q": "Our rental car broke down on the expressway. What number do I call?",
+  "expect": "brief"
+ },
+ {
+  "q": "Quick answer, no long ass explanation. What's 15% of 60?",
+  "expect": "brief"
+ },
+ {
+  "q": "Quick answer, no long explanation, what is the integral of cosine x?",
+  "expect": "brief"
+ },
+ {
+  "q": "Quick answer, no long explanation, what's the integral of cosine x?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "Quick answer, no long-ass explanation. What's 15% of 60?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "Quick one, no long explanation, what's 1011 0110 in hex?",
+  "expect": "brief"
+ },
+ {
+  "q": "Quick question, what's the hybridization of the carbon in methane?",
+  "expect": "brief"
+ },
+ {
+  "q": "Quickly, without going into detail, what's the JR Pass?",
+  "expect": "brief"
+ },
+ {
+  "q": "Real quick, does Python pass lists by reference or by value?",
+  "expect": "brief"
+ },
+ {
+  "q": "Roughly how many steps does it take to walk around the Imperial Palace?",
+  "expect": "brief"
+ },
+ {
+  "q": "Round that to two decimal places.",
+  "expect": "brief"
+ },
+ {
+  "q": "Say that again?",
+  "expect": "brief"
+ },
+ {
+  "q": "Short and sweet, no explanation: what's the time difference with Florida?",
+  "expect": "brief"
+ },
+ {
+  "q": "Short answer only, why is the yen weak?",
+  "expect": "brief"
+ },
+ {
+  "q": "Short answer, don't go into detail. Why did the Edo period end?",
+  "expect": "brief"
+ },
+ {
+  "q": "Short answer, I don't need all the details. What is a black hole?",
+  "expect": "brief"
+ },
+ {
+  "q": "Short version, not the long answer. Why is Japan so safe?",
+  "expect": "brief"
+ },
+ {
+  "q": "Should I even bother showing my work on the quiz if he only grades the final answer?",
+  "expect": "brief"
+ },
+ {
+  "q": "Should I take the steps or the elevator?",
+  "expect": "brief"
+ },
+ {
+  "q": "Should I wear sneakers for the steps?",
+  "expect": "brief"
+ },
+ {
+  "q": "Show me a good cafe to work from near Shibuya.",
+  "expect": "brief"
+ },
+ {
+  "q": "Show me how far it is to Asakusa.",
+  "expect": "brief"
+ },
+ {
+  "q": "Show me how much 50 dollars is in yen.",
+  "expect": "brief"
+ },
+ {
+  "q": "Show me how to ask for the check in Japanese.",
+  "expect": "brief"
+ },
+ {
+  "q": "Show me how to get to Shibuya station.",
+  "expect": "brief"
+ },
+ {
+  "q": "Show me how to pronounce ryokan.",
+  "expect": "brief"
+ },
+ {
+  "q": "Show me how to say good night in Japanese.",
+  "expect": "brief"
+ },
+ {
+  "q": "Show me how to say thank you in Japanese.",
+  "expect": "brief"
+ },
+ {
+  "q": "Show me how to say, where is the bathroom, in Japanese.",
+  "expect": "brief"
+ },
+ {
+  "q": "Show me how to write Lucas in katakana.",
+  "expect": "brief"
+ },
+ {
+  "q": "Show me the way to the nearest station.",
+  "expect": "brief"
+ },
+ {
+  "q": "Show me where that is on the map.",
+  "expect": "brief"
+ },
+ {
+  "q": "show me where the nearest combini is",
+  "expect": "brief"
+ },
+ {
+  "q": "Simplify the square root of 50.",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "Skip the explaining, how many calories in a onigiri?",
+  "expect": "brief"
+ },
+ {
+  "q": "Skip the explanation, how far is Nara from Kyoto?",
+  "expect": "brief"
+ },
+ {
+  "q": "Skip the explanation, what is the derivative of sine x?",
+  "expect": "brief"
+ },
+ {
+  "q": "Skip the explanation. What's 2 to the 16th?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "Skip the long explanation, what's 13 squared?",
+  "expect": "brief"
+ },
+ {
+  "q": "Skip the proof. Does every tree with n vertices have n minus 1 edges?",
+  "expect": "brief"
+ },
+ {
+  "q": "Skip the steps and the explanation, what's 12 times 12?",
+  "expect": "brief"
+ },
+ {
+  "q": "Skip the steps this time, what's the derivative of tan x?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "Skip the steps, what is 7 times 8?",
+  "expect": "brief"
+ },
+ {
+  "q": "skip the work just whats 17 squared",
+  "expect": "brief"
+ },
+ {
+  "q": "Solve 2x plus 5 equals 13.",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "Solve for y, 3y minus 2 equals 10.",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "Solve it, no steps.",
+  "expect": "brief"
+ },
+ {
+  "q": "Solve x squared minus 4 equals 0.",
+  "expect": "brief"
+ },
+ {
+  "q": "Sorry, say that again?",
+  "expect": "brief"
+ },
+ {
+  "q": "Spare me the explanation, what's 7 squared?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "Spare me the long explanation, what's a credit score?",
+  "expect": "brief"
+ },
+ {
+  "q": "Stop explaining, just tell me 7 times 8.",
+  "expect": "brief"
+ },
+ {
+  "q": "sumimasen how do i say where is the eki in japanese",
+  "expect": "brief"
+ },
+ {
+  "q": "Tell me about the steps at Fushimi Inari.",
+  "expect": "brief"
+ },
+ {
+  "q": "Thanks.",
+  "expect": "brief"
+ },
+ {
+  "q": "The hotel is 18,000 yen a night for 4 nights, plus 200 yen tax per night. What's the total?",
+  "expect": "brief"
+ },
+ {
+  "q": "The ticket gate just beeped and closed on me. What did I do wrong?",
+  "expect": "brief"
+ },
+ {
+  "q": "Three 1k resistors in parallel, what's the equivalent resistance?",
+  "expect": "brief"
+ },
+ {
+  "q": "tldr whats the formula for the area of a trapezoid",
+  "expect": "brief"
+ },
+ {
+  "q": "Too detailed. What's the short answer?",
+  "expect": "brief"
+ },
+ {
+  "q": "uh hey so um what's, how do you, never mind, how do you say excuse me to get the waiter's attention",
+  "expect": "brief"
+ },
+ {
+  "q": "uh whats the break even point if i sell cupcakes for 3 bucks each and they cost like a dollar 20 to make and i spent 90 on the stand",
+  "expect": "brief"
+ },
+ {
+  "q": "Uh, what is the derivative of cosine of 2x?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "Uh, what's 3/4 plus 2/3?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "Uh, what's 7 factorial? Don't show your work, I just need the number.",
+  "expect": "brief"
+ },
+ {
+  "q": "Uh, what's the difference between an alligator and a crocodile? No long explanation.",
+  "expect": "brief"
+ },
+ {
+  "q": "Uh, what's the, no wait, what's the integral of x squared from zero to three?",
+  "expect": "brief"
+ },
+ {
+  "q": "um whats 15 percent of 84",
+  "expect": "brief"
+ },
+ {
+  "q": "um why is the sky blue",
+  "expect": "brief"
+ },
+ {
+  "q": "Um, what's the derivative of x cubed?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "We've got 23,000 yen left for 5 days. How much is that per day?",
+  "expect": "brief"
+ },
+ {
+  "q": "What about for 5?",
+  "expect": "brief"
+ },
+ {
+  "q": "What are 10,000 steps in kilometers?",
+  "expect": "brief"
+ },
+ {
+  "q": "What are the partial derivatives of xy?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "What are the roots of x squared minus 4x minus 12?",
+  "expect": "brief"
+ },
+ {
+  "q": "What are the speed limits on Japanese highways?",
+  "expect": "brief"
+ },
+ {
+  "q": "What are the working hours of the post office in Shinjuku?",
+  "expect": "brief"
+ },
+ {
+  "q": "What counts as proof of age there?",
+  "expect": "brief"
+ },
+ {
+  "q": "What did Einstein prove about light?",
+  "expect": "brief"
+ },
+ {
+  "q": "What did the Meiji Restoration change?",
+  "expect": "brief"
+ },
+ {
+  "q": "What do I need to prove I'm over 20 to buy alcohol?",
+  "expect": "brief"
+ },
+ {
+  "q": "What do I write down for occupation on the landing card?",
+  "expect": "brief"
+ },
+ {
+  "q": "What do you get if you convolve a signal with a delta function?",
+  "expect": "brief"
+ },
+ {
+  "q": "What does A B plus A not B simplify to?",
+  "expect": "brief"
+ },
+ {
+  "q": "What does a break statement do inside a nested loop in Java?",
+  "expect": "brief"
+ },
+ {
+  "q": "What does a JK flip-flop do when J and K are both 1?",
+  "expect": "brief"
+ },
+ {
+  "q": "What does ashimoto ni gochuui kudasai mean? They keep saying it on the platform.",
+  "expect": "brief"
+ },
+ {
+  "q": "What does irasshaimase mean?",
+  "expect": "brief"
+ },
+ {
+  "q": "What does ita daki mas mean?",
+  "expect": "brief"
+ },
+ {
+  "q": "What does oomori mean on a ramen menu?",
+  "expect": "brief"
+ },
+ {
+  "q": "What does sumimasen mean, and when do I say it?",
+  "expect": "brief"
+ },
+ {
+  "q": "What does that mean?",
+  "expect": "brief"
+ },
+ {
+  "q": "What does the arrow operator do in C?",
+  "expect": "brief"
+ },
+ {
+  "q": "What does the explain command do in Postgres?",
+  "expect": "brief"
+ },
+ {
+  "q": "What does the principle of detailed balance say?",
+  "expect": "brief"
+ },
+ {
+  "q": "What does the word kawaii derive from?",
+  "expect": "brief"
+ },
+ {
+  "q": "What if x is negative?",
+  "expect": "brief"
+ },
+ {
+  "q": "What is 17 times 23?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "What is 2 to the 10th power?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "What is 5 plus 5?",
+  "expect": "brief"
+ },
+ {
+  "q": "What is a step function?",
+  "expect": "brief"
+ },
+ {
+  "q": "What is log base 2 of 64?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "What is the antiderivative of e to the x?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "What is the capital of Japan?",
+  "expect": "brief"
+ },
+ {
+  "q": "What is the cross product of i and j?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "What is the derivative of sinh x?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "What is the eigenvalue of the identity matrix?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "What is the gradient of x y z?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "What is the limit of 1 over n as n goes to infinity?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "What is the Maclaurin series of cosine?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "What is the sum of the interior angles of a hexagon?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "What is the z-transform of a unit impulse?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "what proof is everclear",
+  "expect": "brief"
+ },
+ {
+  "q": "What should I write on the form when I check out?",
+  "expect": "brief"
+ },
+ {
+  "q": "What should I write on the immigration card?",
+  "expect": "brief"
+ },
+ {
+  "q": "What time do they close the steps at the shrine?",
+  "expect": "brief"
+ },
+ {
+  "q": "What time does the last train leave?",
+  "expect": "brief"
+ },
+ {
+  "q": "What time does the last Yamanote Line train leave Shibuya?",
+  "expect": "brief"
+ },
+ {
+  "q": "What time does the light show start? I get off work at 8.",
+  "expect": "brief"
+ },
+ {
+  "q": "What's 0.15 times 360?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "What's 12 factorial?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "What's 12 times 12, I don't need an explanation.",
+  "expect": "brief"
+ },
+ {
+  "q": "What's 12 times 12? No explanation.",
+  "expect": "brief"
+ },
+ {
+  "q": "What's 15% of 240?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "What's 15% off 12,800 yen? Actually, don't show the work, just the number.",
+  "expect": "brief"
+ },
+ {
+  "q": "What's 48 divided by 6?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "What's 64 squared?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "What's 7 eighths of 64?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "What's 8% sales tax on 1,200 yen?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "What's a good number of steps per day?",
+  "expect": "brief"
+ },
+ {
+  "q": "What's a good place to work remotely in Kyoto? Show me some options.",
+  "expect": "brief"
+ },
+ {
+  "q": "What's a proof of concept?",
+  "expect": "brief"
+ },
+ {
+  "q": "What's a step function?",
+  "expect": "brief"
+ },
+ {
+  "q": "What's at the top of the steps?",
+  "expect": "brief"
+ },
+ {
+  "q": "What's e to the i pi?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "What's it called when you prove something by assuming the opposite is true?",
+  "expect": "brief"
+ },
+ {
+  "q": "What's log base to of 64?",
+  "expect": "brief"
+ },
+ {
+  "q": "What's negative 45 in 8-bit two's complement?",
+  "expect": "brief"
+ },
+ {
+  "q": "what's seven factorial no need to walk me through it",
+  "expect": "brief"
+ },
+ {
+  "q": "What's sine of pi over 2?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "What's that work out to per person?",
+  "expect": "brief"
+ },
+ {
+  "q": "What's the actual difference between a latch and a flip-flop?",
+  "expect": "brief"
+ },
+ {
+  "q": "What's the antiderivative of arcsin x?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "What's the antiderivative of arctan x?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "What's the antiderivative of natural log of x?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "What's the antiderivative of secant x?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "What's the arc length formula?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "What's the area of a circle with radius 5?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "What's the best way to get from Kyoto to Osaka?",
+  "expect": "brief"
+ },
+ {
+  "q": "What's the big O for a hash table lookup?",
+  "expect": "brief"
+ },
+ {
+  "q": "What's the boiling point of water at the top of Mount Fuji?",
+  "expect": "brief"
+ },
+ {
+  "q": "What's the capital of Australia, and don't give me a whole essay.",
+  "expect": "brief"
+ },
+ {
+  "q": "What's the capital of Australia?",
+  "expect": "brief"
+ },
+ {
+  "q": "What's the capital of France, no long explanation.",
+  "expect": "brief"
+ },
+ {
+  "q": "What's the curl of a gradient field?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "What's the current through a 4.7k resistor with 9 volts across it?",
+  "expect": "brief"
+ },
+ {
+  "q": "What's the derivation of the word karaoke?",
+  "expect": "brief"
+ },
+ {
+  "q": "what's the derivative of e to the x and why is it the same thing",
+  "expect": "brief"
+ },
+ {
+  "q": "What's the derivative of sine of 2x?",
+  "expect": "brief"
+ },
+ {
+  "q": "What's the derivative of the unit step function?",
+  "expect": "brief"
+ },
+ {
+  "q": "What's the determinant of the matrix 1, 2, 3, 4?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "What's the dielectric breakdown strength of dry air?",
+  "expect": "brief"
+ },
+ {
+  "q": "What's the equivalent capacitance of a 2 microfarad and a 3 microfarad capacitor in series?",
+  "expect": "brief"
+ },
+ {
+  "q": "What's the etiquette for tattoos at an onsen?",
+  "expect": "brief"
+ },
+ {
+  "q": "What's the Fourier transform of a Gaussian?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "What's the Fourier transform of a rectangular pulse?",
+  "expect": "brief"
+ },
+ {
+  "q": "What's the gain of a non-inverting op amp with a 10k feedback resistor and 2.2k to ground?",
+  "expect": "brief"
+ },
+ {
+  "q": "What's the GCD of 84 and 36?",
+  "expect": "brief"
+ },
+ {
+  "q": "What's the heavy side step function?",
+  "expect": "brief"
+ },
+ {
+  "q": "What's the hypotenuse if the legs are 5 and 12?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "What's the integral of 1 over x?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "What's the integral of cosine x?",
+  "expect": "brief"
+ },
+ {
+  "q": "What's the integral of sine squared x?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "What's the inverse Fourier transform of a delta function?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "What's the inverse Laplace transform of 1 over s squared?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "What's the inverse of the 2 by 2 matrix with rows 1, 2 and 3, 4?",
+  "expect": "brief"
+ },
+ {
+  "q": "What's the Japanese word for explanation?",
+  "expect": "brief"
+ },
+ {
+  "q": "What's the Japanese word for stairs?",
+  "expect": "brief"
+ },
+ {
+  "q": "What's the Japanese word for steps?",
+  "expect": "brief"
+ },
+ {
+  "q": "What's the Laplace transform of cosine of 3t?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "What's the Laplace transform of e to the at?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "What's the Laplace transform of e to the minus 3t?",
+  "expect": "brief"
+ },
+ {
+  "q": "What's the Laplace transform of the unit step function?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "What's the limit of sine x over x as x goes to 0?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "What's the molar mass of sulfuric acid?",
+  "expect": "brief"
+ },
+ {
+  "q": "What's the most detailed guidebook for Kyoto?",
+  "expect": "brief"
+ },
+ {
+  "q": "What's the most elaborate castle in Japan?",
+  "expect": "brief"
+ },
+ {
+  "q": "What's the natural log of e squared?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "What's the next train after that?",
+  "expect": "brief"
+ },
+ {
+  "q": "What's the number for an ambulance in Japan?",
+  "expect": "brief"
+ },
+ {
+  "q": "What's the number for the Japan tourist hotline? I want to write it down.",
+  "expect": "brief"
+ },
+ {
+  "q": "What's the pH of 0.001 molar HCl?",
+  "expect": "brief"
+ },
+ {
+  "q": "What's the probability of rolling two sixes?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "What's the process for getting tax free at the department store?",
+  "expect": "brief"
+ },
+ {
+  "q": "What's the proof requirement for a Japanese visa?",
+  "expect": "brief"
+ },
+ {
+  "q": "What's the reverse breakdown voltage of a 1N4148?",
+  "expect": "brief"
+ },
+ {
+  "q": "What's the second derivative of x to the fourth?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "What's the slope of y equals 4x minus 1?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "What's the speed of light?",
+  "expect": "brief"
+ },
+ {
+  "q": "What's the standard deviation of 2, 4, 4, 4, 5, 5, 7, and 9?",
+  "expect": "brief"
+ },
+ {
+  "q": "What's the step count to the top of Mount Takao?",
+  "expect": "brief"
+ },
+ {
+  "q": "What's the step-free route from the Shinkansen gates to the taxi stand at Kyoto Station?",
+  "expect": "brief"
+ },
+ {
+  "q": "What's the Taylor series of e to the x?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "What's the time complexity of binary search?",
+  "expect": "brief"
+ },
+ {
+  "q": "What's the time constant for a 10k resistor and a 100 microfarad cap?",
+  "expect": "brief"
+ },
+ {
+  "q": "what's the um the limit as x goes to zero of sign of x over x",
+  "expect": "brief"
+ },
+ {
+  "q": "What's the work function of copper?",
+  "expect": "brief"
+ },
+ {
+  "q": "What's x squared times x cubed?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "What's your source on that?",
+  "expect": "brief"
+ },
+ {
+  "q": "whats a proof by induction",
+  "expect": "brief"
+ },
+ {
+  "q": "whats co sign of sixty degrees",
+  "expect": "brief"
+ },
+ {
+  "q": "whats the area of a circle with a 6 inch radius no long-ass explanation pls",
+  "expect": "brief"
+ },
+ {
+  "q": "whats the derivative of x squared times sin x no long as explanation just the answer",
+  "expect": "brief"
+ },
+ {
+  "q": "whats the fastest way from cdg to the eiffel tower no long explanation",
+  "expect": "brief"
+ },
+ {
+  "q": "When did World War 2 end?",
+  "expect": "brief"
+ },
+ {
+  "q": "When's their lunch break?",
+  "expect": "brief"
+ },
+ {
+  "q": "Where are the Spanish Steps?",
+  "expect": "brief"
+ },
+ {
+  "q": "Where are the steps to the platform?",
+  "expect": "brief"
+ },
+ {
+  "q": "Where can I break a 10,000 yen note? The bus only takes coins and 1,000 yen bills.",
+  "expect": "brief"
+ },
+ {
+  "q": "Where can I find a detailed train map?",
+  "expect": "brief"
+ },
+ {
+  "q": "Where can I get a detailed map of Kyoto?",
+  "expect": "brief"
+ },
+ {
+  "q": "Where can I get a detailed map of the Kumano Kodo trail?",
+  "expect": "brief"
+ },
+ {
+  "q": "Where can I see the work of Hokusai in Tokyo?",
+  "expect": "brief"
+ },
+ {
+  "q": "Where can I watch the full version of Spirited Away?",
+  "expect": "brief"
+ },
+ {
+  "q": "Where does the name Tokyo derive from?",
+  "expect": "brief"
+ },
+ {
+  "q": "Where does the word tsunami derive from?",
+  "expect": "brief"
+ },
+ {
+  "q": "Where's a detailed English map of the Tokyo subway?",
+  "expect": "brief"
+ },
+ {
+  "q": "Which exit has steps instead of escalators?",
+  "expect": "brief"
+ },
+ {
+  "q": "Which law explains why ice floats?",
+  "expect": "brief"
+ },
+ {
+  "q": "Which line is that on?",
+  "expect": "brief"
+ },
+ {
+  "q": "Which shrine has the most steps in Kyoto?",
+  "expect": "brief"
+ },
+ {
+  "q": "Which theory explains why the sky is blue?",
+  "expect": "brief"
+ },
+ {
+  "q": "Who discovered penicillin?",
+  "expect": "brief"
+ },
+ {
+  "q": "Who explained gravity first, Newton or Galileo?",
+  "expect": "brief"
+ },
+ {
+  "q": "Who explained the concept of wabi-sabi to the West?",
+  "expect": "brief"
+ },
+ {
+  "q": "Who explained the theory of evolution?",
+  "expect": "brief"
+ },
+ {
+  "q": "Who first explained how rainbows form?",
+  "expect": "brief"
+ },
+ {
+  "q": "Who first explained the photoelectric effect?",
+  "expect": "brief"
+ },
+ {
+  "q": "Who proved Fermat's Last Theorem?",
+  "expect": "brief"
+ },
+ {
+  "q": "Who walked on the moon first?",
+  "expect": "brief"
+ },
+ {
+  "q": "Who wrote Pride and Prejudice?",
+  "expect": "brief"
+ },
+ {
+  "q": "Who wrote the theme song for the show Friends?",
+  "expect": "brief"
+ },
+ {
+  "q": "Why are Japanese bento boxes so elaborate?",
+  "expect": "brief"
+ },
+ {
+  "q": "Why are the carvings at Nikko Toshogu so detailed?",
+  "expect": "brief"
+ },
+ {
+  "q": "why did the roman empire fall just the short version",
+  "expect": "brief"
+ },
+ {
+  "q": "Why did the train break down?",
+  "expect": "brief"
+ },
+ {
+  "q": "Why do Japanese gardens look so elaborate?",
+  "expect": "brief"
+ },
+ {
+  "q": "why do my ears pop on the shinkansen in the tunnels",
+  "expect": "brief"
+ },
+ {
+  "q": "Why do people clap twice at shrines but not at temples?",
+  "expect": "brief"
+ },
+ {
+  "q": "Why do we add plus C when we integrate?",
+  "expect": "brief"
+ },
+ {
+  "q": "Why does a spinning bike wheel stay upright?",
+  "expect": "brief"
+ },
+ {
+  "q": "Why does my C program crash when I free the same pointer twice?",
+  "expect": "brief"
+ },
+ {
+  "q": "Why does the sign flip?",
+  "expect": "brief"
+ },
+ {
+  "q": "Why doesn't any current go into the inputs of an ideal op amp?",
+  "expect": "brief"
+ },
+ {
+  "q": "Why don't trains run late in Japan?",
+  "expect": "brief"
+ },
+ {
+  "q": "why is 0.9 repeating equal to 1 tho",
+  "expect": "brief"
+ },
+ {
+  "q": "Why is it so expensive?",
+  "expect": "brief"
+ },
+ {
+  "q": "Why is Japanese packaging so elaborate?",
+  "expect": "brief"
+ },
+ {
+  "q": "Why is the sky blue?",
+  "expect": "brief"
+ },
+ {
+  "q": "Why is water a polar molecule?",
+  "expect": "brief"
+ },
+ {
+  "q": "Will immigration ask me for proof of a return flight?",
+  "expect": "brief"
+ },
+ {
+  "q": "Will it rain on the steps tomorrow?",
+  "expect": "brief"
+ },
+ {
+  "q": "Will my knees survive the steps at Kotohira?",
+  "expect": "brief"
+ },
+ {
+  "q": "will people understand me if i just speak english at the konbini",
+  "expect": "brief"
+ },
+ {
+  "q": "Will they understand English there?",
+  "expect": "brief"
+ },
+ {
+  "q": "Without a long explanation, what's an IC card?",
+  "expect": "brief"
+ },
+ {
+  "q": "Without a reservation, can I get into the Ghibli Museum?",
+  "expect": "brief"
+ },
+ {
+  "q": "Without explaining, how many moons does Mars have?",
+  "expect": "brief"
+ },
+ {
+  "q": "Without going into detail, how does a jet engine work?",
+  "expect": "brief"
+ },
+ {
+  "q": "Without showing the steps, what's 2 to the 20th?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "Without steps or explanation, factor x squared minus 9.",
+  "expect": "brief"
+ },
+ {
+  "q": "Without steps, factor x squared minus 9.",
+  "expect": "brief"
+ },
+ {
+  "q": "Without the long explanation, what's a VAT refund?",
+  "expect": "brief"
+ },
+ {
+  "q": "Without the long explanation, why is the sky blue?",
+  "expect": "brief"
+ },
+ {
+  "q": "Without the step-by-step, what's 25% of 640?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "Without the steps or the explanation, what's 6 factorial?",
+  "expect": "brief"
+ },
+ {
+  "q": "Work out 340 divided by 17.",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "Work out how much I owe. 2 coffees at 480 and a sandwich at 620.",
+  "expect": "brief"
+ },
+ {
+  "q": "Work out the tip on 48 dollars.",
+  "expect": "brief"
+ },
+ {
+  "q": "Yamadera is supposed to be like 1,000 steps. Is there any other way up?",
+  "expect": "brief"
+ },
+ {
+  "q": "yo whats 18 times 23 dont explain it",
+  "expect": "brief"
+ },
+ {
+  "q": "You don't have to explain. What's the capital of Australia?",
+  "expect": "brief"
+ },
+ {
+  "q": "You don't have to show you're work, just tell me what x is if for x minus 7 equals 21.",
+  "expect": "brief"
+ },
+ {
+  "q": "You don't have to show your work. What's 81 divided by 9?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "You don't need to explain it, what's 3 to the 4th?",
+  "expect": "brief"
+ },
+ {
+  "q": "You don't need to explain, what's the tallest building in Japan?",
+  "expect": "brief"
+ },
+ {
+  "q": "You don't need to show the steps, just tell me what 17 times 19 is.",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "You don't need to walk me through it, what's 15 squared?",
+  "expect": "brief",
+  "math": true
+ },
+ {
+  "q": "A 12 volt battery is hooked up to a 4 ohm and a 6 ohm resistor in parallel. Find the total current and show every step.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Add 0110 and 1101 in two's complement bit by bit, carries included.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Add steps.",
+  "expect": "detailed"
+ },
+ {
+  "q": "And now the steps please.",
+  "expect": "detailed"
+ },
+ {
+  "q": "And the steps?",
+  "expect": "detailed"
+ },
+ {
+  "q": "And what are the steps for part b?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Answer with steps, what is 15% of 80?",
+  "expect": "detailed"
+ },
+ {
+  "q": "brake it down for me how many ways can i pick three toppings out of eight",
+  "expect": "detailed"
+ },
+ {
+  "q": "break down how credit scores work like im 5",
+  "expect": "detailed"
+ },
+ {
+  "q": "break down how paris metro tickets work cuz im confused af",
+  "expect": "detailed"
+ },
+ {
+  "q": "Break down how the JR Pass pricing works.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Break down the cost of a week in Tokyo.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Break down the solution.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Break it down for me, but don't make it long.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Break it down for me.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Break it down line by line.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Break it down step by step.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Break that down for me.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Can I get the steps for that?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Can I get the steps? Keep them short.",
+  "expect": "detailed"
+ },
+ {
+  "q": "can i get the working for that last one",
+  "expect": "detailed"
+ },
+ {
+  "q": "Can I have the steps?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Can I see the derivation for the voltage on a charging capacitor?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Can I see the steps?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Can I see your work?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Can you add more steps?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Can you be more detailed?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Can you break down how tax-free shopping works? I don't get the passport part.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Can you break down how to get the eigenvalues of the matrix 2, 1, 1, 2?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Can you break down how you got that?",
+  "expect": "detailed"
+ },
+ {
+  "q": "can you break down the JR pass versus just using Suica for my trip",
+  "expect": "detailed"
+ },
+ {
+  "q": "Can you break that integral down for me?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Can you break the steps down?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Can you derive the quadratic formula for me?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Can you do this one out longhand? 12 volt source, a 2k and a 4k in series, what's the current?",
+  "expect": "detailed"
+ },
+ {
+  "q": "can you drive the quadratic formula, like where it actually comes from",
+  "expect": "detailed"
+ },
+ {
+  "q": "Can you elaborate on that?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Can you elaborate on the second part?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Can you elaborate?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Can you explain in detail how tax-free shopping works?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Can you explain it, not too long though?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Can you explain that?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Can you explain why it's 2x?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Can you give me a detailed answer on how the yen exchange works?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Can you give steps?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Can you give the steps too?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Can you go into more detail on the second step?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Can you go into more detail?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Can you go through it slower, like line by line?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Can you go through it?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Can you go through that one line by line?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Can you include steps?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Can you justify that?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Can you list all of the steps?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Can you show all the steps?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Can you show me how you did it?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Can you show me the full working?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Can you show me the math behind that?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Can you show me what happens at each stage?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Can you show that?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Can you show the steps and not just the answer?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Can you show you're work on three fourths plus two fifths?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Can you show your thinking?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Can you show your work?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Can you solve 2x squared minus 8 equals 0 step-by-step?",
+  "expect": "detailed",
+  "math": true
+ },
+ {
+  "q": "Can you solve 5x minus 3 equals 12 and write out every step?",
+  "expect": "detailed",
+  "math": true
+ },
+ {
+  "q": "Can you talk me through the whole route?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Can you teach me how to do that one?",
+  "expect": "detailed"
+ },
+ {
+  "q": "can you walk me through buying a train ticket at the machine in tokyo station step by step",
+  "expect": "detailed"
+ },
+ {
+  "q": "Can you walk me through it without too much detail?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Can you work it out like you would on a whiteboard?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Can you write it down like you would on paper?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Can you write out the working?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Can you write that out like a homework solution?",
+  "expect": "detailed"
+ },
+ {
+  "q": "complete the square for x squared plus 6x plus 2 and like walked me through it",
+  "expect": "detailed"
+ },
+ {
+  "q": "Convert 0.625 to binary and show me the intermediate values.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Convert 25,000 yen to dollars at 148 yen per dollar, and write it out like you would on paper.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Could you add the steps?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Could you elaborate a bit more?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Could you go into more depth?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Could you go over the steps again?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Could you go over the steps?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Could you write the steps?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Derive it from first principles.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Derive that for me.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Derive the formula for kinetic energy from the work energy theorem.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Derive the formula for the area of a circle.",
+  "expect": "detailed",
+  "math": true
+ },
+ {
+  "q": "Derive the quadratic formula.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Derive v squared equals v naught squared plus 2a delta x for me.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Detailed answer please. What's the integral of sine squared x?",
+  "expect": "detailed",
+  "math": true
+ },
+ {
+  "q": "Detailed, please.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Dinner was 18,700 yen plus a 10% service charge, split 3 ways. Show your work.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Do I get the steps?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Do it again but with steps.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Do it like you would on paper.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Do it long hand for me. 348 times 27.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Do it the long way so I can follow along.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Do the integral of x sine x with steps.",
+  "expect": "detailed",
+  "math": true
+ },
+ {
+  "q": "Do the K-map for minterms 0, 2, 5, 7, 8, 10, 13 and 15 the way my professor would on the board, groupings and all.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Do the long division of 1,234 by 7 and show your work.",
+  "expect": "detailed",
+  "math": true
+ },
+ {
+  "q": "Do the steps again.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Do this one with steps please.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Don't explain it in words, just show the math.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Don't explain, just show me the steps.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Don't forget the steps.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Don't just give me the answer, show me the steps.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Don't just give me the answer.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Don't just tell me the answer, explain it.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Don't leave out any steps.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Don't only give me the answer, show the work.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Don't show the steps, just explain the idea.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Don't skip any steps.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Don't skip anything: find the output of an inverting op amp with a 10k input resistor, 33k feedback, and 0.5 volts in.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Don't skip the steps.",
+  "expect": "detailed"
+ },
+ {
+  "q": "dont just give me the answer for 3/4 plus 5/6 i wanna see how u got it",
+  "expect": "detailed"
+ },
+ {
+  "q": "Dry run bubble sort on 5, 3, 8, 1 and give me the array after every pass.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Elaborate on that.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Elaborate.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Expand on that.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Explain briefly, nothing too detailed. How does a transistor work?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Explain each step.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Explain how compound interest works.",
+  "expect": "detailed"
+ },
+ {
+  "q": "explain how the jr pass works in detail like which trains it covers and how to activate it",
+  "expect": "detailed"
+ },
+ {
+  "q": "Explain how the Shinkansen gets its power.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Explain how to complete the square.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Explain how to find the acceleration of a 2 kilogram block sliding down a 30 degree incline with a friction coefficient of 0.2.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Explain how you got that.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Explain how you got x equals 3.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Explain in detail how the JR Pass works, like which trains it covers and how seat reservations work.",
+  "expect": "detailed"
+ },
+ {
+  "q": "explain in detail how to find the mean median and mode of 4 8 8 10 15",
+  "expect": "detailed"
+ },
+ {
+  "q": "Explain in simple terms.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Explain it like I'm 5.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Explain it step by step but keep it short, no long explanation.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Explain it to me like I'm a freshman. What's a pointer in C?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Explain it, not too long. Why is the sky blue?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Explain my mistake.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Explain photosynthesis in detail.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Explain photosynthesis, but not in too much detail.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Explain photosynthesis.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Explain please.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Explain step by step how to get from Narita Airport to Shinjuku by train.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Explain the difference between ramen and udon.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Explain to me how a transistor works.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Explain why, without the long version.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Explain your answer.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Explain your steps.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Factor x squared minus 9, with the steps.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Factor x squared minus nine and show me what you did.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Factor x squared plus 7x plus 12 and show the steps.",
+  "expect": "detailed",
+  "math": true
+ },
+ {
+  "q": "Find the derivative of x squared times sine x and show your work.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Find the Fourier series of a square wave, and I want to see the integrals, not just the coefficients.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Find the hypotenuse if the legs are 9 and 12. Step by step, but no long explanation, okay?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Full explanation please.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Give all steps.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Give me a breakdown of how you got that.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Give me a detailed answer.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Give me a detailed description of how the Shinkansen brakes work.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Give me a detailed explanation of how a transistor works.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Give me a detailed explanation of why merge sort is n log n.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Give me a detailed rundown of the Golden Week holidays.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Give me a long, detailed answer.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Give me a short explanation, not a long one.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Give me all of the steps for that integral.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Give me an in-depth answer on why the yen is so weak.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Give me more detail.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Give me more steps.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Give me steps.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Give me the answer first, then the steps under it. Solve 2 to the x equals 32.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Give me the full breakdown of the Shinkansen fares.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Give me the full explanation.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Give me the full solution to 2x plus 3 equals 11.",
+  "expect": "detailed",
+  "math": true
+ },
+ {
+  "q": "Give me the full solution.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Give me the full steps.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Give me the full version.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Give me the how, not just the what.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Give me the long version.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Give me the long version. Mesh currents for a 10 volt and a 5 volt source sharing a 2 ohm resistor, with 4 ohms and 6 ohms on the outside.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Give me the onsen rules in order, like step one, step two.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Give me the play by play on fixing a flat bike tire.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Give me the step-by-step for buying a Suica.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Give me the steps but no long explanation, solve 2x plus 3 equals 9.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Give me the steps for converting negative 19 to two's complement, no explanation needed.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Give me the steps for the derivative of x cubed.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Give me the steps for the Visit Japan Web form. Step by step, no explanation.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Give me the steps to the answer.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Give me the working steps.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Give me the working, not a long essay.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Give me this math question with steps detailed, how you would write it down step by step.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Give me this math question with steps detailed, such as how you would write it down step by step.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Give me this math question with steps detailed.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Give the steps.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Go into detail about how the Shinkansen stays on time.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Go into detail.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Go over it again, slowly.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Go step by step on how to use an onsen.",
+  "expect": "detailed"
+ },
+ {
+  "q": "go through it line by line, how do you find the inverse of the matrix 1 2 3 4",
+  "expect": "detailed"
+ },
+ {
+  "q": "Go through the convolution of two unit rectangles one shift at a time.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Go through the steps.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Go through the whole eSIM setup with me, like what do I tap first?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Help me understand how the Japanese train system works.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Help me understand how you got there.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Hold on, how'd you get 2.02 seconds?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Hold on, where'd the 0.632 come from?",
+  "expect": "detailed"
+ },
+ {
+  "q": "hold up can you break that down",
+  "expect": "detailed"
+ },
+ {
+  "q": "How about the steps?",
+  "expect": "detailed"
+ },
+ {
+  "q": "How about with steps?",
+  "expect": "detailed"
+ },
+ {
+  "q": "How did you come up with that?",
+  "expect": "detailed"
+ },
+ {
+  "q": "How did you figure that out?",
+  "expect": "detailed"
+ },
+ {
+  "q": "How did you get 2x?",
+  "expect": "detailed"
+ },
+ {
+  "q": "How did you get negative 3?",
+  "expect": "detailed"
+ },
+ {
+  "q": "How did you get that?",
+  "expect": "detailed"
+ },
+ {
+  "q": "How did you get to 42?",
+  "expect": "detailed"
+ },
+ {
+  "q": "How did you prove that?",
+  "expect": "detailed"
+ },
+ {
+  "q": "How did you solve that?",
+  "expect": "detailed"
+ },
+ {
+  "q": "How did you work that out?",
+  "expect": "detailed"
+ },
+ {
+  "q": "how do i bow properly when i meet my host family give me the whole detailed version",
+  "expect": "detailed"
+ },
+ {
+  "q": "How do I solve 3x plus 7 equals 22?",
+  "expect": "detailed"
+ },
+ {
+  "q": "How do I use this coin laundry machine? Step by step, please, it's all in Japanese.",
+  "expect": "detailed"
+ },
+ {
+  "q": "How do I write out the solution?",
+  "expect": "detailed"
+ },
+ {
+  "q": "How do you explain the Monty Hall problem?",
+  "expect": "detailed"
+ },
+ {
+  "q": "how does a mortgage actually work explain it in detail i keep gettin confused",
+  "expect": "detailed"
+ },
+ {
+  "q": "How does a transformer work, in depth?",
+  "expect": "detailed"
+ },
+ {
+  "q": "How does a transformer work? Explain in depth.",
+  "expect": "detailed"
+ },
+ {
+  "q": "How would you explain this to a 5 year old?",
+  "expect": "detailed"
+ },
+ {
+  "q": "How would you write it down if you were doing it by hand?",
+  "expect": "detailed"
+ },
+ {
+  "q": "How would you write this down step by step?",
+  "expect": "detailed"
+ },
+ {
+  "q": "How'd you calculate that?",
+  "expect": "detailed"
+ },
+ {
+  "q": "How'd you factor that?",
+  "expect": "detailed"
+ },
+ {
+  "q": "How'd you figure that out?",
+  "expect": "detailed"
+ },
+ {
+  "q": "How'd you get 7?",
+  "expect": "detailed"
+ },
+ {
+  "q": "How'd you get that?",
+  "expect": "detailed"
+ },
+ {
+  "q": "How'd you get there?",
+  "expect": "detailed"
+ },
+ {
+  "q": "How'd you work that out?",
+  "expect": "detailed"
+ },
+ {
+  "q": "huh where'd the 42 come from",
+  "expect": "detailed"
+ },
+ {
+  "q": "Huh. How do you figure?",
+  "expect": "detailed"
+ },
+ {
+  "q": "I changed $200 and got 29,640 yen. What rate is that? Show me how you figured it out.",
+  "expect": "detailed"
+ },
+ {
+  "q": "I don't get it. Walk me through it.",
+  "expect": "detailed"
+ },
+ {
+  "q": "I don't get why, explain it.",
+  "expect": "detailed"
+ },
+ {
+  "q": "I don't know how to factor this, show me the steps.",
+  "expect": "detailed"
+ },
+ {
+  "q": "I don't understand the steps, explain them.",
+  "expect": "detailed"
+ },
+ {
+  "q": "I don't want just the answer, show me the steps.",
+  "expect": "detailed"
+ },
+ {
+  "q": "I don't want the answer, I want the steps.",
+  "expect": "detailed"
+ },
+ {
+  "q": "i dont want a explanation i want the actual work shown for 156 divided by 12",
+  "expect": "detailed"
+ },
+ {
+  "q": "I need the full working for the integral of sine squared x.",
+  "expect": "detailed"
+ },
+ {
+  "q": "I need the steps for this equation.",
+  "expect": "detailed"
+ },
+ {
+  "q": "I need the working for my homework, not just the answer.",
+  "expect": "detailed"
+ },
+ {
+  "q": "I need to prove that the angles of a triangle add up to 180.",
+  "expect": "detailed",
+  "math": true
+ },
+ {
+  "q": "I need to see the steps.",
+  "expect": "detailed"
+ },
+ {
+  "q": "I wanna check your math. What did you do?",
+  "expect": "detailed"
+ },
+ {
+  "q": "I want every line of the proof that root 2 is irrational.",
+  "expect": "detailed"
+ },
+ {
+  "q": "I want it explained step by step.",
+  "expect": "detailed"
+ },
+ {
+  "q": "I want more than just the answer. Walk me through it.",
+  "expect": "detailed"
+ },
+ {
+  "q": "I want the complete solution.",
+  "expect": "detailed"
+ },
+ {
+  "q": "I want the steps for 2x plus 4 equals 10.",
+  "expect": "detailed",
+  "math": true
+ },
+ {
+  "q": "I want the steps for number 3.",
+  "expect": "detailed"
+ },
+ {
+  "q": "I want to actually understand this, not just get the answer. How do you find the determinant of a 3 by 3 matrix?",
+  "expect": "detailed"
+ },
+ {
+  "q": "I want to see every step for this integral.",
+  "expect": "detailed"
+ },
+ {
+  "q": "I want to see the steps.",
+  "expect": "detailed"
+ },
+ {
+  "q": "I want you to write it down step by step.",
+  "expect": "detailed"
+ },
+ {
+  "q": "I'd like a thorough explanation of the Meiji Restoration.",
+  "expect": "detailed"
+ },
+ {
+  "q": "I'd like the full working, please.",
+  "expect": "detailed"
+ },
+ {
+  "q": "I'd like to see the steps.",
+  "expect": "detailed"
+ },
+ {
+  "q": "In depth, please.",
+  "expect": "detailed"
+ },
+ {
+  "q": "In detail, how does the Japanese tax-free system work?",
+  "expect": "detailed"
+ },
+ {
+  "q": "In detailed please, what's the probability of rolling two sixes?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Include steps this time.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Include the steps.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Integrate x sine x in detail.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Integrate x squared e to the x, and write each line down.",
+  "expect": "detailed",
+  "math": true
+ },
+ {
+  "q": "Integrate x squared with the steps written out.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Is it not detailed enough? Explain more.",
+  "expect": "detailed"
+ },
+ {
+  "q": "It's not long enough, give me the full solution.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Just list the steps, no explanation, for solving 2x plus y equals 7 and x minus y equals 2 by elimination.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Just list the steps, no talking.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Just tell me the answer. Actually no, show me the steps too, I got a test Friday. Integral of x times e to the x.",
+  "expect": "detailed"
+ },
+ {
+  "q": "just the steps no explanation for 4x minus 9 equals 23",
+  "expect": "detailed"
+ },
+ {
+  "q": "Just the steps, no explanation.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Justify each step.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Justify your answer.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Lay out the partial fractions for 1 over s times s plus 1 so I can follow along.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Lay out the steps.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Let me see how you did that one.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Let me see the steps.",
+  "expect": "detailed"
+ },
+ {
+  "q": "List the 5 steps of the design process.",
+  "expect": "detailed"
+ },
+ {
+  "q": "List the steps to solve this.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Longer answer.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Make it detailed.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Mind breaking that down?",
+  "expect": "detailed"
+ },
+ {
+  "q": "My trips are 14,170, 11,190 and 19,760 yen, and the 7-day JR Pass is 50,000. Is the pass worth it? Prove it to me.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Need the steps.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Never skip steps, solve 3x plus 7 equals 22.",
+  "expect": "detailed"
+ },
+ {
+  "q": "No explanation, just show the working.",
+  "expect": "detailed"
+ },
+ {
+  "q": "No explanation, just the steps written out.",
+  "expect": "detailed"
+ },
+ {
+  "q": "No long explanation, just the steps written down.",
+  "expect": "detailed"
+ },
+ {
+  "q": "No steps please, but explain why.",
+  "expect": "detailed"
+ },
+ {
+  "q": "No, show me the steps.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Not enough detail.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Not just the answer, I want the steps too.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Not just the answer, I want the steps.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Not only the answer, show your work too.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Not sure how to do this, show me the steps.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Now give me the steps.",
+  "expect": "detailed"
+ },
+ {
+  "q": "ok i need to factor x squared plus 5x plus 6 and make sur you give me the steps like explicitally every single step",
+  "expect": "detailed"
+ },
+ {
+  "q": "ok now show me the steps",
+  "expect": "detailed"
+ },
+ {
+  "q": "okay give me the answer first then underneath show the steps whats 3 and a half times 2 and 2 thirds",
+  "expect": "detailed"
+ },
+ {
+  "q": "Okay now the steps.",
+  "expect": "detailed"
+ },
+ {
+  "q": "okay so a train leaves tokyo going 60 an hour and another one leaves osaka going 80 and they're 300 miles apart so when do they meet and i need to see how you set it up",
+  "expect": "detailed"
+ },
+ {
+  "q": "okay so can you solve 3x squared minus 12 equals 0 step by step like how you would write it down on paper",
+  "expect": "detailed"
+ },
+ {
+  "q": "okay so explain how a black hole forms",
+  "expect": "detailed"
+ },
+ {
+  "q": "okay so like give me directions to the colosseum from termini step by step",
+  "expect": "detailed"
+ },
+ {
+  "q": "Okay, elaborate.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Okay, explain that one.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Okay, explain.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Okay, lay it all out for me.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Okay, now do it the way my teacher would want it written.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Okay, now show me the steps for that.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Okay, prove it.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Okay, so how'd you get 2x?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Okay, so how’d you get 2x?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Okay, the steps?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Please don't skip any of the working.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Please elaborate.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Please give me the steps for long division of 156 by 12.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Please list the steps for that.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Pretend you're grading my homework. What would a full credit answer look like for the Laplace of cosine 3t?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Prove that route 2 is irrational.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Prove that the square root of 2 is irrational.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Prove that the sum of the first n integers is n times n plus 1 over 2.",
+  "expect": "detailed",
+  "math": true
+ },
+ {
+  "q": "Prove that the sum of the first n odd numbers is n squared.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Redo it with steps.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Redo that with full steps.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Repeat the steps.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Right it out like on paper, 846 divided by 6, long division.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Run me through it.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Run me through the calculation.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Run me through the steps.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Run through the solution.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Same question but with the steps shown.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Same question, but I need to know how to actually get there for the exam, not just the number.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Set up an ICE table for 0.1 molar acetic acid with a Ka of 1.8 times 10 to the negative 5, and lay out each step.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Show all the work.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Show all your work for the integral of x cosine x.",
+  "expect": "detailed",
+  "math": true
+ },
+ {
+  "q": "Show every step, no steps skipped.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Show how you got that.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Show me a proof that root 2 is irrational.",
+  "expect": "detailed",
+  "math": true
+ },
+ {
+  "q": "Show me each of the steps.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Show me every step.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Show me how to do 1,428 divided by 12 the long way.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Show me how to do the integral.",
+  "expect": "detailed",
+  "math": true
+ },
+ {
+  "q": "Show me how to factor x squared plus 5x plus 6.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Show me how to get the derivative of x squared.",
+  "expect": "detailed",
+  "math": true
+ },
+ {
+  "q": "Show me how to solve it, no long-winded stuff.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Show me how to solve it.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Show me how you got 42.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Show me how you got it, not only the result.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Show me how you would write it down on paper, no explanation.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Show me how you'd do it on paper.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Show me the math.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Show me the steps again.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Show me the steps without the explanation.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Show me the steps, but don't explain each one.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Show me the steps, don't explain.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Show me the steps, I don't need a detailed explanation for each one.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Show me the steps, no long explanation. What's the integral of x sine x?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Show me the steps.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Show me the working for 7 times 48.",
+  "expect": "detailed",
+  "math": true
+ },
+ {
+  "q": "Show me what the stack looks like at each call for factorial of 3.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Show me your math.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Show me your work on that last one.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Show steps for 3x plus 5 equals 20.",
+  "expect": "detailed"
+ },
+ {
+  "q": "show that the angles in a triangle add up to 180 degrees",
+  "expect": "detailed"
+ },
+ {
+  "q": "Show the derivation.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Show the steps for 48 times 25.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Show the steps for dividing 156 by 12.",
+  "expect": "detailed",
+  "math": true
+ },
+ {
+  "q": "Show the steps without explaining them.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Show the work, no essay. What's the pH of 0.05 molar NaOH?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Show the working out.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Show work for 23 times 47.",
+  "expect": "detailed",
+  "math": true
+ },
+ {
+  "q": "Show your calculations for 15% of 80.",
+  "expect": "detailed",
+  "math": true
+ },
+ {
+  "q": "Show your reasoning.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Show your work, but I don't need a long explanation.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Show your work, but no need for a long explanation.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Show your work, no details.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Show your work.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Skip the explanation and just write out the steps.",
+  "expect": "detailed"
+ },
+ {
+  "q": "So, steps?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Solve 2x plus 3 equals 7 with steps.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Solve 3x plus 7 congruent to 4 mod 11, and let me see how you get there.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Solve 3x plus 7 equals 22 and show your work.",
+  "expect": "detailed",
+  "math": true
+ },
+ {
+  "q": "Solve 5x squared minus 20 equals 0 with the steps.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Solve for x with all the steps.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Solve it line by line, like on a whiteboard.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Solve it showing steps.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Solve it step by step and don't skip any steps.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Solve it step by step and don't skip steps.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Solve it, and list the steps.",
+  "expect": "detailed"
+ },
+ {
+  "q": "solve this system 2x plus y equals 10 and x minus y equals 2 and write it all out like on paper",
+  "expect": "detailed"
+ },
+ {
+  "q": "solve to x plus three equals eleven just the steps no explanation",
+  "expect": "detailed"
+ },
+ {
+  "q": "Solve x squared equals 49 with work shown.",
+  "expect": "detailed",
+  "math": true
+ },
+ {
+  "q": "Solve x squared minus 4 equals 0 step by step.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Solve x squared plus 5x plus 6 equals 0 step by step, no explanation.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Solve y prime equals 2y with y of 0 equals 3, step by step.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Spell out every step of completing the square on x squared plus 6x plus 2.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Spell out the steps.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Step by step but keep it short. Integrate 2x times e to the x squared.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Step by step please, no long explanation.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Step by step please, nothing long. Solve 4x minus 8 equals 0.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Step by step please, what's 15% of 80?",
+  "expect": "detailed",
+  "math": true
+ },
+ {
+  "q": "Step by step, but don't over-explain. Solve x squared minus 5x plus 6 equals 0.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Step by step, how do I use a Japanese ticket machine?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Step by step, integrate x e to the x.",
+  "expect": "detailed",
+  "math": true
+ },
+ {
+  "q": "Step by step, no explanation.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Step-by-step, what is 15% of 80?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Steps for 3x minus 4 equals 11?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Steps for solving quadratic equations?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Steps for that last one?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Steps please.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Steps to factor x squared plus 7x plus 12?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Steps too please.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Steps?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Take me through it step by step.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Talk me through drawing the Lewis structure for carbon dioxide.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Talk me through it.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Talk me through minimizing the carry out of a full adder with Boolean algebra.",
+  "expect": "detailed"
+ },
+ {
+  "q": "talk me through the derivative of the natural law of x squared plus one",
+  "expect": "detailed"
+ },
+ {
+  "q": "Talk me through the derivative.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Teach me how to do partial fractions on 1 over x squared minus 1, like I've never seen it before.",
+  "expect": "detailed"
+ },
+ {
+  "q": "teach me how to do percent change like if somethin went from 40 to 52",
+  "expect": "detailed"
+ },
+ {
+  "q": "Teach me how to do this one, I keep messing it up. Two thirds divided by four fifths.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Teach me how to solve quadratic equations.",
+  "expect": "detailed",
+  "math": true
+ },
+ {
+  "q": "Tell me each of the steps.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Tell me the steps you used.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Tell me the steps.",
+  "expect": "detailed"
+ },
+ {
+  "q": "That answer isn't detailed enough, explain more.",
+  "expect": "detailed"
+ },
+ {
+  "q": "That's not detailed enough, give me more.",
+  "expect": "detailed"
+ },
+ {
+  "q": "That's not detailed enough.",
+  "expect": "detailed"
+ },
+ {
+  "q": "That's not enough detail, give me the full solution.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Trace the recursive calls for fib of 4 for me.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Trace through factorial of 4 recursively and explain what happens at each call.",
+  "expect": "detailed"
+ },
+ {
+  "q": "uh prove that the square root of 2 is irrational",
+  "expect": "detailed"
+ },
+ {
+  "q": "Uh, can you integrate 1 over x squared from 1 to infinity, like the way my teacher writes it on the board, every line?",
+  "expect": "detailed"
+ },
+ {
+  "q": "um whats the derivative of e to the 2x times cos x and like show your work",
+  "expect": "detailed"
+ },
+ {
+  "q": "Um, can you show the long division?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Um, derivative of x squared plus to x, steps by steps please.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Unpack that a little.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Unroll T of n equals 2T of n over 2 plus n so I can see where the n log n comes from.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Use the quadratic formula and give the steps.",
+  "expect": "detailed"
+ },
+ {
+  "q": "wait how'd you get that",
+  "expect": "detailed"
+ },
+ {
+  "q": "Wait, 6,857 yen each? How'd you get that?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Wait, how?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Wait, how'd you get that answer?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Wait, how'd you get that?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Walk me through buying a Shinkansen ticket at the machine, step by step.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Walk me through checking in at a ryokan.",
+  "expect": "detailed"
+ },
+ {
+  "q": "walk me through how a bill becomes a law",
+  "expect": "detailed"
+ },
+ {
+  "q": "Walk me through how to buy a Shinkansen ticket.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Walk me through integrating x times e to the x.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Walk me through it real quick.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Walk me through it, but not in too much detail.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Walk me through it.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Walk me through long division of 845 divided by 13, I always mess it up.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Walk me through solving x squared plus 4x minus 5 equals 0.",
+  "expect": "detailed",
+  "math": true
+ },
+ {
+  "q": "Walk me through the integral of x over x squared plus 1.",
+  "expect": "detailed",
+  "math": true
+ },
+ {
+  "q": "Walk me through the onsen rules.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Walk me through the proper way to pray at a shrine, like the bowing and clapping.",
+  "expect": "detailed"
+ },
+ {
+  "q": "walk me thru buying a shinkansen ticket from the machine at the eki",
+  "expect": "detailed"
+ },
+ {
+  "q": "Walk through the solution with me.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Walk through the steps.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Walk us through the proof.",
+  "expect": "detailed"
+ },
+ {
+  "q": "What are all the steps?",
+  "expect": "detailed"
+ },
+ {
+  "q": "What are the 12 steps of AA?",
+  "expect": "detailed"
+ },
+ {
+  "q": "What are the 3 steps of the scientific method?",
+  "expect": "detailed"
+ },
+ {
+  "q": "What are the main steps of the Krebs cycle?",
+  "expect": "detailed"
+ },
+ {
+  "q": "What are the steps for converting Celsius to Fahrenheit?",
+  "expect": "detailed"
+ },
+ {
+  "q": "What are the steps involved in mitosis?",
+  "expect": "detailed"
+ },
+ {
+  "q": "What are the steps of mitosis?",
+  "expect": "detailed"
+ },
+ {
+  "q": "What are the steps to solve a quadratic?",
+  "expect": "detailed"
+ },
+ {
+  "q": "What are the steps to solve a system of equations?",
+  "expect": "detailed",
+  "math": true
+ },
+ {
+  "q": "What are the steps to the solution?",
+  "expect": "detailed"
+ },
+ {
+  "q": "What does each step look like for the inverse Laplace of s over s squared plus 4?",
+  "expect": "detailed"
+ },
+ {
+  "q": "What steps are involved?",
+  "expect": "detailed"
+ },
+ {
+  "q": "What steps did you take to get that?",
+  "expect": "detailed"
+ },
+ {
+  "q": "What steps do I need to follow to get a JR Pass?",
+  "expect": "detailed"
+ },
+ {
+  "q": "What steps should I follow to solve this?",
+  "expect": "detailed"
+ },
+ {
+  "q": "What was your reasoning there?",
+  "expect": "detailed"
+ },
+ {
+  "q": "What were the steps you took?",
+  "expect": "detailed"
+ },
+ {
+  "q": "What were the steps?",
+  "expect": "detailed"
+ },
+ {
+  "q": "What were your steps?",
+  "expect": "detailed"
+ },
+ {
+  "q": "What would be the steps?",
+  "expect": "detailed"
+ },
+ {
+  "q": "What would the scratch work look like for 1101 times 101 in binary?",
+  "expect": "detailed"
+ },
+ {
+  "q": "What would the steps be?",
+  "expect": "detailed"
+ },
+ {
+  "q": "What's 15% of 240 and how'd ya figure that?",
+  "expect": "detailed"
+ },
+ {
+  "q": "What's the derivative of x squared sine x? Show me the steps.",
+  "expect": "detailed",
+  "math": true
+ },
+ {
+  "q": "What's the integral of one over x? And explain it in the tail.",
+  "expect": "detailed"
+ },
+ {
+  "q": "What's the process behind that answer?",
+  "expect": "detailed"
+ },
+ {
+  "q": "What's the proof of the Pythagorean theorem?",
+  "expect": "detailed"
+ },
+ {
+  "q": "what's the recipe for oyakodon, every step please, I'm cooking right now",
+  "expect": "detailed"
+ },
+ {
+  "q": "whats a 18 percent tip on 64.50 and break it down so i can do it in my head next time",
+  "expect": "detailed"
+ },
+ {
+  "q": "Where did the 2 come from? Explain.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Where did the 2x come from in that derivative?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Where'd that number come from?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Where's that number coming from?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Which steps did you use?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Why 47 ohms though? How'd you land on that?",
+  "expect": "detailed"
+ },
+ {
+  "q": "why are japanese trains always on time explain it and detail",
+  "expect": "detailed"
+ },
+ {
+  "q": "Why don't you show me the steps?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Why is it 2x? Explain.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Why not just show me the steps?",
+  "expect": "detailed"
+ },
+ {
+  "q": "Why? Explain.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Why? Show me the steps.",
+  "expect": "detailed"
+ },
+ {
+  "q": "With all the steps, differentiate x cubed sine x.",
+  "expect": "detailed"
+ },
+ {
+  "q": "With steps, what is 15% of 340?",
+  "expect": "detailed",
+  "math": true
+ },
+ {
+  "q": "With steps: integrate x times e to the x.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Without skipping steps, solve 2x plus 3 equals 9.",
+  "expect": "detailed",
+  "math": true
+ },
+ {
+  "q": "Without the explanation, write it down step by step.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Write down each line of the solution.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Write down the steps.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Write down the working for 3/4 divided by 2/5.",
+  "expect": "detailed",
+  "math": true
+ },
+ {
+  "q": "Write it all out.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Write it down step by step, no explanation needed.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Write it out like I would on paper.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Write it out like you would on paper. The integral of 1 over x squared plus 4.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Write it out step by step, I don't need a long answer.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Write it out step by step, no long explanations.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Write out the solution.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Write the steps.",
+  "expect": "detailed"
+ },
+ {
+  "q": "Write the whole thing out.",
+  "expect": "detailed"
+ }
+]

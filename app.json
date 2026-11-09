@@ -1,0 +1,35 @@
+{
+  "package_id": "com.lutreras.g2assistant",
+  "edition": "202601",
+  "name": "G2 Assistant",
+  "version": "0.1.0",
+  "min_app_version": "2.2.10",
+  "min_sdk_version": "0.0.16",
+  "entrypoint": "index.html",
+  "permissions": [
+    {
+      "name": "network",
+      "desc": "Sends your voice to speech-to-text (Groq or OpenAI, your choice) and your questions and photos to Claude (Anthropic).",
+      "whitelist": [
+        "https://api.anthropic.com",
+        "https://api.groq.com",
+        "https://api.openai.com"
+      ]
+    },
+    {
+      "name": "g2-microphone",
+      "desc": "Records your question while you hold the ring or tap to talk."
+    },
+    {
+      "name": "camera",
+      "desc": "Takes a photo of a sign or menu to translate."
+    },
+    {
+      "name": "album",
+      "desc": "Picks a saved photo to translate."
+    }
+  ],
+  "supported_languages": [
+    "en"
+  ]
+}
