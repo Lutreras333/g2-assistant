@@ -75,6 +75,34 @@ describe('steering: the cases the reviews caught', () => {
     expect(steering(question)).toBe('auto');
   });
 
+  it.each([
+    'Explanation not needed, what is 12 times 12?',
+    'Steps not needed, what is 12 times 12?',
+    'The explanation is unnecessary, just tell me the answer.',
+    "I'm not asking for an explanation, what is 9 times 7?",
+    'I know how to do it step by step, just give me the answer.',
+  ])('an opt-out the old patterns missed is never turned into a request: %s', (question) => {
+    expect(steering(question)).not.toBe('detailed');
+  });
+
+  it('a self-correction fixes the content, not the request for steps', () => {
+    expect(steering('Step by step please, and never mind the units')).toBe('detailed');
+    // The request before "wait no" stands unless something after it settles the mode;
+    // Claude reads the whole sentence.
+    expect(steering('Solve 3x plus 5 equals 20 step by step, wait no, 3x plus 5 equals 26')).not.toBe('brief');
+    expect(steering('no wait, show me the steps')).toBe('detailed');
+  });
+
+  it('a request after a phrase to translate still counts', () => {
+    expect(steering('How do I say excuse me? Explain the difference between sumimasen and gomen nasai.')).toBe('detailed');
+  });
+
+  it('in a request for a program, "line by line" or "each step" describes the output, so Claude decides', () => {
+    expect(steering('Write a program that prints a triangle of stars line by line')).toBe('auto');
+    expect(steering('Write a C function that returns each step of the bubble sort')).toBe('auto');
+    expect(steering('Solve it line by line')).toBe('detailed');
+  });
+
   it('answerMode is the words-only view: brief unless an explicit request was found', () => {
     expect(answerMode('Unpack that a little.')).toBe('brief');
     expect(answerMode('Step by step, no explanation.')).toBe('detailed');
@@ -90,6 +118,15 @@ describe('effortFor', () => {
   it('stays fast on everything else', () => {
     expect(effortFor('What is the capital of Japan?', 'auto')).toBe('low');
     expect(effortFor('How do you say thank you in Japanese?', 'auto')).toBe('low');
+  });
+
+  it('thinks harder on programming questions, even without a number in them', () => {
+    expect(effortFor('Write a function that pushes onto a stack', 'auto')).toBe('medium');
+    expect(effortFor('Why does my C program print garbage after the loop?', 'auto')).toBe('medium');
+  });
+
+  it('a follow-up that refers back to a math answer keeps the extra thinking, however long', () => {
+    expect(effortFor("Where's that number coming from? I don't see how you got there.", 'auto', 'medium')).toBe('medium');
   });
 
   it('keeps the extra thinking for a short follow-up to a math question', () => {

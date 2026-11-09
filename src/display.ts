@@ -49,7 +49,8 @@ export function sanitize(text: string): string {
     .normalize('NFC')
     .replace(/\r\n?/g, '\n')
     .replace(/\t/g, '  ')
-    .replace(/\*\*(.+?)\*\*/g, '$1')
+    // **bold** only where it reads as Markdown: "int **a", "2**10" and "/** */" survive.
+    .replace(/(^|[\s(\[])\*\*(?=\S)(.+?)(?<=\S)\*\*(?=$|[\s.,:;!?)\]])/gm, '$1$2')
     .replace(/```[a-z]*\n?/gi, '')
     // The glasses font has no backtick glyph, so `code` marks are dropped.
     .replace(/`([^`\n]*)`/g, '$1')
@@ -57,7 +58,9 @@ export function sanitize(text: string): string {
     // rewritten so code survives: "#" lines, "+" signs, indented " * " comments.
     .replace(/^\*\s+/gm, '- ')
     .replace(/\$\$/g, '')
-    .replace(/\\[()[\]]/g, '')
+    // LaTeX \( \) \[ \] only at word edges, so "\\[%d\\]" in a printf survives.
+    .replace(/(^|[\s(])\\[([]/gm, '$1')
+    .replace(/(?<!\\)\\[)\]](?=$|[\s.,:;!?)])/gm, '')
     .replace(/[  ]+$/gm, '')
     .replace(/\n{3,}/g, '\n\n')
     .trim();
@@ -67,8 +70,16 @@ export function sanitize(text: string): string {
   return out;
 }
 
+// The glasses draw the spaces that indent a line, but pretext's measureTextWrap skips
+// them. A no-break space has the same 5 px advance and is never skipped, so measuring
+// with those gives the width as drawn.
+const asDrawn = (text: string): string => text.replace(/^ +/gm, (spaces) => ' '.repeat(spaces.length));
+
+/** measureTextWrap, but counting indentation the way the glasses draw it. */
+export const measureDrawn = (text: string, width = INNER_W) => measureTextWrap(asDrawn(text), width);
+
 export function fits(text: string, lines: number, width = INNER_W, maxBytes = MAX_BYTES): boolean {
-  return utf8Bytes(text) <= maxBytes && measureTextWrap(text, width).lineCount <= lines;
+  return utf8Bytes(text) <= maxBytes && measureDrawn(text, width).lineCount <= lines;
 }
 
 // String indices where a page may end: after whitespace, after a hyphen,
@@ -124,14 +135,14 @@ function pageIndicator(index: number, total: number): string {
  * Put the page number after the text without spending a line on it: right-aligned
  * at the end of the last line when there is room, otherwise on a line of its own.
  */
-export function withIndicator(body: string, indicator: string, width = INNER_W): string {
-  const lineWidths = measureTextWrap(body, width).lineWidths;
+export function withIndicator(body: string, indicator: string, width = INNER_W, maxBytes = MAX_BYTES): string {
+  const lineWidths = measureDrawn(body, width).lineWidths;
   const last = lineWidths[lineWidths.length - 1] ?? 0;
   const free = width - last - getTextWidth(indicator);
-  if (body && free >= INDICATOR_GAP + SPACE_W) {
-    // One space of slack so kerning can never push the number onto a new line.
-    return body + ' '.repeat(Math.floor(free / SPACE_W) - 1) + indicator;
-  }
+  // One space of slack so kerning can never push the number onto a new line, and never
+  // more padding than the container's byte limit allows (each space is a byte).
+  const spaces = Math.min(Math.floor(free / SPACE_W) - 1, maxBytes - utf8Bytes(body) - utf8Bytes(indicator));
+  if (body && spaces * SPACE_W >= INDICATOR_GAP) return body + ' '.repeat(spaces) + indicator;
   return `${body}\n${indicator}`;
 }
 
@@ -176,40 +187,80 @@ export function paginate(text: string, maxLines = MAX_LINES, width = INNER_W): s
 const CODE_LINE =
   /[;{}]\s*$|^\s*[{}]|^\s*(?:for|while|if|elif|with)\b.*:\s*$|^\s*(?:#include|#define|import\b|from\s+\S+\s+import\b|def\s|class\s|public\s|private\s|static\s|function\s|const\s|let\s|var\s|return\b|if\s*\(|for\s*\(|while\s*\(|switch\s*\(|elif\s|else\b|try:|except\b|print\s*\(|printf\s*\()/;
 
+// Plain assignments ("total = 0", "s += x") count as code only next to clearer code
+// lines, so a few lines of math ("x = 2") are never mistaken for a program.
+const ASSIGNMENT_LINE = /^\s*[A-Za-z_][\w.[\]]*\s*[+\-*/%]?=\s*\S/;
+
 /** Several lines that mostly look like source code. */
 export function looksLikeCode(text: string): boolean {
   const lines = text.split('\n').filter((line) => line.trim());
   if (lines.length < 3) return false;
-  return lines.filter((line) => CODE_LINE.test(line)).length / lines.length >= 0.5;
+  const strong = lines.filter((line) => CODE_LINE.test(line)).length;
+  const assignments = strong ? lines.filter((line) => !CODE_LINE.test(line) && ASSIGNMENT_LINE.test(line)).length : 0;
+  return (strong + assignments) / lines.length >= 0.5;
+}
+
+const indentOf = (line: string) => line.length - line.trimStart().length;
+
+// For each line: is it inside a /* ... */ comment that an earlier line opened?
+function blockCommentLines(lines: string[]): boolean[] {
+  const inside: boolean[] = [];
+  let open = false;
+  for (const line of lines) {
+    inside.push(open);
+    const opens = line.lastIndexOf('/*');
+    const closes = line.lastIndexOf('*/');
+    if (opens > closes) open = true;
+    else if (closes > opens) open = false;
+  }
+  return inside;
 }
 
 /**
  * Lay out code for the glasses without changing what it does: no blank lines,
- * a lone "{" joins the line above it, and indentation steps are 2 spaces
- * (10 px) instead of 4. Text that isn't code is returned unchanged.
+ * a lone "{" joins the line above it, "}" and "else" share a line, and
+ * indentation steps are 2 spaces (10 px) instead of 4. Text that isn't code is
+ * returned unchanged.
  */
 export function compactCode(text: string): string {
   if (!looksLikeCode(text)) return text;
-  const lines = text.replace(/\t/g, '    ').split('\n');
+  // The font has no backtick glyph; in code show it as ‘ so template strings keep their quotes.
+  const lines = text.replace(/\t/g, '    ').replace(/`/g, '‘').split('\n');
+  const inComment = blockCommentLines(lines);
+  // The indent step comes from code lines only: block-comment lines (" * ...") are
+  // indented by 1 and would make every level look 4 times deeper.
   const indents = lines
-    .filter((line) => line.trim())
-    .map((line) => line.length - line.trimStart().length)
-    .filter((n) => n > 0);
+    .filter((line, i) => line.trim() && !inComment[i])
+    .map(indentOf)
+    .filter((n) => n >= 2);
   const unit = indents.length ? Math.min(...indents) : 4;
   const out: string[] = [];
-  for (const line of lines) {
+  let commentIndent = '';
+  lines.forEach((line, i) => {
     const trimmed = line.trim();
-    if (!trimmed) continue;
+    if (!trimmed) return;
+    // Block-comment lines stay one space inside their "/*", never at column 0
+    // (where the screen's bullet cleanup would turn "* x" into "- x").
+    if (inComment[i]) {
+      out.push(`${commentIndent} ${trimmed}`);
+      return;
+    }
+    const previous = out[out.length - 1];
     // Join a lone "{" to the line above, unless that line ends in a comment or is a
     // preprocessor line (the brace would read as part of the comment or the macro).
-    const previous = out[out.length - 1];
     if (trimmed === '{' && previous !== undefined && !/\/\/|\*\/\s*$|^\s*#/.test(previous)) {
       out[out.length - 1] += ' {';
-      continue;
+      return;
     }
-    const level = Math.round((line.length - line.trimStart().length) / unit);
-    out.push('  '.repeat(level) + trimmed);
-  }
+    // "}" then "else ..." (or a do-while's "while (...);") read as one line in K&R style.
+    if (previous?.trim() === '}' && (/^else\b/.test(trimmed) || /^while\s*\(.*\);$/.test(trimmed))) {
+      out[out.length - 1] += ` ${trimmed}`;
+      return;
+    }
+    const indent = '  '.repeat(Math.round(indentOf(line) / unit));
+    if (trimmed.includes('/*')) commentIndent = indent;
+    out.push(indent + trimmed);
+  });
   return out.join('\n');
 }
 

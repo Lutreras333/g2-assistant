@@ -1,4 +1,4 @@
-import { measureTextWrap } from '@evenrealities/pretext';
+import { getTextWidth, measureTextWrap } from '@evenrealities/pretext';
 import { describe, expect, it } from 'vitest';
 import {
   INNER_W,
@@ -6,6 +6,7 @@ import {
   MAX_LINES,
   compactCode,
   looksLikeCode,
+  measureDrawn,
   paginate,
   questionHeader,
   sanitize,
@@ -16,9 +17,10 @@ import {
 const words = (text: string) => text.split(/\s+/).filter(Boolean);
 const stripIndicator = (page: string) => page.replace(/\s*\d+\/\d+( ▼)?$/, '');
 
+// Pages are checked the way the glasses draw them: indentation counts (measureDrawn).
 function expectEveryPageFits(pages: string[]) {
   for (const page of pages) {
-    expect(measureTextWrap(page, INNER_W).lineCount).toBeLessThanOrEqual(MAX_LINES);
+    expect(measureDrawn(page, INNER_W).lineCount).toBeLessThanOrEqual(MAX_LINES);
     expect(utf8Bytes(page)).toBeLessThanOrEqual(MAX_BYTES);
   }
 }
@@ -70,6 +72,22 @@ describe('sanitize', () => {
   it('leaves "+" lines and underscores alone (they are math and names, not Markdown)', () => {
     expect(sanitize('  456\n+ 789\n= 1245')).toBe('456\n+ 789\n= 1245');
     expect(sanitize('__init__ and x_1')).toBe('__init__ and x_1');
+  });
+
+  it('never changes code that only looks like Markdown or LaTeX', () => {
+    for (const code of [
+      'void swap(int **a, int **b) {',
+      'd = (a**2 + b**2) ** 0.5',
+      '/** returns 1 if valid **/',
+      'printf("\\[%d\\]\\n", a[i]);',
+      'm = re.match(r"\\((\\d+)\\)", s)',
+    ]) {
+      expect(sanitize(code)).toBe(code);
+    }
+  });
+
+  it('still cleans Markdown and LaTeX in prose', () => {
+    expect(sanitize('the **answer** is \\(x^2\\).')).toBe('the answer is x^2.');
   });
 
   it('keeps indentation inside the text', () => {
@@ -127,6 +145,52 @@ describe('compactCode', () => {
     );
   });
 
+  it('keeps 2-space steps when a block comment (the return-code comment) is present, and pointers stay code', () => {
+    const c = [
+      '/*',
+      ' * returns 1 if valid, 0 if not',
+      ' */',
+      'int check(int *p)',
+      '{',
+      '    *p = 0;',
+      '    if (*p < 0)',
+      '    {',
+      '        return 0;',
+      '    }',
+      '    else',
+      '    {',
+      '        return 1;',
+      '    }',
+      '}',
+    ].join('\n');
+    expect(compactCode(c)).toBe(
+      [
+        '/*',
+        ' * returns 1 if valid, 0 if not',
+        ' */',
+        'int check(int *p) {',
+        '  *p = 0;',
+        '  if (*p < 0) {',
+        '    return 0;',
+        '  } else {',
+        '    return 1;',
+        '  }',
+        '}',
+      ].join('\n'),
+    );
+  });
+
+  it('shows backticks in code as ‘ (the font has no backtick)', () => {
+    const js = 'function hi(name) {\n    const s = `hi ${name}`;\n    return s;\n}';
+    expect(compactCode(js)).toBe('function hi(name) {\n  const s = ‘hi ${name}‘;\n  return s;\n}');
+    expect(sanitize(compactCode(js))).toContain('‘hi ${name}‘');
+  });
+
+  it('recognizes typical Python, but not a few lines of math', () => {
+    expect(looksLikeCode('def area(r):\n    pi = 3.14159\n    a = pi * r * r\n    return a')).toBe(true);
+    expect(looksLikeCode('x = 2\ny = 3\nz = x + y')).toBe(false);
+  });
+
   it('never tucks a "{" into a comment', () => {
     const c = 'int main(void) // entry\n{\n    return 0;\n}';
     expect(compactCode(c)).toBe('int main(void) // entry\n{\n  return 0;\n}');
@@ -157,6 +221,20 @@ describe('paginate', () => {
     expect(pages.map(stripIndicator).join('\n')).toBe(text); // nothing lost, no indent dropped
     expect(pages[0].endsWith('1/3 ▼')).toBe(true);
     expect(pages[2].endsWith('3/3')).toBe(true);
+  });
+
+  it('counts indentation the way the glasses draw it, so the page number never spills past the edge', () => {
+    for (const last of ['  }', '    count++;', '      return 0;', '            deeply.nested(call);']) {
+      const page = withIndicator(`x\n${last}`, '2/4 ▼');
+      const lastLine = page.split('\n').pop()!;
+      expect(getTextWidth(lastLine)).toBeLessThanOrEqual(INNER_W);
+      expect(measureDrawn(page).lineCount).toBeLessThanOrEqual(3);
+    }
+  });
+
+  it('never pads a page past the 999-byte limit', () => {
+    const dense = Array.from({ length: 12 }, () => '漢字'.repeat(20)).join('\n');
+    for (const page of paginate(dense)) expect(utf8Bytes(page)).toBeLessThanOrEqual(MAX_BYTES);
   });
 
   it('puts the page number on the last line when there is room, so no line is spent on it', () => {

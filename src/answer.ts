@@ -28,7 +28,7 @@ export const ANSWER_SCHEMA: Record<string, unknown> = {
     answer: {
       type: 'string',
       description:
-        'The final answer only, as short as possible, with no explanation. When the answer is code, the complete code.',
+        'The final answer only, with no explanation. As short as possible, except code: when the answer is code, the complete code (never shortened).',
     },
   },
   required: ['wants_steps', 'steps', 'answer'],

@@ -28,25 +28,46 @@ const NOT_TO_A_PLACE = String.raw`(?!\s+to\s+(?:the|a|an)\s+(?!(?:solution|answe
 // "do they show the steps", "my teacher said show your work": describing someone else, not asking.
 const NOT_SOMEONE_ELSE = String.raw`(?<!\b(?:they|people|he|she|staff|guides?|tourists?|visitors?|monks?|said|says|told (?:me|us) to|wants? (?:me|us) to|asks? (?:me|us) to)\s)`;
 
-const STEPS_REQUESTS: RegExp[] = [
-  String.raw`${NOT_SOMEONE_ELSE}\b(?:give|giving|show|showing|tell|list|listing|send|include|including|add|write|writing|name|describe|outline|break|repeat|redo|recap|summari[sz]e|review|explain)\s+(?:me\s+|us\s+)?${STEPS_DET}(?:\w+\s+)?steps\b${NOT_A_PLACE}`,
-  String.raw`\b(?:go|going|walk|walking|run|running|talk|take\s+(?:me|us))\s+(?:me\s+|us\s+)?(?:through|over)\s+${STEPS_DET}(?:\w+\s+)?steps\b${NOT_A_PLACE}`,
-  String.raw`\b(?:lay|laying|spell|spelling|set|map|write|writing|type|print)\s+out\s+${STEPS_DET}(?:\w+\s+)?steps\b${NOT_A_PLACE}`,
-  String.raw`${NOT_SOMEONE_ELSE}\b(?:need|want|see|get|have|like)\s+(?:(?:the|all|your|some|more|those|these|its)\s+)+(?:\w+\s+)?steps\b${NOT_A_PLACE}`,
-  String.raw`(?<!\b(?:route|way|path|exit|entrance|trail|option|one|places?|shrines?|temples?|stations?)\s)\b(?:with|plus)\s+(?:(?:the|all|your|some|more|full|detailed|clear|complete|working|written|each|every|of)\s+)*steps\b${NOT_A_PLACE}`,
-  String.raw`\bwhat(?:'re)?\s+(?:(?:are|were|is|was|would|will|should|could|might)\s+)?(?:be\s+)?(?:(?:the|your|all|of)\s+)+(?:\w+\s+)?steps\b${NOT_A_PLACE}(?!\s+like\b)${NOT_TO_A_PLACE}`,
-  String.raw`\bwhat steps\b|\bwhich steps (?:did|do|does|should|would|will|could|can) (?:you|i|we|one)\b`,
-  String.raw`\b(?:do|redo|repeat|show)\s+(?:(?:the|all the|those|your)\s+)?steps\s+again\b|\bbreak\s+${STEPS_DET}(?:\w+\s+)?steps\s+down\b`,
+// "Steps?", "so, the steps": the bare word at the start of what was said.
+const LEADING_STEPS = new RegExp(
   String.raw`^(?:(?:and|now|ok|okay|so|but|then|also|please|what about|how about),?\s+)*(?:(?:the|your|some|more|all the|all your)\s+)?steps\b${NOT_A_PLACE}${NOT_TO_A_PLACE}`,
-  String.raw`\bsteps\s+(?:please|included|shown|too|as well)\b`,
-].map((source) => new RegExp(source));
+);
+
+const STEPS_REQUESTS: RegExp[] = [
+  ...[
+    String.raw`${NOT_SOMEONE_ELSE}\b(?:give|giving|show|showing|tell|list|listing|send|include|including|add|write|writing|name|describe|outline|break|repeat|redo|recap|summari[sz]e|review|explain)\s+(?:me\s+|us\s+)?${STEPS_DET}(?:\w+\s+)?steps\b${NOT_A_PLACE}`,
+    String.raw`\b(?:go|going|walk|walking|run|running|talk|take\s+(?:me|us))\s+(?:me\s+|us\s+)?(?:through|over)\s+${STEPS_DET}(?:\w+\s+)?steps\b${NOT_A_PLACE}`,
+    String.raw`\b(?:lay|laying|spell|spelling|set|map|write|writing|type|print)\s+out\s+${STEPS_DET}(?:\w+\s+)?steps\b${NOT_A_PLACE}`,
+    String.raw`${NOT_SOMEONE_ELSE}\b(?:need|want|see|get|have|like)\s+(?:(?:the|all|your|some|more|those|these|its)\s+)+(?:\w+\s+)?steps\b${NOT_A_PLACE}`,
+    String.raw`(?<!\b(?:route|way|path|exit|entrance|trail|option|one|places?|shrines?|temples?|stations?)\s)\b(?:with|plus)\s+(?:(?:the|all|your|some|more|full|detailed|clear|complete|working|written|each|every|of)\s+)*steps\b${NOT_A_PLACE}`,
+    String.raw`\bwhat(?:'re)?\s+(?:(?:are|were|is|was|would|will|should|could|might)\s+)?(?:be\s+)?(?:(?:the|your|all|of)\s+)+(?:\w+\s+)?steps\b${NOT_A_PLACE}(?!\s+like\b)${NOT_TO_A_PLACE}`,
+    String.raw`\bwhat steps\b|\bwhich steps (?:did|do|does|should|would|will|could|can) (?:you|i|we|one)\b`,
+    String.raw`\b(?:do|redo|repeat|show)\s+(?:(?:the|all the|those|your)\s+)?steps\s+again\b|\bbreak\s+${STEPS_DET}(?:\w+\s+)?steps\s+down\b`,
+  ].map((source) => new RegExp(source)),
+  LEADING_STEPS,
+  /\bsteps\s+(?:please|included|shown|too|as well)\b/,
+];
+
+// Named because steering() treats them specially (see BARE_REQUESTS and WEAK_FOR_CODE).
+// "step by step" (not "a step by step solutions manual")
+const STEP_BY_STEP =
+  /\bstep[\s-]*by[\s-]*step\b(?!\s+(?:solutions?\s+)?(?:manual|manuals|guide|guides|tutorial|tutorials|book|books|video|videos|instructions?|recipe|recipes|course|courses)\b)/;
+// "explanation" (not "is there an English explanation at the temple")
+const EXPLANATION =
+  /(?<!\b(?:english|japanese|written|audio|printed)\s)\bexplanation\b(?!\s+(?:at|on|in)\s+(?:the\s+)?(?:\w+\s+)?(?:sign|signs|museum|temple|shrine|station|exhibit|plaque|board)\b)/;
+// "the way my teacher writes it on the board, every line"
+const EVERY_LINE = /\b(?:write|writes|writing|show|showing|give|with)\b.{0,40}\b(?:every|each) line\b/;
+const EACH_STEP = /\b(each|every) step\b/;
+// "write it out", "write down each line" (not "I want to write it down", not "write it in kanji")
+const WRITE_OUT =
+  /(?<!\b(?:want|need|have|got|going|gonna|wanna|gotta|able) to )\bwrite\b.{0,20}\b(?:out|down)\b(?!.{0,30}\b(?:in (?:kanji|katakana|hiragana|japanese|romaji)|on (?:the |my |a )?(?:form|card|landing card|customs form|arrival card))\b)/;
+const LINE_BY_LINE = /\bline[\s-]by[\s-]line\b/;
 
 // ---------------------------------------------------------------------------
 // Explicit requests for working or explanation.
 
 const DETAIL_PATTERNS: RegExp[] = [
-  // "step by step" (not "a step by step solutions manual")
-  /\bstep[\s-]*by[\s-]*step\b(?!\s+(?:solutions?\s+)?(?:manual|manuals|guide|guides|tutorial|tutorials|book|books|video|videos|instructions?|recipe|recipes|course|courses)\b)/,
+  STEP_BY_STEP,
   ...STEPS_REQUESTS,
   // "then the steps", "and your steps"
   new RegExp(String.raw`\b(?:then|and|plus|also|with)\s+(?:the|your)\s+steps\b${NOT_A_PLACE}`),
@@ -58,9 +79,8 @@ const DETAIL_PATTERNS: RegExp[] = [
   /^(?:(?:wait|huh|um|uh|okay|ok|so|but|hold on|sorry),?\s+)*how\s*\??$/,
   // "I want to actually understand this"
   /\b(?:want|need) to (?:actually |really |fully )?understand\b/,
-  // "the way my teacher writes it on the board, every line"
-  /\b(?:write|writes|writing|show|showing|give|with)\b.{0,40}\b(?:every|each) line\b/,
-  /\b(each|every) step\b/,
+  EVERY_LINE,
+  EACH_STEP,
   // "show your work", "show me the calculations", "show how" (not "show how much ...",
   // not "do they show the steps of the tea ceremony")
   new RegExp(
@@ -69,14 +89,12 @@ const DETAIL_PATTERNS: RegExp[] = [
   // "show me how" (not "show me how to say/get to ...", not "show me how much")
   /\bshow me how\b(?! (?:much|many|far|long|old|big|late|early)\b| to (?:say|pronounce|spell|greet|get (?:to|from|there|back|home|around)|go (?:to|from))\b| to\b.{0,40}\bin (?:japanese|katakana|hiragana|kanji|romaji)\b)/,
   /\bworked (solution|example|out)\b/,
-  // "write it out", "write down each line" (not "I want to write it down", not "write it in kanji")
-  /(?<!\b(?:want|need|have|got|going|gonna|wanna|gotta|able) to )\bwrite\b.{0,20}\b(?:out|down)\b(?!.{0,30}\b(?:in (?:kanji|katakana|hiragana|japanese|romaji)|on (?:the |my |a )?(?:form|card|landing card|customs form|arrival card))\b)/,
+  WRITE_OUT,
   // "like I would on paper" (not a paper ticket, not "on paper, X is faster")
   /(?<!^(?:(?:um|uh|so|okay|ok|well),?\s)?|[.?!]\s)(?<!\b(?:ticket|tickets|pass|passes|copy|copies|reservation|booking|visa|itinerary|receipt|printed|voucher|vouchers|form|forms)\s|\b(?:need|have|bring|carry|keep|print|show) (?:it|them|one|a copy)\s)\bon paper\b(?!,?\s+or\b)/,
   // "explain ..." (not "how do I explain that to the front desk", not Postgres's EXPLAIN command)
   /^(?!.*\b(?:do|should|must|would) (?:i|we) (?:need to |have to )?explain\b)(?!.*\bhow (?:do|can|should|would|could) (?:i|we) (?:explain|say)\b.*\b(?:to (?:the|a|an|my|our)\s+\w+|in japanese)\b)(?!.*\bhow (?:do|can|should|would|could) (?:i|we) explain (?:to|my|that (?:i|i'm|we))\b).*(?:\bexplain\b(?!\s+(?:command|statement|plan|keyword|query|analyze|output|function|clause)\b)|\b(?:want|like|need|get|have) (?:it|that|this|them) explained\b)/,
-  // "explanation" (not "is there an English explanation at the temple")
-  /(?<!\b(?:english|japanese|written|audio|printed)\s)\bexplanation\b(?!\s+(?:at|on|in)\s+(?:the\s+)?(?:\w+\s+)?(?:sign|signs|museum|temple|shrine|station|exhibit|plaque|board)\b)/,
+  EXPLANATION,
   // "walk me through it", "go through the solution"
   /\b(?:walk|talk|run)\s+(?:me|us)\s+through\b|\b(?:walk|go|run|take\s+(?:me|us))\s+through\s+(?:it|this|that|them|the\s+(?:solution|problem|steps|math|working|work|derivation|proof|calculation|process|answer))\b/,
   // "break it down", "give me a full breakdown"
@@ -116,7 +134,7 @@ const DETAIL_PATTERNS: RegExp[] = [
   // "don't just give me the answer", "more than just the answer"
   /\b(?:don'?t|do not|not)\s+(?:just|only)\s+(?:(?:give|get|want|need)\s+(?:me\s+)?)?(?:the|an)\s+(?:answer|result|number)\b|\bmore than (?:just )?(?:the|an) answer\b/,
   /\bin[\s-]depth\b|\binto\s+(?:more\s+|greater\s+|some\s+|full\s+)?depth\b/,
-  /\bline[\s-]by[\s-]line\b/,
+  LINE_BY_LINE,
   /\bwork shown\b/,
   /\bexpand on\b/,
   /\bnot (?:enough detail|detailed enough|enough steps)\b/,
@@ -134,7 +152,7 @@ const NEG_THING = String.raw`(?:(?:(?:the|a|an|any|your|all the|all your|all|too
 
 const OPT_OUTS: RegExp[] = [
   // "just the answer", "only the result" (not "don't just give me the answer")
-  /(?<!\b(?:don'?t|do not|not|more than|rather than|instead of)\s)\b(just|only) (give me )?(the|an) (answer|result|number)\b/,
+  /(?<!\b(?:don'?t|do not|not|more than|rather than|instead of)\s)\b(just|only) ((?:give|tell|show|send) (?:me|us) )?(the|an) (answer|result|number)\b/,
   /\banswer only\b/,
   // "no long explanation", "without the steps", "skip the explanation", "not in detail"
   new RegExp(
@@ -151,8 +169,10 @@ const OPT_OUTS: RegExp[] = [
   /\btoo (?:long|detailed|wordy|much detail)\b/,
   /\b(?:don'?t|do not|no need to|without|not)\s+(?:go(?:ing)?\s+)?(?:in|into)\s+(?:(?:any|much|too much|a lot of|great|full|the)\s+)?detail\b/,
   /\b(?:no|not|without|don'?t (?:need|want|go))\s+(?:(?:an|the|any)\s+)?in[\s-]depth\b/,
-  // "how do you say 'can you write it down' in Japanese": the quoted phrase is not a request
-  /\b(?:how (?:do|would|can|could|should) (?:i|you|we) say|how to say|what(?:'s| is) (?:the )?japanese (?:word |phrase |term )?for)\b.*?(?:\bin japanese\b|$)/,
+  // "how do you say 'can you write it down' in Japanese": the phrase to translate is not a
+  // request. The cut ends at "in japanese" or the end of that sentence, so a request after
+  // it still counts ("How do I say excuse me? Explain the difference ...").
+  /\b(?:how (?:do|would|can|could|should) (?:i|you|we) say|how to say|what(?:'s| is) (?:the )?japanese (?:word |phrase |term )?for)\b.*?(?:\bin japanese\b|[.?!](?=\s|$)|$)/,
   new RegExp(String.raw`(?<!\b(?:don'?t|do not|never)\s)\b(?:no|not|without|skip|forget|never ?mind|no need for|spare me)\s+${OPT_DET}${OPT_THING}`),
   new RegExp(
     String.raw`(?<!\bwhy\s)\b(?:don'?t|do not|no need to|never|without|not|stop)\s+(?:(?:need|have|got|want)\s+to\s+|bother\s+)?(?:explain(?:ing)?\b|elaborat(?:e|ing)\b|show(?:ing)?\s+(?:me\s+|us\s+)?(?:${OPT_DET}(?:steps?|work|working|math)\b|how\s+you\b)|give\s+(?:me\s+)?${OPT_DET}${OPT_THING}|walk(?:ing)?\s+(?:me\s+|us\s+)?through\b|break(?:ing)?\s+(?:it|this|that|them)\s+down\b|go\s+step[\s-]*by[\s-]*step\b|write\s+(?:it|this|that|them|everything)\s+(?:all\s+)?(?:out|down)\b)(?!\s+enough\b)`,
@@ -167,12 +187,18 @@ const OPT_OUTS: RegExp[] = [
   /\b(?:don'?t|do not|never)\s+over[\s-]?explain\w*/,
   /\b(?:not|without|don'?t|do not|no need to)\s+(?:go(?:ing)?\s+)?(?:in|into)\s+(?:(?:too\s+)?much\s+|great\s+|full\s+|any\s+|a lot of\s+)?details?\b/,
   /\b(?:don'?t|do not|doesn'?t|does not|no need to)\s+(?:(?:need|have)\s+to\s+)?(?:be|make\s+it)\s+(?:too\s+|so\s+|very\s+|that\s+)?(?:long|lengthy|detailed|wordy)\b/,
-  // "step by step is not needed", "the explanation isn't necessary"
-  /\b(?:step[\s-]*by[\s-]*step|(?:the\s+)?steps?|(?:an?\s+|the\s+)?explanations?|(?:the\s+)?working|(?:the\s+)?details?)\s+(?:is|are|isn'?t|aren'?t)\s+(?:not\s+)?(?:needed|necessary|required)\b/,
+  // "explanation not needed", "steps aren't important", "explanation unnecessary". A negation
+  // is required: "an explanation is needed" asks for one.
+  /\b(?:step[\s-]*by[\s-]*step|(?:the\s+|your\s+|any\s+|all\s+(?:the\s+)?)?steps?|(?:an?\s+|the\s+|any\s+|your\s+)?explanations?|(?:the\s+)?working|(?:the\s+)?details?|(?:the\s+)?breakdown)(?:(?:'s|\s+(?:is|are|was|were))?\s+(?:really\s+|even\s+|totally\s+)?not\s+(?:really\s+|even\s+)?|\s+(?:isn'?t|aren'?t|wasn'?t|weren'?t)\s+(?:really\s+|even\s+)?)(?:needed|necessary|required|important|wanted|helpful)\b|\b(?:step[\s-]*by[\s-]*step|(?:the\s+|your\s+|any\s+)?steps?|(?:an?\s+|the\s+|any\s+)?explanations?|(?:the\s+)?working|(?:the\s+)?details?)(?:'s|\s+(?:is|are))?\s+(?:unnecessary|unneeded|optional|pointless)\b/,
   // a pronunciation question followed by "show me how" still just wants the pronunciation
   /\b(?:pronounce|pronunciation|how (?:do|would|can|could|should) (?:i|you|we) say)\b.*\bshow me how\b/,
-  // A retraction cancels what came before it: "how do I solve for x, wait no, just give me x"
-  /^.*\b(?:wait,? no|actually,? no|no wait|never ?mind|scratch that|forget that)\b/,
+  // "leave out the explanation", "cut the steps", "I'm not asking for an explanation",
+  // "I don't care about the steps" (not "don't leave out the working", which asks for it)
+  new RegExp(
+    String.raw`(?<!\b(?:don'?t|do not|never|without|please don'?t|not)\s)\b(?:leav(?:e|ing)\s+out|cut|drop|lose|ditch|hold|save|minus)\s+${OPT_DET}${OPT_THING}|\bnot\s+(?:asking|looking)\s+for\s+${OPT_DET}${OPT_THING}|\b(?:don'?t|do not)\s+care\s+(?:about|for)\s+${OPT_DET}${OPT_THING}`,
+  ),
+  // The user describing their own work: "I know how to do it step by step", "I already did it step by step"
+  /\b(?:i|we)(?:'ve|\s+have)?\s+(?:already\s+)?(?:know how to (?:do|solve|work out)|did|done|worked out|solved|went through)\s+(?:it|this|that|them)\s+(?:already\s+)?(?:myself\s+)?step[\s-]*by[\s-]*step\b/,
   // "I don't need you to walk me through it"
   /\b(?:don'?t|do not)\s+(?:need|want)\s+you\s+to\s+(?:walk(?:\s+(?:me|us))?\s+through(?:\s+(?:it|this|that))?|explain(?:\s+(?:it|this|that))?|show\s+(?:me\s+)?(?:the\s+|your\s+)?(?:steps|work|working)|break\s+(?:it|this|that)\s+down|go\s+step[\s-]*by[\s-]*step|write\s+(?:it|this|that)\s+(?:out|down))/,
   // "don't do the whole step by step thing"
@@ -197,15 +223,16 @@ const MATH_WORDS =
 
 const normalize = (text: string) => text.toLowerCase().replace(/[’`]/g, "'").replace(/\s+/g, ' ').trim();
 
-export function answerMode(question: string): AnswerMode {
-  let q = normalize(question);
-  for (const pattern of OPT_OUTS) q = q.replace(pattern, ` ${CUT} `);
+/** Cut every opt-out (and the "or explanation" tail that belongs to it) out of normalized text. */
+function cutOptOuts(q: string): string {
+  let cut = q;
+  for (const pattern of OPT_OUTS) cut = cut.replace(pattern, ` ${CUT} `);
   let previous = '';
-  while (previous !== q) {
-    previous = q;
-    q = q.replace(OPT_OUT_TAIL, CUT);
+  while (previous !== cut) {
+    previous = cut;
+    cut = cut.replace(OPT_OUT_TAIL, CUT);
   }
-  return DETAIL_PATTERNS.some((pattern) => pattern.test(q)) ? 'detailed' : 'brief';
+  return cut;
 }
 
 /**
@@ -217,10 +244,55 @@ export function answerMode(question: string): AnswerMode {
  */
 export type Steering = AnswerMode | 'auto';
 
-export function steering(question: string): Steering {
-  if (answerMode(question) === 'detailed') return 'detailed';
-  const q = normalize(question);
+// A bare trigger word asks on its own ("Steps?", "explanation please"), but not when a
+// negation that no opt-out recognised is still in the sentence ("explanation? not needed"):
+// then Claude, which reads the whole sentence, decides.
+const BARE_REQUESTS = new Set<RegExp>([STEP_BY_STEP, LEADING_STEPS, EXPLANATION]);
+const NEGATION = /\b(?:not|without|unnecessary|unneeded|optional)\b|\bnever\b(?!\s*mind)|n't\b/;
+
+// In a request for a program, "line by line" or "each step" usually describes what the
+// program prints ("write a program that prints the stars line by line"): Claude decides.
+const CODE_REQUEST = /\b(?:write|code|create|make|give me|implement)\b.{0,60}\b(?:program|function|code|script|method|class|loop|struct)\b/;
+const WEAK_FOR_CODE = new Set<RegExp>([EVERY_LINE, EACH_STEP, WRITE_OUT, LINE_BY_LINE]);
+
+function wordsSteering(q: string): Steering {
+  const cut = cutOptOuts(q);
+  const requests = DETAIL_PATTERNS.filter((pattern) => pattern.test(cut));
+  if (requests.length) {
+    if (requests.every((p) => BARE_REQUESTS.has(p)) && NEGATION.test(cut)) return 'auto';
+    if (CODE_REQUEST.test(cut) && requests.every((p) => WEAK_FOR_CODE.has(p))) return 'auto';
+    return 'detailed';
+  }
   return OPT_OUTS.some((pattern) => q.search(pattern) >= 0) ? 'brief' : 'auto';
+}
+
+// A spoken self-correction. "never mind" / "forget that" count only as a clause of their
+// own, so "never mind the units" is not one.
+const RETRACTION = /\b(?:(?:wait,? no|actually,? no|no wait|scratch that)\b|(?:never ?mind|forget (?:that|it))(?=\s*(?:[,.;:!?]|$)))/g;
+
+export function steering(question: string): Steering {
+  const q = normalize(question);
+  let end = -1;
+  for (const match of q.matchAll(RETRACTION)) end = (match.index ?? 0) + match[0].length;
+  if (end < 0) return wordsSteering(q);
+  // After a self-correction, the words after it decide when they can.
+  const after = q.slice(end);
+  const settled = wordsSteering(after);
+  if (settled !== 'auto') return settled;
+  // "wait no, just give me x" is answer-only, unless it goes on to ask how ("just unpack that").
+  if (
+    /^\W*(?:just|only)\b(?!.*\b(?:how|why|steps?|work|working|explain\w*|through|unpack\w*|long way|reasoning|process|see)\b)/.test(
+      after,
+    )
+  ) {
+    return 'brief';
+  }
+  return 'auto';
+}
+
+/** The words-only view: "detailed" when the words settle it as a request, otherwise "brief". */
+export function answerMode(question: string): AnswerMode {
+  return steering(question) === 'detailed' ? 'detailed' : 'brief';
 }
 
 export function looksLikeMath(question: string): boolean {
@@ -230,18 +302,27 @@ export function looksLikeMath(question: string): boolean {
 
 const FOLLOW_UP_MAX_WORDS = 8;
 
+// Programming questions are full of exact requirements (your C rules), so they get
+// the same extra thinking as math, whether or not a number was spoken.
+const CODE_TOPIC =
+  /\b(?:program|function|code|coding|array|loop|recursi\w*|pointer|struct|stack|queue|linked list|printf|scanf|compil\w*|algorithm|python|java|javascript|syntax|debug\w*|bug)\b/;
+
 /**
- * How hard Claude thinks before answering. Math and requested working get more
- * thought (accuracy); everything else stays fast. Only the answer is shown
+ * How hard Claude thinks before answering. Math, code and requested working get
+ * more thought (accuracy); everything else stays fast. Only the answer is shown
  * either way, so extra thinking never makes the display longer.
  *
- * `previous` is the effort of the question before. A short follow-up to a math
- * question ("are you sure?", "that's wrong, try again") keeps the extra thinking:
- * a re-check is where accuracy matters most.
+ * `previous` is the effort of the question before. A follow-up to a math or code
+ * question ("are you sure?", "where's that number coming from? I don't see it")
+ * keeps the extra thinking: a re-check is where accuracy matters most.
  */
 export function effortFor(question: string, mode: Steering, previous?: Effort): Effort {
-  if (mode === 'detailed' || looksLikeMath(question)) return 'medium';
-  const words = question.trim().split(/\s+/).filter(Boolean).length;
-  if (previous === 'medium' && words <= FOLLOW_UP_MAX_WORDS) return 'medium';
+  if (mode === 'detailed' || looksLikeMath(question) || CODE_TOPIC.test(normalize(question))) return 'medium';
+  if (previous === 'medium') {
+    const q = normalize(question);
+    const words = q.split(' ').filter(Boolean).length;
+    const refersBack = /\b(?:that|it|there|this|you)\b/.test(q) && !/\d/.test(q);
+    if (words <= FOLLOW_UP_MAX_WORDS || refersBack) return 'medium';
+  }
   return 'low';
 }

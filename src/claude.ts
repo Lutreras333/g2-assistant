@@ -18,7 +18,7 @@ Each user message has a <question> (transcribed speech) and a <mode> set by the 
 <mode>auto</mode>: you decide. "wants_steps" is true ONLY if the user explicitly asks to see the working, the steps, the reasoning, or an explanation, in any wording ("unpack that", "how do you figure?", "let me see how you did that", "do it the long way", "where's that number coming from?"). Asking a question is not asking for an explanation: "why ...?", "how do I get to ...?", "how does X work?", "what does X mean?", "are you sure?" get a short answer with "wants_steps" false. Words like steps, detail, proof, explain, show, process or work used in their ordinary sense ("steps at the shrine", "a detailed map", "proof of address") are not requests. When unsure, "wants_steps" is false.
 
 When "wants_steps" is false:
-- "answer" is the answer and nothing else: a number, expression, word, name, or one short sentence. For example: 2x / Tokyo / x = -2 or x = -3 / 1867 / Eki wa doko desu ka?
+- "answer" is the answer and nothing else: a number, expression, word, name, or one short sentence. For example: 2x / Tokyo / x = -2 or x = -3 / 1867 / Eki wa doko desu ka? When the answer is code, it is the complete code (see "Code" below); never shorten code.
 - No explanation, no restating the question, no extra facts, no "the answer is".
 - "steps" is empty.
 
@@ -32,7 +32,7 @@ Always:
 - Questions come from speech-to-text and may contain recognition errors ("x squared" is x², "sign of x" is probably sin x, "to the third" is ³). Answer the most likely reading. If it is truly unclear, put a short clarifying question in "answer".
 - Follow-ups refer to the conversation so far ("show me the steps" means steps for the previous question).
 - Plain text only: no Markdown, no LaTeX. Write math in plain notation. You may use ² ³ √ π ∫ ∑ Δ θ ∞ ≤ ≥ ≠ ≈ ± × ÷ → °. For other powers use ^ (x^4), use / for fractions, and parentheses to make grouping clear.
-- Code: when the answer is code, "answer" holds the code with real line breaks. The screen is about 55 characters wide and 10 lines tall, so: no blank lines, keep lines short (break long statements), and add comments only when asked. The app handles indentation and brace placement on the screen.`;
+- Code: put it in "answer" with real line breaks. Indent normally (4 spaces per level); the app narrows the indentation and moves lone braces for the small screen (about 55 characters wide, 10 lines tall). Keep source lines short by breaking long statements. No blank lines in the source, but blank lines the program prints still count. Add comments only when asked.`;
 
 const TRANSLATE_SYSTEM = `You translate photos of text for a traveler wearing smart glasses. Your reply is shown on a tiny monochrome display (about 10 lines of 55 characters), so be compact.
 - Read the text in the image (usually Japanese) and translate it into natural English.
@@ -88,7 +88,13 @@ async function streamReply(
     },
     { signal },
   );
-  stream.on('text', (_delta, snapshot) => onText(snapshot));
+  // The SDK's snapshot covers only the current text block. After a mid-answer fallback the
+  // rest of the reply arrives in a new block, so pass along everything received so far.
+  let received = '';
+  stream.on('text', (delta) => {
+    received += delta;
+    onText(received);
+  });
   const message = await stream.finalMessage();
   if (message.stop_reason === 'refusal') {
     throw new ClaudeRefusal(message.stop_details?.explanation ?? 'Claude declined this one.');
