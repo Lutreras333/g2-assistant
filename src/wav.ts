@@ -35,6 +35,21 @@ export function pcmToWav(chunks: readonly Uint8Array[], sampleRate = SAMPLE_RATE
   return bytes;
 }
 
+/** Loudness of 16-bit PCM: RMS as a fraction of full scale (0 silent .. 1 clipping). */
+export function pcmLevel(chunks: readonly Uint8Array[]): number {
+  let sum = 0;
+  let count = 0;
+  for (const chunk of chunks) {
+    const view = new DataView(chunk.buffer, chunk.byteOffset, chunk.byteLength - (chunk.byteLength % 2));
+    for (let i = 0; i < view.byteLength; i += 2) {
+      const sample = view.getInt16(i, true) / 32768;
+      sum += sample * sample;
+      count++;
+    }
+  }
+  return count ? Math.sqrt(sum / count) : 0;
+}
+
 export function pcmDurationMs(byteLength: number, sampleRate = SAMPLE_RATE): number {
   return (byteLength / 2 / sampleRate) * 1000;
 }

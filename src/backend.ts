@@ -38,7 +38,14 @@ export function realBackend(settings: Settings): Backend {
       if (!settings.sttKey) {
         throw new MissingKeyError(`Add your ${STT_PROVIDERS[provider].label} key in Settings on your phone (used for speech-to-text).`);
       }
-      return transcribe(wav, { provider, apiKey: settings.sttKey, model: settings.sttModel, signal });
+      const language = settings.sttLanguage.trim().toLowerCase();
+      return transcribe(wav, {
+        provider,
+        apiKey: settings.sttKey,
+        model: settings.sttModel,
+        language: language && language !== 'auto' ? language : undefined,
+        signal,
+      });
     },
     async ask(messages, opts) {
       return ask(claude(), settings.model, messages, opts);
@@ -52,8 +59,38 @@ export function realBackend(settings: Settings): Backend {
 // ---- Mock mode (?mock in the URL): canned answers, no network, no keys. ----
 
 // Each hold-to-talk gets the next question, to show brief and detailed answers.
-const MOCK_QUESTIONS = ['find the derivative of x squared', 'show me the steps', 'what is the capital of Japan'];
+const MOCK_QUESTIONS = [
+  'find the derivative of x squared',
+  'show me the steps',
+  'what is the capital of Japan',
+  'graph x squared from minus 3 to 3',
+];
+const MOCK_PARABOLA = {
+  kind: 'line',
+  title: 'y = x²',
+  x_label: 'x',
+  y_label: 'y',
+  series: [
+    {
+      label: '',
+      points: Array.from({ length: 61 }, (_, i) => {
+        const x = Math.round((-3 + i * 0.1) * 100) / 100;
+        return [x, Math.round(x * x * 100) / 100];
+      }),
+    },
+  ],
+  bars: [],
+};
 const MOCK_REPLIES: Record<string, { brief: object; detailed: object }> = {
+  graph: {
+    brief: { wants_steps: false, chart: MOCK_PARABOLA, steps: [], answer: 'parabola, vertex (0, 0), opens up' },
+    detailed: {
+      wants_steps: true,
+      chart: MOCK_PARABOLA,
+      steps: ['x² is even: symmetric about the y-axis', 'lowest point at x = 0', 'y = 9 at x = ±3'],
+      answer: 'parabola, vertex (0, 0), opens up',
+    },
+  },
   derivative: {
     brief: { wants_steps: false, steps: [], answer: '2x' },
     detailed: {
@@ -111,7 +148,7 @@ export function mockBackend(): Backend {
     },
     async ask(messages, opts) {
       const text = lastUserText(messages);
-      const topic = /capital/.test(text) ? 'capital' : 'derivative';
+      const topic = /graph|plot|sketch/.test(text) ? 'graph' : /capital/.test(text) ? 'capital' : 'derivative';
       // Stand-in for Claude's judgment in "auto": only an explicit ask gets steps.
       const steer = /<mode>(\w+)<\/mode>/.exec(text)?.[1] ?? 'auto';
       const asked = /\b(steps?|how'?d you|how did you|unpack|explain|walk me through)\b/i.test(text);

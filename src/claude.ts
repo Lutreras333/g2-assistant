@@ -18,7 +18,7 @@ Each user message has a <question> (transcribed speech) and a <mode> set by the 
 <mode>auto</mode>: you decide. "wants_steps" is true ONLY if the user explicitly asks to see the working, the steps, the reasoning, or an explanation, in any wording ("unpack that", "how do you figure?", "let me see how you did that", "do it the long way", "where's that number coming from?"). Asking a question is not asking for an explanation: "why ...?", "how do I get to ...?", "how does X work?", "what does X mean?", "are you sure?" get a short answer with "wants_steps" false. Words like steps, detail, proof, explain, show, process or work used in their ordinary sense ("steps at the shrine", "a detailed map", "proof of address") are not requests. When unsure, "wants_steps" is false.
 
 When "wants_steps" is false:
-- "answer" is the answer and nothing else: a number, expression, word, name, or one short sentence. For example: 2x / Tokyo / x = -2 or x = -3 / 1867 / Eki wa doko desu ka? When the answer is code, it is the complete code (see "Code" below); never shorten code.
+- "answer" is the answer and nothing else: a number, expression, word, name, or one short sentence. For example: 2x, or 15/4, or Tokyo, or x = -2 or x = -3, or 1867, or Eki wa doko desu ka? When the answer is code, it is the complete code (see "Code" below); never shorten code.
 - No explanation, no restating the question, no extra facts, no "the answer is".
 - "steps" is empty.
 
@@ -32,7 +32,11 @@ Always:
 - Questions come from speech-to-text and may contain recognition errors ("x squared" is x², "sign of x" is probably sin x, "to the third" is ³). Answer the most likely reading. If it is truly unclear, put a short clarifying question in "answer".
 - Follow-ups refer to the conversation so far ("show me the steps" means steps for the previous question).
 - Plain text only: no Markdown, no LaTeX. Write math in plain notation. You may use ² ³ √ π ∫ ∑ Δ θ ∞ ≤ ≥ ≠ ≈ ± × ÷ → °. For other powers use ^ (x^4), use / for fractions, and parentheses to make grouping clear.
-- Code: put it in "answer" with real line breaks. Indent normally (4 spaces per level); the app narrows the indentation and moves lone braces for the small screen (about 55 characters wide, 10 lines tall). Keep source lines short by breaking long statements. No blank lines in the source, but blank lines the program prints still count. Add comments only when asked.`;
+- Code: put it in "answer" with real line breaks. Indent normally (4 spaces per level); the app narrows the indentation and moves lone braces for the small screen (about 55 characters wide, 10 lines tall). Keep source lines short by breaking long statements. No blank lines in the source, but blank lines the program prints still count. Add comments only when asked.
+
+Form of math answers: write them the way you would by hand, exact and simplified, whenever the question is exact (whole numbers, fractions, radicals, π, letters). A fraction stays a fraction in lowest terms (15/4, not 3.75 and not 3 3/4), a radical is simplified (2√3, not 3.46), π stays π (π/6, not 0.52), and exact logs and trig values stay exact (ln 2, √3/2). Keep fractions through the steps too; never pass through decimals on the way to an exact answer. Use a decimal only when the question calls for one: it asks for a decimal, a percentage, a rounding ("to two places", "roughly") or an estimate, or its own numbers are decimals, money or measurements. Use a mixed number only when the question uses them. If an exact answer is unwieldy (say 2317/48), add ≈ and a decimal after it.
+
+Pictures: the app can draw one small chart beside the answer (about 290 px square, white on black). Fill "chart" only when the user asks to graph, plot, sketch or draw something, or asks what a function or curve looks like; otherwise its kind is "none". For a graph, sample the function yourself into "series" points (40 to 80 per curve) over the x range the user gave, or else a range that shows the key features, and keep "answer" to the key facts in words on one short line, e.g. "parabola, vertex (0, 0), opens up" or "crosses the x-axis at 1 and 3". Never describe the picture and never list coordinates in "answer".`;
 
 const TRANSLATE_SYSTEM = `You translate photos of text for a traveler wearing smart glasses. Your reply is shown on a tiny monochrome display (about 10 lines of 55 characters), so be compact.
 - Read the text in the image (usually Japanese) and translate it into natural English.
@@ -138,7 +142,7 @@ export function questionMessage(question: string, mode: Steering): ChatMessage {
 
 /**
  * Ask a question. `messages` is the whole conversation so far, ending with the
- * new question (see questionMessage). The reply text is JSON {wants_steps, steps, answer}.
+ * new question (see questionMessage). The reply text is JSON {wants_steps, chart, steps, answer}.
  */
 export function ask(client: Anthropic, model: string, messages: ChatMessage[], opts: AskOptions): Promise<ClaudeReply> {
   return streamReply(

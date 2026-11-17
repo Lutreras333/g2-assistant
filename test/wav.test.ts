@@ -1,5 +1,21 @@
 import { describe, expect, it } from 'vitest';
-import { pcmDurationMs, pcmToWav } from '../src/wav';
+import { pcmDurationMs, pcmLevel, pcmToWav } from '../src/wav';
+
+describe('pcmLevel', () => {
+  const samples = (values: number[]) => {
+    const pcm = new Uint8Array(values.length * 2);
+    const view = new DataView(pcm.buffer);
+    values.forEach((v, i) => view.setInt16(i * 2, v, true));
+    return pcm;
+  };
+
+  it('is 0 for silence, 1 for a full-scale square wave, in between for speech-sized samples', () => {
+    expect(pcmLevel([new Uint8Array(3200)])).toBe(0);
+    expect(pcmLevel([samples([32767, -32768, 32767, -32768])])).toBeCloseTo(1, 3);
+    expect(pcmLevel([samples([3000, -3000]), samples([3000, -3000])])).toBeCloseTo(3000 / 32768, 5);
+    expect(pcmLevel([])).toBe(0);
+  });
+});
 
 describe('pcmToWav', () => {
   it('writes a 16 kHz mono 16-bit WAV header followed by the samples', () => {

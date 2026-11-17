@@ -16,12 +16,13 @@ import {
   type ChatMessage,
   type PreparedImage,
 } from './claude';
+import { renderChartTiles, type Chart, type ChartTiles } from './chart';
 import { questionHeader } from './display';
 import { debugLog, type MenuItem } from './glasses';
 import { prepareImage } from './image';
 import { effortFor, steering, type Effort } from './modes';
 import { SttError } from './stt';
-import { pcmDurationMs, pcmToWav } from './wav';
+import { pcmDurationMs, pcmLevel, pcmToWav } from './wav';
 
 export type AppBridge = Pick<
   EvenAppBridge,
@@ -29,7 +30,8 @@ export type AppBridge = Pick<
 >;
 
 export interface View {
-  show(text: string, opts?: { keepPage?: boolean }): void;
+  /** `chart`: tiles to draw beside the text, or 'pending' to make room for a chart still being drawn. */
+  show(text: string, opts?: { keepPage?: boolean; chart?: ChartTiles | 'pending' }): void;
   nextPage(): boolean;
   prevPage(): boolean;
 }
@@ -39,6 +41,8 @@ export interface LogEntry {
   title: string;
   body: string;
   at: Date;
+  /** Small print under the entry: how long the recording was, how loud, whether a graph was shown. */
+  detail?: string;
 }
 
 export const MENU = { newChat: 1, photo: 2, album: 3, exit: 4 } as const;
@@ -49,18 +53,38 @@ export const MENU_ITEMS: readonly MenuItem[] = [
   { id: MENU.exit, name: 'Exit' },
 ];
 
-export const IDLE_TEXT = 'Ready.\nHold the ring and ask anything, then let go.\nOr tap once to start and tap again to send.';
+export const IDLE_TEXT = 'Ready.\nHold the ring and ask anything, then let go.\nOr tap once to start and tap again to send.\nDouble-tap to exit.';
 
 const MIN_SPEECH_MS = 400;
 const MAX_LISTEN_MS = 45_000;
+// Opened from the glasses menu, the app listens right away. A recording nobody
+// sent (no tap, no hold) within this time is dropped, never transcribed.
+export const AUTO_LISTEN_MS = 20_000;
 // Some inputs send a tap right after a long press ends; ignore it.
 const CLICK_AFTER_HOLD_MS = 700;
+// Two taps this close together are a double-tap, even if the glasses report them as taps.
+const DOUBLE_TAP_MS = 450;
+// One exit request per double-tap, however many ways the glasses report it.
+const EXIT_DEBOUNCE_MS = 1000;
+// RMS below this (about -56 dBFS) is a dead or muted mic, not quiet speech. Whisper
+// invents words for silence, so such a recording is never sent.
+const SILENCE_LEVEL = 0.0015;
+// Speech at this RMS reads as a "100%" mic level on the phone page.
+const LOUD_LEVEL = 0.1;
 // Follow-up questions see the earlier ones. The history is only ever appended
 // to (editing it would invalidate Claude's thinking blocks), so after this
 // many messages it starts over as a new chat.
 const MAX_HISTORY_MESSAGES = 40;
 
 type Mode = 'idle' | 'listening' | 'busy';
+// How the recording started, which decides how it is sent.
+type ListenKind = 'hold' | 'tap' | 'auto';
+
+const LISTENING_TEXT: Record<ListenKind, string> = {
+  hold: 'Listening - speak now.\nLet go to send.',
+  tap: 'Listening - speak now.\nTap again to send.',
+  auto: 'Listening - speak now.\nTap to send, or hold the ring and let go.',
+};
 
 function describeError(err: unknown): string {
   if (err instanceof MissingKeyError || err instanceof SttError) return err.message;
@@ -71,12 +95,14 @@ function describeError(err: unknown): string {
 
 export class AssistantApp {
   private mode: Mode = 'idle';
-  private listenKind: 'hold' | 'tap' = 'hold';
+  private listenKind: ListenKind = 'hold';
   private micLive = false; // first audio frame has arrived for this recording
   private frames: Uint8Array[] = [];
   private frameBytes = 0;
   private listenTimer: ReturnType<typeof setTimeout> | undefined;
   private lastHoldEnd = -Infinity;
+  private lastClick = -Infinity;
+  private lastExit = -Infinity;
   private seq = 0; // bumps on every new action; stale async work checks it and bails
   private abort: AbortController | null = null;
   private history: ChatMessage[] = [];
@@ -84,6 +110,8 @@ export class AssistantApp {
   // so a "show me the steps" right after a reset still knows what it refers to.
   private lastExchange: { question: ChatMessage; answerJson: string } | null = null;
   private lastEffort: Effort | undefined; // for follow-ups like "are you sure?"
+  /** Which microphone records: the glasses, or the phone (and whatever earbuds or mic the phone uses). */
+  micSource: AudioInputSource = AudioInputSource.Glasses;
 
   constructor(
     private readonly bridge: AppBridge,
@@ -92,6 +120,8 @@ export class AssistantApp {
     private readonly log: (entry: LogEntry) => void = () => {},
     private readonly prepare: (asset: { base64: string; mimeType: string }) => Promise<PreparedImage> = prepareImage,
     private readonly now: () => number = () => Date.now(),
+    private readonly renderChart: (chart: Chart) => Promise<ChartTiles> = renderChartTiles,
+    private readonly silenceLevel: number = SILENCE_LEVEL,
   ) {}
 
   handleEvent(event: EvenHubEvent): void {
@@ -110,6 +140,13 @@ export class AssistantApp {
     }
     if (event.menuItemClickEvent) {
       void this.onMenu(Number(event.menuItemClickEvent.itemID));
+      return;
+    }
+    // Double-tap leaves the app, whichever envelope carries it, like every Even app.
+    const envelopes = [event.textEvent, event.sysEvent, event.listEvent];
+    if (envelopes.some((e) => e?.eventType === OsEventTypeList.DOUBLE_CLICK_EVENT)) {
+      debugLog('double-tap: exit');
+      void this.exit();
       return;
     }
     const input = event.textEvent ?? event.sysEvent ?? event.listEvent;
@@ -145,17 +182,36 @@ export class AssistantApp {
   }
 
   private onClick(): void {
-    if (this.now() - this.lastHoldEnd < CLICK_AFTER_HOLD_MS) return;
+    const now = this.now();
+    if (now - this.lastHoldEnd < CLICK_AFTER_HOLD_MS) return;
+    const quickSecondTap = now - this.lastClick < DOUBLE_TAP_MS;
+    this.lastClick = now;
+    if (quickSecondTap) {
+      // A recording this short would be empty anyway, so nothing is lost.
+      void this.exit();
+      return;
+    }
     if (this.mode === 'listening') void this.finishListening();
     else if (this.mode === 'idle') void this.startListening('tap');
   }
 
   private listeningText(): string {
-    return this.listenKind === 'hold' ? 'Listening - speak now.\nLet go to send.' : 'Listening - speak now.\nTap again to send.';
+    return LISTENING_TEXT[this.listenKind];
   }
 
-  private async startListening(kind: 'hold' | 'tap'): Promise<void> {
+  /** The app was opened from the glasses menu: listen right away, no hold needed. */
+  listenOnLaunch(): void {
+    if (this.mode !== 'idle') return;
+    void this.startListening('auto');
+  }
+
+  private async startListening(kind: ListenKind): Promise<void> {
     if (this.mode === 'listening') {
+      if (this.listenKind === 'auto' && kind !== 'auto') {
+        // The user took over an automatic recording; from here it is an ordinary one.
+        this.stopListenTimer();
+        this.listenTimer = setTimeout(() => void this.finishListening(), MAX_LISTEN_MS);
+      }
       this.listenKind = kind;
       return;
     }
@@ -167,12 +223,15 @@ export class AssistantApp {
     this.frames = [];
     this.frameBytes = 0;
     this.view.show(kind === 'hold' ? 'Starting mic...\nKeep holding.' : 'Starting mic...');
-    this.listenTimer = setTimeout(() => void this.finishListening(), MAX_LISTEN_MS);
+    this.listenTimer = setTimeout(
+      () => void (this.listenKind === 'auto' ? this.dropListening() : this.finishListening()),
+      kind === 'auto' ? AUTO_LISTEN_MS : MAX_LISTEN_MS,
+    );
 
     let micOpen = false;
     try {
       debugLog('mic open ->');
-      micOpen = await this.bridge.audioControl(true, AudioInputSource.Glasses);
+      micOpen = await this.bridge.audioControl(true, this.micSource);
       debugLog('mic open <-', micOpen);
     } catch (err) {
       debugLog('mic open failed', err);
@@ -185,7 +244,11 @@ export class AssistantApp {
     } else if (!micOpen && stillThisRecording) {
       this.stopListenTimer();
       this.mode = 'idle';
-      this.view.show("Couldn't open the glasses mic. Try again.");
+      this.view.show(
+        this.micSource === AudioInputSource.Phone
+          ? "Couldn't open the phone mic. Check the Even app's microphone permission, or switch to the glasses mic in Settings."
+          : "Couldn't open the glasses mic. Try again.",
+      );
     }
   }
 
@@ -206,6 +269,15 @@ export class AssistantApp {
       this.view.show("Didn't hear anything.\nHold the ring, speak, then let go.");
       return;
     }
+    const level = pcmLevel(frames);
+    debugLog('level', level);
+    if (level < this.silenceLevel) {
+      this.mode = 'idle';
+      this.view.show("Didn't hear anything (the mic picked up only silence).\nHold the ring, wait for 'speak now', then talk.");
+      return;
+    }
+    const micName = this.micSource === AudioInputSource.Phone ? 'phone mic' : 'glasses mic';
+    const heard = `heard ${(pcmDurationMs(bytes) / 1000).toFixed(1)} s, ${micName} ${Math.min(100, Math.round((level / LOUD_LEVEL) * 100))}%`;
 
     const controller = new AbortController();
     this.abort = controller;
@@ -237,7 +309,9 @@ export class AssistantApp {
           if (token !== this.seq) return;
           partial = parsePartialAnswer(snapshot) ?? partial;
           const lines = partial ? formatAnswer(partial, decideMode(steer, partial)) : '';
-          if (lines) this.view.show(`${header}\n${lines}`, { keepPage: true });
+          // A chart answer is laid out for the chart from the start, so the text
+          // doesn't jump sideways when the picture arrives at the end.
+          if (lines) this.view.show(`${header}\n${lines}`, { keepPage: true, chart: partial?.chart ? 'pending' : undefined });
         },
       });
       if (token !== this.seq) return;
@@ -249,8 +323,23 @@ export class AssistantApp {
       const parsed = parseAnswer(answerJson);
       let shown = formatAnswer(parsed, decideMode(steer, parsed)) || 'A: (no answer)';
       if (wasCutOff(reply)) shown += '\n(Cut off. Ask again.)';
-      this.view.show(`${header}\n${shown}`, { keepPage: true });
-      this.log({ kind: 'ask', title: question, body: shown, at: new Date() });
+      let tiles: ChartTiles | undefined;
+      if (parsed.chart) {
+        try {
+          tiles = await this.renderChart(parsed.chart);
+        } catch (err) {
+          debugLog('chart failed', err); // the answer still shows, full width
+        }
+        if (token !== this.seq) return;
+      }
+      this.view.show(`${header}\n${shown}`, { keepPage: true, chart: tiles });
+      this.log({
+        kind: 'ask',
+        title: question,
+        body: shown,
+        at: new Date(),
+        detail: tiles ? `${heard}, graph shown on the glasses` : heard,
+      });
     } catch (err) {
       this.fail(err, token);
     } finally {
@@ -339,6 +428,33 @@ export class AssistantApp {
     const message = describeError(err);
     this.view.show(message);
     this.log({ kind: 'error', title: 'Error', body: message, at: new Date() });
+  }
+
+  // An automatic recording nobody sent is dropped, not transcribed.
+  private dropListening(): void {
+    if (this.mode !== 'listening') return;
+    this.cancelAll();
+    this.view.show(`Didn't hear anything.\n${IDLE_TEXT}`);
+  }
+
+  // Double-tap: stop whatever is going on and ask the system's exit question.
+  private async exit(): Promise<void> {
+    const now = this.now();
+    if (now - this.lastExit < EXIT_DEBOUNCE_MS) return;
+    this.lastExit = now;
+    const wasListening = this.mode === 'listening';
+    this.cancelAll();
+    if (wasListening) this.view.show(IDLE_TEXT);
+    let ok = false;
+    try {
+      ok = await this.bridge.shutDownPageContainer(1);
+    } catch (err) {
+      debugLog('exit failed', err);
+    }
+    if (!ok) {
+      this.view.show(`Couldn't exit. Use Exit in the glasses menu.\n${IDLE_TEXT}`);
+      this.log({ kind: 'error', title: 'Exit', body: 'The Even app refused the exit request from the double-tap.', at: new Date() });
+    }
   }
 
   private stopListenTimer(): void {

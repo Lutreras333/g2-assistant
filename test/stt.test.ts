@@ -26,6 +26,14 @@ describe('transcribe', () => {
     const form = init.body as FormData;
     expect(form.get('model')).toBe('whisper-large-v3-turbo');
     expect((form.get('file') as File).type).toBe('audio/wav');
+    expect(form.get('prompt')).toBeNull(); // Whisper echoes prompts back when it hears silence
+    expect(form.get('language')).toBeNull();
+  });
+
+  it('pins the spoken language when one is set', async () => {
+    const fetchMock = mockFetch(200, { text: 'hola' });
+    await transcribe(wav, { provider: 'groq', apiKey: 'k', language: 'es' });
+    expect((fetchMock.mock.calls[0][1].body as FormData).get('language')).toBe('es');
   });
 
   it('uses OpenAI and a custom model when chosen', async () => {

@@ -2,7 +2,7 @@
   "package_id": "com.lutreras.g2assistant",
   "edition": "202601",
   "name": "G2 Assistant",
-  "version": "0.1.0",
+  "version": "0.1.4",
   "min_app_version": "2.2.10",
   "min_sdk_version": "0.0.16",
   "entrypoint": "index.html",
@@ -19,6 +19,10 @@
     {
       "name": "g2-microphone",
       "desc": "Records your question while you hold the ring or tap to talk."
+    },
+    {
+      "name": "phone-microphone",
+      "desc": "Records your question from the phone's microphone, or from earbuds or a mic connected to the phone, when you choose that in Settings."
     },
     {
       "name": "camera",

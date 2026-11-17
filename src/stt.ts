@@ -21,22 +21,21 @@ export const STT_PROVIDERS: Record<SttProvider, { label: string; url: string; de
 
 export const isSttProvider = (value: string): value is SttProvider => value in STT_PROVIDERS;
 
-// Nudges recognition toward how questions are spoken aloud.
-const VOCABULARY_HINT =
-  'Questions about math, science, history, coding and travel in Japan. ' +
-  'Math is spoken aloud, like "x squared", "the derivative of", "the integral from 0 to 1", "sine of x".';
+// No vocabulary prompt is sent: when Whisper hears silence or noise it tends to
+// echo the prompt back as the "transcription", which showed up on the glasses as
+// words the user never said. Pinning the language stops it guessing one from noise.
 
 export class SttError extends Error {}
 
 export async function transcribe(
   wav: Uint8Array<ArrayBuffer>,
-  opts: { provider: SttProvider; apiKey: string; model?: string; signal?: AbortSignal },
+  opts: { provider: SttProvider; apiKey: string; model?: string; language?: string; signal?: AbortSignal },
 ): Promise<string> {
   const provider = STT_PROVIDERS[opts.provider];
   const form = new FormData();
   form.append('file', new Blob([wav], { type: 'audio/wav' }), 'question.wav');
   form.append('model', opts.model || provider.defaultModel);
-  form.append('prompt', VOCABULARY_HINT);
+  if (opts.language) form.append('language', opts.language);
   form.append('response_format', 'json');
 
   let response: Response;

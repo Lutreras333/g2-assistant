@@ -100,10 +100,13 @@
       <h2>How to use</h2>
       <div class="card">
         <ul class="help">
-          <li><strong>Ask:</strong> hold the ring (or a temple), speak, let go. Or tap once to start and tap again to send.</li>
+          <li><strong>Ask:</strong> hold the ring (or a temple), speak, let go. Or tap once to start and tap again to send. Opened from the glasses menu, it listens right away.</li>
+          <li><strong>Graphs:</strong> ask to graph, plot or sketch something ("graph x squared from minus 3 to 3"). The picture appears on the left of the glasses, the answer beside it.</li>
           <li><strong>Long answers:</strong> swipe down for the next page, up to go back.</li>
           <li><strong>Follow-ups</strong> remember the conversation. Use <em>New chat</em> in the glasses menu to start over.</li>
           <li><strong>Translate a sign or menu:</strong> glasses menu, then <em>Translate photo</em>. Take the photo on your phone and read the English on the glasses.</li>
+          <li><strong>Leave:</strong> double-tap the ring or a temple, then confirm. Or <em>Exit</em> in the glasses menu.</li>
+          <li><strong>Earbuds or a clip-on mic:</strong> set Microphone to Phone in Settings. A mic close to your mouth is clearer in a noisy place. The ring still starts and stops the recording.</li>
         </ul>
       </div>
 
@@ -137,6 +140,21 @@
           <option value="gpt-4o-mini-transcribe"></option>
           <option value="gpt-4o-transcribe"></option>
         </datalist>
+
+        <label for="sttLanguage">Spoken language <small>(en, es, ja... or auto)</small></label>
+        <input id="sttLanguage" name="sttLanguage" placeholder="en" spellcheck="false" autocapitalize="off" />
+
+        <label for="mic">Microphone</label>
+        <select id="mic" name="mic">
+          <option value="glasses">Glasses</option>
+          <option value="phone">Phone (or earbuds / a mic connected to the phone)</option>
+        </select>
+
+        <label for="autoListen">When opened from the glasses menu</label>
+        <select id="autoListen" name="autoListen">
+          <option value="on">Start listening right away (tap to send, or hold and let go)</option>
+          <option value="off">Wait for the ring (hold, or tap to start)</option>
+        </select>
 
         <div class="row">
           <button type="submit">Save</button>

@@ -1,6 +1,7 @@
-// Claude replies to questions as JSON: {"wants_steps": bool, "steps": [...], "answer": "..."}.
+// Claude replies to questions as JSON: {"wants_steps": bool, "chart": {...}, "steps": [...], "answer": "..."}.
 // Keeping the answer in its own field lets the app show exactly the answer, and
 // show steps only when they were asked for.
+import { asChart, type Chart } from './chart';
 import { compactCode } from './display';
 import type { AnswerMode, Steering } from './modes';
 
@@ -9,6 +10,8 @@ export interface Answer {
   wantsSteps: boolean;
   steps: string[];
   answer: string;
+  /** A picture to draw beside the answer, when one was asked for. */
+  chart: Chart | null;
 }
 
 export const ANSWER_SCHEMA: Record<string, unknown> = {
@@ -18,6 +21,49 @@ export const ANSWER_SCHEMA: Record<string, unknown> = {
       type: 'boolean',
       description:
         'True only if the user explicitly asked to see the working, steps, reasoning or an explanation. False for plain questions and when unsure.',
+    },
+    chart: {
+      type: 'object',
+      description:
+        'A small picture drawn beside the answer. kind is "none" for almost every question. Use "line" only when the user asks to graph, plot, sketch or draw a function or data, or asks what a function or curve looks like. Use "bar" when they ask to compare a few named amounts visually. When kind is "none", leave every other field empty.',
+      properties: {
+        kind: { type: 'string', enum: ['none', 'line', 'bar'] },
+        title: {
+          type: 'string',
+          description: 'At most 24 characters, e.g. "y = x²" or "Population". Empty when kind is none.',
+        },
+        x_label: { type: 'string', description: 'Axis name of at most 8 characters ("x", "t (s)"), or empty.' },
+        y_label: { type: 'string', description: 'Axis name of at most 8 characters ("y", "¥"), or empty.' },
+        series: {
+          type: 'array',
+          description:
+            'For kind "line": one entry per curve, at most 3. points are [x, y] pairs, 40 to 80 per curve, evenly spaced over the x range the user gave, or else over a range that shows the key features (intercepts, turning points). Where the function is undefined or jumps (1/x at 0, tan x), end the curve and put the next branch in another entry, so nothing is drawn across the gap. Empty when kind is not "line".',
+          items: {
+            type: 'object',
+            properties: {
+              label: { type: 'string', description: 'Short name, used to tell several curves apart; empty for one curve.' },
+              points: { type: 'array', items: { type: 'array', items: { type: 'number' } } },
+            },
+            required: ['label', 'points'],
+            additionalProperties: false,
+          },
+        },
+        bars: {
+          type: 'array',
+          description: 'For kind "bar": 2 to 8 entries in the order to show. Empty when kind is not "bar".',
+          items: {
+            type: 'object',
+            properties: {
+              label: { type: 'string', description: 'Short name under the bar, at most 10 characters.' },
+              value: { type: 'number' },
+            },
+            required: ['label', 'value'],
+            additionalProperties: false,
+          },
+        },
+      },
+      required: ['kind', 'title', 'x_label', 'y_label', 'series', 'bars'],
+      additionalProperties: false,
     },
     steps: {
       type: 'array',
@@ -31,7 +77,7 @@ export const ANSWER_SCHEMA: Record<string, unknown> = {
         'The final answer only, with no explanation. As short as possible, except code: when the answer is code, the complete code (never shortened).',
     },
   },
-  required: ['wants_steps', 'steps', 'answer'],
+  required: ['wants_steps', 'chart', 'steps', 'answer'],
   additionalProperties: false,
 };
 
@@ -40,7 +86,7 @@ function asAnswer(value: unknown): Answer | null {
   const record = value as Record<string, unknown>;
   const steps = Array.isArray(record.steps) ? record.steps.filter((s): s is string => typeof s === 'string') : [];
   const answer = typeof record.answer === 'string' ? record.answer : '';
-  return { wantsSteps: record.wants_steps === true, steps, answer };
+  return { wantsSteps: record.wants_steps === true, steps, answer, chart: asChart(record.chart) };
 }
 
 /**
@@ -55,9 +101,9 @@ export function parseAnswer(text: string): Answer {
     const parsed = asAnswer(JSON.parse(trimmed));
     if (parsed) return parsed;
   } catch {
-    if (trimmed.startsWith('{')) return parsePartialAnswer(trimmed) ?? { wantsSteps: false, steps: [], answer: '' };
+    if (trimmed.startsWith('{')) return parsePartialAnswer(trimmed) ?? { wantsSteps: false, steps: [], answer: '', chart: null };
   }
-  return { wantsSteps: false, steps: [], answer: trimmed.startsWith('{') ? '' : trimmed };
+  return { wantsSteps: false, steps: [], answer: trimmed.startsWith('{') ? '' : trimmed, chart: null };
 }
 
 // Close whatever strings/arrays/objects are still open in a JSON prefix.

@@ -1,12 +1,20 @@
 import { AudioInputSource, OsEventTypeList, type EvenHubEvent } from '@evenrealities/even_hub_sdk';
 import { describe, expect, it, vi } from 'vitest';
-import { AssistantApp, MENU, type AppBridge, type View } from '../src/app';
+import { AssistantApp, AUTO_LISTEN_MS, IDLE_TEXT, MENU, type AppBridge, type View } from '../src/app';
 import type { Backend } from '../src/backend';
 import type { AskOptions, ChatMessage, ClaudeReply } from '../src/claude';
 
 const ev = (eventType: OsEventTypeList | undefined, from: 'textEvent' | 'sysEvent' = 'textEvent') =>
   ({ [from]: { eventType } }) as unknown as EvenHubEvent;
-const audio = (bytes = 3200) => ({ audioEvent: { audioPcm: new Uint8Array(bytes) } }) as unknown as EvenHubEvent;
+// Frames of a loud square wave, so the silence check lets them through.
+function tone(bytes: number): Uint8Array {
+  const pcm = new Uint8Array(bytes);
+  const view = new DataView(pcm.buffer);
+  for (let i = 0; i + 1 < bytes; i += 2) view.setInt16(i, i % 64 < 32 ? 3000 : -3000, true);
+  return pcm;
+}
+const audio = (bytes = 3200) => ({ audioEvent: { audioPcm: tone(bytes) } }) as unknown as EvenHubEvent;
+const silence = (bytes = 3200) => ({ audioEvent: { audioPcm: new Uint8Array(bytes) } }) as unknown as EvenHubEvent;
 const menu = (itemID: number) => ({ menuItemClickEvent: { itemID } }) as unknown as EvenHubEvent;
 const reply = (text: string) => ({ content: [{ type: 'text', text }] }) as unknown as ClaudeReply;
 const json = (steps: string[], answer: string, wantsSteps = false) =>
@@ -19,9 +27,9 @@ function setup(
 ) {
   let clock = 10_000;
   const shown: string[] = [];
-  const shownOpts: ({ keepPage?: boolean } | undefined)[] = [];
+  const shownOpts: ({ keepPage?: boolean; chart?: unknown } | undefined)[] = [];
   const view: View = {
-    show: vi.fn((text: string, opts?: { keepPage?: boolean }) => {
+    show: vi.fn((text: string, opts?: { keepPage?: boolean; chart?: unknown }) => {
       shown.push(text);
       shownOpts.push(opts);
     }),
@@ -50,9 +58,21 @@ function setup(
     ...overrides,
   };
   const log = vi.fn();
-  const app = new AssistantApp(bridge, view, () => backend, log, async () => ({ base64: 'AAAA', mediaType: 'image/jpeg' }), () => clock);
+  const tiles = [new Uint8Array([1]), new Uint8Array([2])];
+  const renderChart = vi.fn(async () => tiles);
+  const app = new AssistantApp(
+    bridge,
+    view,
+    () => backend,
+    log,
+    async () => ({ base64: 'AAAA', mediaType: 'image/jpeg' }),
+    () => clock,
+    renderChart,
+  );
   return {
     app,
+    tiles,
+    renderChart,
     view,
     bridge,
     backend,
@@ -88,6 +108,7 @@ describe('AssistantApp: asking', () => {
     ]);
     expect(t.last()).toBe('Q: find the derivative of x squared\nA: 2x');
     expect(t.log.mock.calls[0][0]).toMatchObject({ kind: 'ask', title: 'find the derivative of x squared', body: 'A: 2x' });
+    expect(t.log.mock.calls[0][0].detail).toMatch(/^heard 1\.0 s, glasses mic \d+%$/);
   });
 
   it('a plain question never shows steps unless Claude judged that they were asked for', async () => {
@@ -285,6 +306,24 @@ describe('AssistantApp: asking', () => {
 });
 
 describe('AssistantApp: input and recording', () => {
+  it('records from the phone (or whatever mic the phone uses) when that is chosen', async () => {
+    const t = setup();
+    t.app.micSource = AudioInputSource.Phone;
+    await askByHolding(t);
+    await vi.waitFor(() => expect(t.log).toHaveBeenCalled());
+    expect(t.bridge.audioControl).toHaveBeenCalledWith(true, AudioInputSource.Phone);
+    expect(t.log.mock.calls[0][0].detail).toMatch(/phone mic \d+%/);
+  });
+
+  it('a recording of pure silence is not sent (Whisper would invent words for it)', async () => {
+    const t = setup();
+    t.app.handleEvent(ev(OsEventTypeList.LONG_PRESS_EVENT));
+    for (let i = 0; i < 10; i++) t.app.handleEvent(silence());
+    t.app.handleEvent(ev(OsEventTypeList.LONG_PRESS_RELEASE_EVENT));
+    await vi.waitFor(() => expect(t.last()).toMatch(/only silence/));
+    expect(t.backend.transcribe).not.toHaveBeenCalled();
+  });
+
   it('a too-short recording is not sent', async () => {
     const t = setup();
     await askByHolding(t, 2); // 200 ms
@@ -296,6 +335,7 @@ describe('AssistantApp: input and recording', () => {
     const t = setup();
     t.app.handleEvent(ev(undefined));
     for (let i = 0; i < 8; i++) t.app.handleEvent(audio());
+    t.tick(3000); // a few seconds of speaking
     t.app.handleEvent(ev(OsEventTypeList.CLICK_EVENT, 'sysEvent'));
     await vi.waitFor(() => expect(t.log).toHaveBeenCalled());
     expect(t.last()).toContain('A: 2x');
@@ -363,6 +403,157 @@ describe('AssistantApp: input and recording', () => {
     t.app.handleEvent(ev(OsEventTypeList.SCROLL_TOP_EVENT));
     expect(t.view.nextPage).toHaveBeenCalledOnce();
     expect(t.view.prevPage).toHaveBeenCalledOnce();
+  });
+});
+
+describe('AssistantApp: opening and leaving', () => {
+  it('double-tap leaves through the system exit dialog, from either envelope', async () => {
+    for (const from of ['textEvent', 'sysEvent'] as const) {
+      const t = setup();
+      t.app.handleEvent(ev(OsEventTypeList.DOUBLE_CLICK_EVENT, from));
+      await vi.waitFor(() => expect(t.bridge.shutDownPageContainer).toHaveBeenCalledWith(1));
+    }
+  });
+
+  it('double-tap mid-recording stops the mic, sends nothing, and still asks to exit', async () => {
+    const t = setup();
+    t.app.handleEvent(ev(OsEventTypeList.LONG_PRESS_EVENT));
+    for (let i = 0; i < 8; i++) t.app.handleEvent(audio());
+    t.app.handleEvent(ev(OsEventTypeList.DOUBLE_CLICK_EVENT, 'sysEvent'));
+    await vi.waitFor(() => expect(t.bridge.shutDownPageContainer).toHaveBeenCalledWith(1));
+    expect(t.bridge.audioControl).toHaveBeenCalledWith(false);
+    expect(t.backend.transcribe).not.toHaveBeenCalled();
+    expect(t.last()).toBe(IDLE_TEXT);
+  });
+
+  it('two quick taps count as a double-tap and leave, even if the glasses report them as taps', async () => {
+    const t = setup();
+    t.app.handleEvent(ev(OsEventTypeList.CLICK_EVENT));
+    t.tick(200);
+    t.app.handleEvent(ev(OsEventTypeList.CLICK_EVENT));
+    await vi.waitFor(() => expect(t.bridge.shutDownPageContainer).toHaveBeenCalledWith(1));
+    expect(t.backend.transcribe).not.toHaveBeenCalled();
+    expect(t.bridge.audioControl).toHaveBeenCalledWith(false); // the first tap's recording is stopped
+  });
+
+  it('one exit request per double-tap, however many ways the glasses report it', async () => {
+    const t = setup();
+    t.app.handleEvent(ev(OsEventTypeList.CLICK_EVENT));
+    t.tick(200);
+    t.app.handleEvent(ev(OsEventTypeList.CLICK_EVENT));
+    t.app.handleEvent(ev(OsEventTypeList.DOUBLE_CLICK_EVENT, 'sysEvent'));
+    await vi.waitFor(() => expect(t.bridge.shutDownPageContainer).toHaveBeenCalled());
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(t.bridge.shutDownPageContainer).toHaveBeenCalledTimes(1);
+  });
+
+  it('says so when the Even app refuses the exit', async () => {
+    const t = setup();
+    t.bridge.shutDownPageContainer = vi.fn(async () => false) as never;
+    t.app.handleEvent(ev(OsEventTypeList.DOUBLE_CLICK_EVENT, 'sysEvent'));
+    await vi.waitFor(() => expect(t.last()).toMatch(/Couldn't exit/));
+    expect(t.log.mock.calls[0][0]).toMatchObject({ kind: 'error', title: 'Exit' });
+  });
+
+  it('opened from the glasses menu: listens at once, and a tap sends', async () => {
+    const t = setup();
+    t.app.listenOnLaunch();
+    expect(t.bridge.audioControl).toHaveBeenCalledWith(true, AudioInputSource.Glasses);
+    for (let i = 0; i < 8; i++) t.app.handleEvent(audio());
+    expect(t.last()).toBe('Listening - speak now.\nTap to send, or hold the ring and let go.');
+    t.app.handleEvent(ev(OsEventTypeList.CLICK_EVENT));
+    await vi.waitFor(() => expect(t.log).toHaveBeenCalled());
+    expect(t.last()).toContain('A: 2x');
+  });
+
+  it('opened from the glasses menu: holding the ring and letting go sends everything heard so far', async () => {
+    const t = setup();
+    t.app.listenOnLaunch();
+    for (let i = 0; i < 4; i++) t.app.handleEvent(audio());
+    t.app.handleEvent(ev(OsEventTypeList.LONG_PRESS_EVENT));
+    for (let i = 0; i < 4; i++) t.app.handleEvent(audio());
+    t.app.handleEvent(ev(OsEventTypeList.LONG_PRESS_RELEASE_EVENT));
+    await vi.waitFor(() => expect(t.log).toHaveBeenCalled());
+    const opens = (t.bridge.audioControl as ReturnType<typeof vi.fn>).mock.calls.filter(([open]) => open === true);
+    expect(opens).toHaveLength(1); // the mic was already on
+    const wav = (t.backend.transcribe as ReturnType<typeof vi.fn>).mock.calls[0][0] as Uint8Array;
+    expect(wav.length).toBe(44 + 8 * 3200);
+  });
+
+  it('opened from the glasses menu and nothing sent: the recording is dropped, not transcribed', async () => {
+    vi.useFakeTimers();
+    try {
+      const t = setup();
+      t.app.listenOnLaunch();
+      for (let i = 0; i < 8; i++) t.app.handleEvent(audio());
+      await vi.advanceTimersByTimeAsync(AUTO_LISTEN_MS + 1);
+      expect(t.backend.transcribe).not.toHaveBeenCalled();
+      expect(t.bridge.audioControl).toHaveBeenCalledWith(false);
+      expect(t.last()).toBe(`Didn't hear anything.\n${IDLE_TEXT}`);
+      // And it is ready for a normal question afterwards.
+      t.app.handleEvent(ev(OsEventTypeList.LONG_PRESS_EVENT));
+      expect(t.last()).toBe('Starting mic...\nKeep holding.');
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('a held question is still sent when it runs out of time', async () => {
+    vi.useFakeTimers();
+    try {
+      const t = setup();
+      t.app.handleEvent(ev(OsEventTypeList.LONG_PRESS_EVENT));
+      for (let i = 0; i < 8; i++) t.app.handleEvent(audio());
+      await vi.advanceTimersByTimeAsync(45_001);
+      expect(t.backend.transcribe).toHaveBeenCalled();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+});
+
+describe('AssistantApp: graphs', () => {
+  const chartJson = JSON.stringify({
+    wants_steps: false,
+    chart: { kind: 'line', title: 'y = x²', x_label: 'x', y_label: 'y', series: [{ label: '', points: [[-1, 1], [0, 0], [1, 1]] }], bars: [] },
+    steps: [],
+    answer: 'parabola, vertex (0, 0)',
+  });
+
+  it('draws the chart Claude described and shows it beside the answer; the layout is reserved while streaming', async () => {
+    const t = setup({
+      question: 'graph x squared',
+      ask: vi.fn<AskFn>(async (_m, opts) => {
+        opts.onText(chartJson.slice(0, chartJson.length - 6)); // the chart is complete, the answer still arriving
+        opts.onText(chartJson);
+        return reply(chartJson);
+      }),
+    });
+    await askByHolding(t);
+    await vi.waitFor(() => expect(t.log).toHaveBeenCalled());
+    expect(t.renderChart).toHaveBeenCalledWith(expect.objectContaining({ kind: 'line', title: 'y = x²' }));
+    const streaming = t.shown.findIndex((s) => s.startsWith('Q: graph x squared\nA: parabola'));
+    expect(t.shownOpts[streaming]).toEqual({ keepPage: true, chart: 'pending' });
+    expect(t.last()).toBe('Q: graph x squared\nA: parabola, vertex (0, 0)');
+    expect(t.shownOpts.at(-1)).toEqual({ keepPage: true, chart: t.tiles });
+    expect(t.log.mock.calls[0][0]).toMatchObject({ body: 'A: parabola, vertex (0, 0)', detail: expect.stringContaining('graph shown') });
+  });
+
+  it('an ordinary answer never reserves room for a chart', async () => {
+    const t = setup();
+    await askByHolding(t);
+    await vi.waitFor(() => expect(t.log).toHaveBeenCalled());
+    expect(t.renderChart).not.toHaveBeenCalled();
+    expect(t.shownOpts.filter((o) => o?.chart)).toHaveLength(0);
+  });
+
+  it('if the picture cannot be drawn, the answer still shows, full width', async () => {
+    const t = setup({ question: 'graph x squared', replyJson: chartJson });
+    t.renderChart.mockRejectedValue(new Error('no canvas'));
+    await askByHolding(t);
+    await vi.waitFor(() => expect(t.log).toHaveBeenCalled());
+    expect(t.last()).toBe('Q: graph x squared\nA: parabola, vertex (0, 0)');
+    expect(t.shownOpts.at(-1)).toEqual({ keepPage: true, chart: undefined });
   });
 });
 

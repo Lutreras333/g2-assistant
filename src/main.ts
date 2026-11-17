@@ -1,4 +1,4 @@
-import { waitForEvenAppBridge } from '@evenrealities/even_hub_sdk';
+import { AudioInputSource, waitForEvenAppBridge, type LaunchSource } from '@evenrealities/even_hub_sdk';
 import { AssistantApp, IDLE_TEXT, MENU_ITEMS, type LogEntry } from './app';
 import { mockBackend, realBackend } from './backend';
 import { parseAnswer } from './answer';
@@ -10,6 +10,17 @@ const byId = <T extends HTMLElement>(id: string) => document.getElementById(id) 
 // Open with ?mock to test the whole flow with canned answers and no API calls.
 const MOCK = new URLSearchParams(location.search).has('mock');
 const FIELDS = Object.keys(DEFAULT_SETTINGS) as (keyof Settings)[];
+
+// The host announces once how the app was opened, possibly before the bridge is
+// ready. The SDK's own listener is this same window event, so catch it early too.
+let earlyLaunch = '';
+window.addEventListener(
+  'evenAppLaunchSource',
+  (e) => {
+    earlyLaunch = String((e as CustomEvent<{ launchSource?: unknown }>).detail?.launchSource ?? '');
+  },
+  { once: true },
+);
 
 function fillForm(settings: Settings): void {
   for (const key of FIELDS) byId<HTMLInputElement | HTMLSelectElement>(key).value = settings[key];
@@ -24,6 +35,9 @@ function readForm(): Settings {
   return settings;
 }
 
+const micSourceOf = (s: Settings): AudioInputSource =>
+  s.mic === 'phone' ? AudioInputSource.Phone : AudioInputSource.Glasses;
+
 function addLog(entry: LogEntry): void {
   byId('empty').hidden = true;
   const item = document.createElement('li');
@@ -36,7 +50,13 @@ function addLog(entry: LogEntry): void {
   body.textContent = entry.body;
   const time = document.createElement('time');
   time.textContent = entry.at.toLocaleTimeString();
-  item.append(title, body, time);
+  if (entry.detail) {
+    const detail = document.createElement('small');
+    detail.textContent = entry.detail;
+    item.append(title, body, detail, time);
+  } else {
+    item.append(title, body, time);
+  }
   byId('log').prepend(item);
 }
 
@@ -44,10 +64,24 @@ async function boot(): Promise<void> {
   const status = byId('status');
   const saveStatus = byId('saveStatus');
   const waiting = setTimeout(() => {
-    status.textContent = 'Waiting for the Even app. Open this page from the Even app (dev mode) or the simulator.';
+    status.textContent = `Waiting for the Even app. Open this page from the Even app (dev mode) or the simulator. (app v${__APP_VERSION__})`;
   }, 4000);
   const bridge = await waitForEvenAppBridge();
   clearTimeout(waiting);
+
+  // The host says once, early, whether the app was opened from the glasses menu or
+  // from the phone. It can arrive before the glasses page exists, so it is kept.
+  let appReady = false;
+  let pendingLaunch: LaunchSource | null = null;
+  const onLaunch = (source: LaunchSource): void => {
+    if (!appReady) {
+      pendingLaunch = source;
+      return;
+    }
+    // Opened from the glasses: start listening right away, no hold needed.
+    if (source === 'glassesMenu' && settings.autoListen !== 'off') app.listenOnLaunch();
+  };
+  bridge.onLaunchSource(onLaunch);
 
   let settings = await loadSettings(bridge);
   fillForm(settings);
@@ -55,6 +89,7 @@ async function boot(): Promise<void> {
   byId<HTMLFormElement>('settings').addEventListener('submit', async (event) => {
     event.preventDefault();
     settings = readForm();
+    app.micSource = micSourceOf(settings);
     const saved = await saveSettings(bridge, settings);
     saveStatus.textContent = saved ? 'Saved.' : 'Could not save.';
   });
@@ -83,7 +118,19 @@ async function boot(): Promise<void> {
     preview.textContent = content;
   });
   const mock = MOCK ? mockBackend() : null;
-  const app = new AssistantApp(bridge, view, () => mock ?? realBackend(settings), addLog);
+  // Mock mode skips the silence check: there may be no microphone at all, and the
+  // canned answers never look at the audio.
+  const app = new AssistantApp(
+    bridge,
+    view,
+    () => mock ?? realBackend(settings),
+    addLog,
+    undefined,
+    undefined,
+    undefined,
+    MOCK ? 0 : undefined,
+  );
+  app.micSource = micSourceOf(settings);
   bridge.onEvenHubEvent((event) => app.handleEvent(event));
 
   const started = await view.init(MOCK ? `MOCK MODE: no API calls\n${IDLE_TEXT}` : IDLE_TEXT, MENU_ITEMS);
@@ -91,11 +138,15 @@ async function boot(): Promise<void> {
     status.textContent = 'Could not start the glasses display. Are the glasses connected?';
     return;
   }
-  status.textContent = MOCK
+  appReady = true;
+  if (pendingLaunch) onLaunch(pendingLaunch);
+  else if (/glasses/i.test(earlyLaunch)) onLaunch('glassesMenu');
+  const connected = MOCK
     ? 'Connected. Mock mode: canned answers, no API calls.'
     : settings.anthropicKey && settings.sttKey
       ? 'Connected to the glasses.'
       : 'Connected. Add your API keys in Settings below.';
+  status.textContent = `${connected} (app v${__APP_VERSION__})`;
 }
 
 boot().catch((err) => {

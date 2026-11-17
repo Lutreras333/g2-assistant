@@ -6,6 +6,9 @@ export interface Settings {
   sttKey: string;
   model: string;
   sttModel: string; // empty = the provider's default
+  sttLanguage: string; // ISO code the user speaks ('en', 'es', 'ja'), or 'auto' to let Whisper guess
+  autoListen: string; // 'on' | 'off': listen right away when opened from the glasses menu
+  mic: string; // 'glasses' | 'phone': the phone's mic, or earbuds / a mic connected to the phone
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -14,6 +17,9 @@ export const DEFAULT_SETTINGS: Settings = {
   sttKey: '',
   model: DEFAULT_MODEL,
   sttModel: '',
+  sttLanguage: 'en',
+  autoListen: 'on',
+  mic: 'glasses',
 };
 
 /** The part of the Even bridge used for storage (kept on the phone by the Even app). */
