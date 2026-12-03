@@ -13,7 +13,7 @@
 //
 // The patterns are long because people say the same thing many ways, and many
 // trigger words have ordinary meanings ("steps" at a shrine, "proof" of address,
-// a "detailed" map). test/fixtures/modes-phrasings.json holds about 1,060 labeled
+// a "detailed" map). test/fixtures/modes-phrasings.json holds 1,262 labeled
 // phrasings that every change must keep passing.
 
 export type AnswerMode = 'brief' | 'detailed';
