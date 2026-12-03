@@ -1,6 +1,6 @@
 {
   "name": "g2-assistant",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "private": true,
   "type": "module",
   "description": "Voice Q&A with Claude and photo translation for Even Realities G2 glasses",

@@ -1,7 +1,19 @@
 # G2 Assistant
 
+[![ci](https://github.com/Lutreras333/g2-assistant/actions/workflows/ci.yml/badge.svg)](https://github.com/Lutreras333/g2-assistant/actions/workflows/ci.yml)
+
 Ask Claude anything by voice and read the answer on Even Realities G2 glasses.
 It can also translate a photographed sign or menu, for the Japan trip.
+
+**Status:** published to Even Hub beta and running on the physical glasses. TypeScript, strict; 171 tests.
+
+What was interesting to build:
+
+- **A reply you can show before it is finished.** Claude answers in a small JSON shape (`wants_steps`, `steps`, `answer`, `chart`); the app parses it mid-stream, so text appears on the lens while the reply is still arriving (`src/answer.ts`).
+- **Paging for a 576x288 text display.** Answers are split into pages with the device's own font measurements, never mid-line, and code keeps its indents (`src/display.ts`).
+- **Pictures on a display that only takes small images.** A graph is drawn on a phone-side canvas, cut into two 16-shade tiles and sent to two image containers (`src/chart.ts`).
+- **Deciding how much to say.** Word patterns settle the clear cases and Claude judges the rest; a labeled set of about 1,260 spoken questions guards the patterns against forcing the wrong mode (`src/modes.ts`, `test/fixtures/`).
+- **Speech-to-text that does not invent words.** A recording that is pure silence is never sent, no vocabulary prompt goes with the audio (Whisper echoes prompts back as speech), and the phone page shows each recording's length and loudness, to tell a mic problem from a recognition problem (`src/stt.ts`).
 
 ## Where the code runs
 
@@ -66,6 +78,7 @@ In the simulator, hold the touch area (or use its long-press control) to talk th
 - **Answers only, unless you ask or the problem needs working.** Claude replies in separate fields: `wants_steps`, `steps` and `answer`. The glasses show only `answer` unless you asked for the working, or the question is a worked problem (an integral, a limit, a system of equations, a proof) whose honest working is three or more lines on paper. Then the steps come first, the way they would be written by hand (for an integral: the method, the u and du lines or the parts table, the back-substitution, the + C), and the final answer last. Clear wording settles it in the app (`src/modes.ts`): "step by step" always gives steps, and "just the answer" or "no long explanation" always gives only the answer, worked problem or not. For anything else Claude judges; this catches phrasings like "unpack that" or "give me the how, not just the what". In a test on 569 such questions, Claude's judgment of whether you asked matched the labels on all of them. That test was simulated with Claude agents, not run through the API, and predates the worked-problem rule.
 - **Answers the way you'd write them by hand.** When the question is exact, the answer stays exact and simplified: 15/4, not 3.75; 2√3, not 3.46; π/6, not 0.52. The steps keep fractions too. Decimals appear only when the question asks for one (a decimal, a percentage, "roughly", "to two places") or its own numbers are decimals, money or measurements. An unwieldy exact answer gets ≈ and a decimal after it.
 - **Code on the glasses.** Code answers are laid out to fit: no blank lines, a lone `{` joins the line above, and indents are 2 spaces. Pages break only between lines, keep every indent, and the page number sits at the end of the last line, not on its own line. The C program from the first test session went from 4 pages to 3.
+- **Your own style notes.** Settings → Style notes takes free-text instructions that are sent with every question, for example how you want code formatted or a language to answer in. They are stored on the phone with the other settings; none ship in the app (`askSystem` in `src/claude.ts`).
 - **Accuracy over speed for math.** Math questions and requested steps get Claude's `medium` effort (more thinking before it answers); other questions use `low`, so they're fast. The thinking is never shown, so it doesn't make the answer longer. Integrals, limits, series, proofs, differential equations and the rest of a calculus course (derivative tests, L'Hôpital, curve sketching, optimization, Riemann sums, definite integrals) get `high`: several lines of working where a slip anywhere spoils the answer. The prompt (`src/claude.ts`) spells out how each of those goes on paper, so the steps come out the way a teacher would write them.
 - **Model:** `claude-opus-5-5`. You can switch to `claude-haiku-5-5` in Settings for faster, cheaper answers, or to `claude-sonnet-5-5` for something in between.
 - **Safety fallback is on.** If Claude's safety filters wrongly decline a normal question, the request is retried on another model automatically (`fallbacks: "default"`).

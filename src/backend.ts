@@ -48,7 +48,7 @@ export function realBackend(settings: Settings): Backend {
       });
     },
     async ask(messages, opts) {
-      return ask(claude(), settings.model, messages, opts);
+      return ask(claude(), settings.model, messages, { ...opts, styleNotes: settings.styleNotes });
     },
     async translate(image, onText, signal) {
       return translateImage(claude(), settings.model, image, onText, signal);

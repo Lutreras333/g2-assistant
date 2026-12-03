@@ -22,14 +22,16 @@ window.addEventListener(
   { once: true },
 );
 
+type Field = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+
 function fillForm(settings: Settings): void {
-  for (const key of FIELDS) byId<HTMLInputElement | HTMLSelectElement>(key).value = settings[key];
+  for (const key of FIELDS) byId<Field>(key).value = settings[key];
 }
 
 function readForm(): Settings {
   const settings = { ...DEFAULT_SETTINGS };
   for (const key of FIELDS) {
-    const value = byId<HTMLInputElement | HTMLSelectElement>(key).value.trim();
+    const value = byId<Field>(key).value.trim();
     if (value) settings[key] = value;
   }
   return settings;

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { ANSWER_SCHEMA } from '../src/answer';
-import { ClaudeRefusal, ask, historyContent, questionMessage, type ClaudeReply } from '../src/claude';
+import { ClaudeRefusal, ask, askSystem, historyContent, questionMessage, type ClaudeReply } from '../src/claude';
 
 // A stand-in for the Anthropic client: records the request and replays text deltas
 // (with the SDK's per-block snapshot, which the app must not rely on).
@@ -70,6 +70,31 @@ describe('ask', () => {
     await expect(
       ask(client, 'claude-opus-5-5', [questionMessage('q', 'auto')], { effort: 'low', onText: () => {} }),
     ).rejects.toThrow(ClaudeRefusal);
+  });
+});
+
+describe('style notes', () => {
+  const NOTES = 'Answer in Spanish.\nIndent code with tabs.';
+
+  it('ships no personal style: with no notes the instructions are the built-in ones only', async () => {
+    expect(askSystem()).toBe(askSystem('   \n'));
+    expect(askSystem()).not.toContain('style notes. Follow them');
+    const { client, requests } = fakeClient([]);
+    await ask(client, 'claude-opus-5-5', [questionMessage('q', 'auto')], { effort: 'low', onText: () => {} });
+    expect(requests[0].system).toBe(askSystem());
+  });
+
+  it("adds the user's own notes from Settings after the built-in instructions", async () => {
+    const system = askSystem(`  ${NOTES}\n`);
+    expect(system.startsWith(askSystem())).toBe(true);
+    expect(system.endsWith(`Follow them unless the question itself says otherwise:\n${NOTES}`)).toBe(true);
+    const { client, requests } = fakeClient([]);
+    await ask(client, 'claude-opus-5-5', [questionMessage('q', 'auto')], {
+      effort: 'low',
+      onText: () => {},
+      styleNotes: NOTES,
+    });
+    expect(requests[0].system).toBe(system);
   });
 });
 

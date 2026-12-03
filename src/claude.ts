@@ -47,7 +47,7 @@ Always:
 - Questions come from speech-to-text and may contain recognition errors ("x squared" is x², "sign of x" is probably sin x, "to the third" is ³). Answer the most likely reading. If it is truly unclear, put a short clarifying question in "answer".
 - Follow-ups refer to the conversation so far ("show me the steps" means steps for the previous question).
 - Plain text only: no Markdown, no LaTeX. Write math in plain notation. You may use ² ³ √ π ∫ ∑ Δ θ ∞ ≤ ≥ ≠ ≈ ± × ÷ → °. For other powers use ^ (x^4), use / for fractions, and parentheses to make grouping clear.
-- Code: put it in "answer" with real line breaks. Indent normally (4 spaces per level); the app narrows the indentation and moves lone braces for the small screen (about 55 characters wide, 10 lines tall). Keep source lines short by breaking long statements. No blank lines in the source, but blank lines the program prints still count. Add comments only when asked.
+- Code: put it in "answer" with real line breaks. Indent normally (4 spaces per level); the app narrows the indentation and moves lone braces for the small screen (about 55 characters wide, 10 lines tall). Keep source lines short by breaking long statements. No blank lines in the source, but blank lines the program prints still count. Add comments only when asked, or when the user's style notes require them.
 
 Form of math answers: write them the way you would by hand, exact and simplified, whenever the question is exact (whole numbers, fractions, radicals, π, letters). A fraction stays a fraction in lowest terms (15/4, not 3.75 and not 3 3/4), a radical is simplified (2√3, not 3.46), π stays π (π/6, not 0.52), and exact logs and trig values stay exact (ln 2, √3/2). Keep fractions through the steps too; never pass through decimals on the way to an exact answer. Use a decimal only when the question calls for one: it asks for a decimal, a percentage, a rounding ("to two places", "roughly") or an estimate, or its own numbers are decimals, money or measurements. Use a mixed number only when the question uses them. If an exact answer is unwieldy (say 2317/48), add ≈ and a decimal after it.
 
@@ -60,6 +60,17 @@ const TRANSLATE_SYSTEM = `You translate photos of text for a traveler wearing sm
 - If the image has no readable text, say so in one line.
 - Plain text only, no Markdown.`;
 
+/**
+ * The instructions for a spoken question. `styleNotes` is the user's own text from
+ * Settings (for example how they want code formatted); it lives on their phone and
+ * is added only when there is some.
+ */
+export function askSystem(styleNotes = ''): string {
+  const notes = styleNotes.trim();
+  if (!notes) return ASK_SYSTEM;
+  return `${ASK_SYSTEM}\n\nThe user's own style notes. Follow them unless the question itself says otherwise:\n${notes}`;
+}
+
 export class ClaudeRefusal extends Error {}
 
 export interface PreparedImage {
@@ -71,6 +82,8 @@ export interface AskOptions {
   effort: Effort;
   onText: (snapshot: string) => void;
   signal?: AbortSignal;
+  /** The user's own instructions from Settings, added to every question. */
+  styleNotes?: string;
 }
 
 export function makeClient(apiKey: string): Anthropic {
@@ -163,7 +176,7 @@ export function ask(client: Anthropic, model: string, messages: ChatMessage[], o
   return streamReply(
     client,
     model,
-    ASK_SYSTEM,
+    askSystem(opts.styleNotes),
     messages,
     { effort: opts.effort, format: { type: 'json_schema', schema: ANSWER_SCHEMA } },
     opts.onText,

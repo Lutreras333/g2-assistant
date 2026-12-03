@@ -57,8 +57,10 @@
       ul.help li { margin: 4px 0; }
       label { display: block; font-weight: 600; margin: 12px 0 4px; }
       label small { font-weight: 400; color: var(--muted); }
+      textarea { resize: vertical; min-height: 96px; }
       input,
-      select {
+      select,
+      textarea {
         width: 100%;
         padding: 10px;
         font: inherit;
@@ -155,6 +157,9 @@
           <option value="on">Start listening right away (tap to send, or hold and let go)</option>
           <option value="off">Wait for the ring (hold, or tap to start)</option>
         </select>
+
+        <label for="styleNotes">Style notes <small>(optional: your own instructions, sent with every question)</small></label>
+        <textarea id="styleNotes" name="styleNotes" rows="4" spellcheck="false" placeholder="For example: how you want code formatted, or a language to answer in."></textarea>
 
         <div class="row">
           <button type="submit">Save</button>

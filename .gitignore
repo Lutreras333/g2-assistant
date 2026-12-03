@@ -6,3 +6,6 @@ dist/
 *.png
 !docs/*.png
 dev-qr.png
+
+# personal notes that never ship
+*.local.txt
