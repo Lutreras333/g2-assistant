@@ -1,7 +1,9 @@
 // Decides, from the spoken question, how the answer should look.
 //
 // Default is "brief": the answer and nothing else. "detailed" (steps or an
-// explanation) only when the question explicitly asks for it.
+// explanation) when the question explicitly asks for it. Claude may also show the
+// working, unasked, for a problem that obviously needs it (a hard antiderivative, a
+// proof); that judgment is Claude's (see ASK_SYSTEM), not these patterns'.
 //
 // How it works:
 //  1. Opt-outs ("just the answer", "no long explanation", "don't show the steps")
@@ -15,7 +17,7 @@
 // phrasings that every change must keep passing.
 
 export type AnswerMode = 'brief' | 'detailed';
-export type Effort = 'low' | 'medium';
+export type Effort = 'low' | 'medium' | 'high';
 
 // ---------------------------------------------------------------------------
 // "steps" counts only as the thing asked for ("give me the steps", "with steps",
@@ -239,8 +241,9 @@ function cutOptOuts(q: string): string {
  * What the words alone settle:
  *  - "detailed": an explicit request for the working ("step by step", "how'd you get that?")
  *  - "brief": an explicit opt-out with no request ("just the answer", "no long explanation")
- *  - "auto": neither. Claude decides under the same rule ("only when explicitly asked"),
- *    which covers the endless other ways people ask ("unpack that", "do it the long way").
+ *  - "auto": neither. Claude decides: steps when the user asks in any of the endless other
+ *    ways ("unpack that", "do it the long way"), or when the problem is one that obviously
+ *    needs working on paper (a hard antiderivative, a proof).
  */
 export type Steering = AnswerMode | 'auto';
 
@@ -302,6 +305,14 @@ export function looksLikeMath(question: string): boolean {
 
 const FOLLOW_UP_MAX_WORDS = 8;
 
+// Problems whose working runs several lines on paper and where a slip anywhere spoils the
+// answer: the calculus course (derivative tests, L'Hôpital, curve sketching, optimization,
+// antiderivatives, Riemann sums, definite integrals), series, proofs, differential
+// equations. These get the most thinking. "limit" and "series" need their calculus
+// wording, so "speed limit" and "the Mario series" stay fast.
+const HARD_MATH =
+  /∫|\b(?:integra(?:l|ls|te|ting|tion)|anti[\s-]?derivatives?|limits? (?:as|of)|(?:power|taylor|maclaurin|infinite|geometric|fourier|alternating) series|series (?:converge|diverge)s?|converges?|diverges?|prove (?:that|the|this|it|if|for|by)|proof (?:that|of the|by)|differential equations?|systems? of (?:linear )?equations|simultaneous equations|eigen\w*|laplace|partial fractions|by parts|implicit differentiation|related rates|optimi[sz]\w*|maximi[sz]\w*|minimi[sz]\w*|arc length|volume of revolution|(?:double|triple|line|surface) integrals?|(?:chain|product|quotient) rule|l'?h[oô]pital|indeterminate|(?:first|second) derivative test|critical (?:points?|numbers?|values?)|(?:local|relative|absolute|global) (?:max|min)\w*|increasing or decreasing|(?:increasing|decreasing) on|where .{0,30}(?:increasing|decreasing)|concav\w*|inflection|asymptotes?|(?:sketch|graph) (?:the )?(?:curve|function|graph of)|curve sketch\w*|intercepts|initial value|(?:position|velocity|acceleration) (?:function|of|is|at)|riemann|sigma notation|(?:left|right|midpoint) (?:endpoint|rectangles?|sums?|rule)|definite integrals?|(?:signed |net )?area (?:under|between|bounded)|fundamental theorem)\b/;
+
 // Programming questions are full of exact requirements (your C rules), so they get
 // the same extra thinking as math, whether or not a number was spoken.
 const CODE_TOPIC =
@@ -309,20 +320,21 @@ const CODE_TOPIC =
 
 /**
  * How hard Claude thinks before answering. Math, code and requested working get
- * more thought (accuracy); everything else stays fast. Only the answer is shown
- * either way, so extra thinking never makes the display longer.
+ * more thought (accuracy), and calculus-heavy problems and proofs the most ("high");
+ * everything else stays fast. Only the answer is shown either way, so extra thinking
+ * never makes the display longer.
  *
  * `previous` is the effort of the question before. A follow-up to a math or code
  * question ("are you sure?", "where's that number coming from? I don't see it")
  * keeps the extra thinking: a re-check is where accuracy matters most.
  */
 export function effortFor(question: string, mode: Steering, previous?: Effort): Effort {
-  if (mode === 'detailed' || looksLikeMath(question) || CODE_TOPIC.test(normalize(question))) return 'medium';
-  if (previous === 'medium') {
-    const q = normalize(question);
-    const words = q.split(' ').filter(Boolean).length;
-    const refersBack = /\b(?:that|it|there|this|you)\b/.test(q) && !/\d/.test(q);
-    if (words <= FOLLOW_UP_MAX_WORDS || refersBack) return 'medium';
-  }
+  const q = normalize(question);
+  const words = q.split(' ').filter(Boolean).length;
+  const refersBack = /\b(?:that|it|there|this|you)\b/.test(q) && !/\d/.test(q);
+  const followUp = words <= FOLLOW_UP_MAX_WORDS || refersBack;
+  if (HARD_MATH.test(q) || (previous === 'high' && followUp)) return 'high';
+  if (mode === 'detailed' || looksLikeMath(question) || CODE_TOPIC.test(q)) return 'medium';
+  if (previous === 'medium' && followUp) return 'medium';
   return 'low';
 }

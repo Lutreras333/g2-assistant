@@ -136,3 +136,42 @@ describe('effortFor', () => {
     expect(effortFor('Okay, and what time does the last train to Kyoto leave tonight?', 'auto', 'medium')).toBe('low');
   });
 });
+
+describe('effortFor: high for the problems where a slip anywhere spoils the answer', () => {
+  it('integrals, antiderivatives, limits, series and proofs get high effort', () => {
+    expect(effortFor('What is the integral of x times e to the x?', 'auto')).toBe('high');
+    expect(effortFor('Find the antiderivative of 1 over x squared plus 1.', 'auto')).toBe('high');
+    expect(effortFor('What is the limit as x approaches 0 of sine x over x?', 'auto')).toBe('high');
+    expect(effortFor('Does the series 1 over n squared converge?', 'auto')).toBe('high');
+    expect(effortFor('Prove that the square root of 2 is irrational.', 'auto')).toBe('high');
+    expect(effortFor('Solve the system of equations 2x + y = 5 and x - y = 1.', 'brief')).toBe('high');
+  });
+
+  it('the calculus course: derivative tests, L\'Hôpital, curve sketching, optimization, Riemann sums', () => {
+    expect(effortFor('Where is f of x equals x cubed minus 3x increasing or decreasing?', 'auto')).toBe('high');
+    expect(effortFor('Find the local max and min of x to the fourth minus 4x squared.', 'auto')).toBe('high');
+    expect(effortFor('Where is x cubed minus 6x squared concave up and what are the inflection points?', 'auto')).toBe('high');
+    expect(effortFor("Use L'Hopital's rule for the limit of sine x over x.", 'auto')).toBe('high');
+    expect(effortFor('What are the asymptotes of 2x over x minus 1?', 'auto')).toBe('high');
+    expect(effortFor('Sketch the curve y equals x over x squared plus 1.', 'auto')).toBe('high');
+    expect(effortFor('A farmer has 100 meters of fence. Maximize the area of a rectangular pen against a wall.', 'auto')).toBe('high');
+    expect(effortFor('Optimize the area of a rectangle with perimeter 100.', 'auto')).toBe('high');
+    expect(effortFor('The velocity is 3t squared and s of 0 is 5. Find the position function.', 'auto')).toBe('high');
+    expect(effortFor('Use a right Riemann sum with 4 rectangles for x squared from 0 to 2.', 'auto')).toBe('high');
+    expect(effortFor('Evaluate the definite integral of 2x from 1 to 3.', 'auto')).toBe('high');
+  });
+
+  it('ordinary math stays at medium, and everyday words like "speed limit" stay fast', () => {
+    expect(effortFor('What is 17 times 23?', 'auto')).toBe('medium');
+    expect(effortFor('What is the derivative of x squared?', 'auto')).toBe('medium');
+    // "limit" already counts as a math word (medium); the point is that it is not high.
+    expect(effortFor('What is the speed limit on Japanese highways?', 'auto')).toBe('medium');
+    expect(effortFor('Is the new Mario series any good?', 'auto')).toBe('medium'); // "series" is a math word already, just not high
+  });
+
+  it('a follow-up to a hard problem keeps high effort', () => {
+    expect(effortFor('Are you sure?', 'auto', 'high')).toBe('high');
+    expect(effortFor("Where's that minus sign coming from?", 'auto', 'high')).toBe('high');
+    expect(effortFor('Okay, and what time does the last train to Kyoto leave tonight?', 'auto', 'high')).toBe('low');
+  });
+});

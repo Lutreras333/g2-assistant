@@ -291,8 +291,8 @@ export class AssistantApp {
         return;
       }
 
-      // Brief (answer only) unless the user explicitly asks for the working. Clear
-      // words settle it here; otherwise Claude judges by the same rule (wants_steps).
+      // Brief (answer only) unless the user asks for the working or the problem obviously
+      // needs it. Clear words settle the asking here; otherwise Claude judges (wants_steps).
       const steer = steering(question);
       const effort = effortFor(question, steer, this.lastEffort);
       debugLog('steering', steer, 'effort', effort);

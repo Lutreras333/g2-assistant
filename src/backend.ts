@@ -64,6 +64,17 @@ const MOCK_QUESTIONS = [
   'show me the steps',
   'what is the capital of Japan',
   'graph x squared from minus 3 to 3',
+  'integrate x times e to the x',
+];
+// Shown unasked: a worked problem, the way it goes on paper.
+const MOCK_INTEGRAL_STEPS = [
+  '∫ x·e^x dx   by parts',
+  'u = x,  dv = e^x dx',
+  'du = dx,  v = e^x',
+  '∫ u dv = uv − ∫ v du',
+  '= x·e^x − ∫ e^x dx',
+  '∫ e^x dx = e^x',
+  '= x·e^x − e^x + C',
 ];
 const MOCK_PARABOLA = {
   kind: 'line',
@@ -98,6 +109,10 @@ const MOCK_REPLIES: Record<string, { brief: object; detailed: object }> = {
       steps: ['d/dx xⁿ = n·xⁿ⁻¹   power rule', 'n = 2', 'd/dx x² = 2·x²⁻¹', '= 2x'],
       answer: '2x',
     },
+  },
+  integral: {
+    brief: { wants_steps: false, steps: [], answer: 'x·e^x − e^x + C' },
+    detailed: { wants_steps: true, steps: MOCK_INTEGRAL_STEPS, answer: 'x·e^x − e^x + C' },
   },
   capital: {
     brief: { wants_steps: false, steps: [], answer: 'Tokyo' },
@@ -148,13 +163,21 @@ export function mockBackend(): Backend {
     },
     async ask(messages, opts) {
       const text = lastUserText(messages);
-      const topic = /graph|plot|sketch/.test(text) ? 'graph' : /capital/.test(text) ? 'capital' : 'derivative';
-      // Stand-in for Claude's judgment in "auto": only an explicit ask gets steps.
+      const topic = /graph|plot|sketch/.test(text)
+        ? 'graph'
+        : /capital/.test(text)
+          ? 'capital'
+          : /integra|antiderivative/.test(text)
+            ? 'integral'
+            : 'derivative';
+      // Stand-in for Claude's judgment in "auto": an explicit ask gets steps, and so does
+      // a worked problem (the integral), unless the user opted out.
       const steer = /<mode>(\w+)<\/mode>/.exec(text)?.[1] ?? 'auto';
       const asked = /\b(steps?|how'?d you|how did you|unpack|explain|walk me through)\b/i.test(text);
-      const mode = steer === 'detailed' || (steer === 'auto' && asked) ? 'detailed' : 'brief';
+      const worked = topic === 'integral';
+      const mode = steer === 'detailed' || (steer === 'auto' && (asked || worked)) ? 'detailed' : 'brief';
       const json = JSON.stringify(MOCK_REPLIES[topic][mode]);
-      await delay(opts.effort === 'medium' ? 700 : 300, opts.signal); // "thinking"
+      await delay(opts.effort === 'low' ? 300 : 700, opts.signal); // "thinking"
       await fakeStream(json, opts.onText, opts.signal);
       return { role: 'assistant', stop_reason: 'end_turn', content: [{ type: 'text', text: json }] } as unknown as ClaudeReply;
     },
