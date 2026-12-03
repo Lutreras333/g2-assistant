@@ -306,15 +306,15 @@ export function looksLikeMath(question: string): boolean {
 const FOLLOW_UP_MAX_WORDS = 8;
 
 // Problems whose working runs several lines on paper and where a slip anywhere spoils the
-// answer: the calculus course (derivative tests, L'Hôpital, curve sketching, optimization,
+// answer: calculus topics (derivative tests, L'Hôpital, curve sketching, optimization,
 // antiderivatives, Riemann sums, definite integrals), series, proofs, differential
 // equations. These get the most thinking. "limit" and "series" need their calculus
 // wording, so "speed limit" and "the Mario series" stay fast.
 const HARD_MATH =
   /∫|\b(?:integra(?:l|ls|te|ting|tion)|anti[\s-]?derivatives?|limits? (?:as|of)|(?:power|taylor|maclaurin|infinite|geometric|fourier|alternating) series|series (?:converge|diverge)s?|converges?|diverges?|prove (?:that|the|this|it|if|for|by)|proof (?:that|of the|by)|differential equations?|systems? of (?:linear )?equations|simultaneous equations|eigen\w*|laplace|partial fractions|by parts|implicit differentiation|related rates|optimi[sz]\w*|maximi[sz]\w*|minimi[sz]\w*|arc length|volume of revolution|(?:double|triple|line|surface) integrals?|(?:chain|product|quotient) rule|l'?h[oô]pital|indeterminate|(?:first|second) derivative test|critical (?:points?|numbers?|values?)|(?:local|relative|absolute|global) (?:max|min)\w*|increasing or decreasing|(?:increasing|decreasing) on|where .{0,30}(?:increasing|decreasing)|concav\w*|inflection|asymptotes?|(?:sketch|graph) (?:the )?(?:curve|function|graph of)|curve sketch\w*|intercepts|initial value|(?:position|velocity|acceleration) (?:function|of|is|at)|riemann|sigma notation|(?:left|right|midpoint) (?:endpoint|rectangles?|sums?|rule)|definite integrals?|(?:signed |net )?area (?:under|between|bounded)|fundamental theorem)\b/;
 
-// Programming questions are full of exact requirements (your C rules), so they get
-// the same extra thinking as math, whether or not a number was spoken.
+// Programming questions are full of exact requirements, so they get the same extra
+// thinking as math, whether or not a number was spoken.
 const CODE_TOPIC =
   /\b(?:program|function|code|coding|array|loop|recursi\w*|pointer|struct|stack|queue|linked list|printf|scanf|compil\w*|algorithm|python|java|javascript|syntax|debug\w*|bug)\b/;
 

@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { answerMode, effortFor, looksLikeMath, steering } from '../src/modes';
 import fixture from './fixtures/modes-phrasings.json';
 
-// About 1,260 labeled phrasings written by independent reviewers (speech-to-text style),
-// covering math, Japan travel, opt-outs, explicit requests and trap words. About 400 of
-// them were written blind, without seeing this code.
+// 1,262 labeled phrasings in speech-to-text style, written by separate Claude review
+// passes (about 400 of them without access to the code). They cover math, Japan travel,
+// opt-outs, explicit requests and trap words.
 const PHRASINGS = fixture as { q: string; expect: 'brief' | 'detailed'; math?: boolean }[];
 
 describe('steering: labeled phrasings', () => {
@@ -147,7 +147,7 @@ describe('effortFor: high for the problems where a slip anywhere spoils the answ
     expect(effortFor('Solve the system of equations 2x + y = 5 and x - y = 1.', 'brief')).toBe('high');
   });
 
-  it('the calculus course: derivative tests, L\'Hôpital, curve sketching, optimization, Riemann sums', () => {
+  it('calculus topics: derivative tests, L\'Hôpital, curve sketching, optimization, Riemann sums', () => {
     expect(effortFor('Where is f of x equals x cubed minus 3x increasing or decreasing?', 'auto')).toBe('high');
     expect(effortFor('Find the local max and min of x to the fourth minus 4x squared.', 'auto')).toBe('high');
     expect(effortFor('Where is x cubed minus 6x squared concave up and what are the inflection points?', 'auto')).toBe('high');

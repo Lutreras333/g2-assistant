@@ -1574,7 +1574,7 @@
   "expect": "brief"
  },
  {
-  "q": "my teacher said show your work on the test do i lose points if i dont",
+  "q": "my teacher said show your work on every problem do i really have to",
   "expect": "brief"
  },
  {
@@ -1901,7 +1901,7 @@
   "expect": "brief"
  },
  {
-  "q": "Should I even bother showing my work on the quiz if he only grades the final answer?",
+  "q": "Should I even bother showing my work in my notes if I only ever look at the final answer?",
   "expect": "brief"
  },
  {
@@ -4153,7 +4153,7 @@
   "expect": "detailed"
  },
  {
-  "q": "Just tell me the answer. Actually no, show me the steps too, I got a test Friday. Integral of x times e to the x.",
+  "q": "Just tell me the answer. Actually no, show me the steps too, I keep getting this one wrong. Integral of x times e to the x.",
   "expect": "detailed"
  },
  {
@@ -4410,7 +4410,7 @@
   "expect": "detailed"
  },
  {
-  "q": "Same question, but I need to know how to actually get there for the exam, not just the number.",
+  "q": "Same question, but I need to know how to actually get there myself, not just the number.",
   "expect": "detailed"
  },
  {

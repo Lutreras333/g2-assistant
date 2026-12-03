@@ -76,7 +76,7 @@ describe('ask', () => {
 describe('style notes', () => {
   const NOTES = 'Answer in Spanish.\nIndent code with tabs.';
 
-  it('ships no personal style: with no notes the instructions are the built-in ones only', async () => {
+  it('with no notes, sends the built-in instructions only', async () => {
     expect(askSystem()).toBe(askSystem('   \n'));
     expect(askSystem()).not.toContain('style notes. Follow them');
     const { client, requests } = fakeClient([]);

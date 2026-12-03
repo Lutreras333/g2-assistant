@@ -16,14 +16,14 @@ function memoryStore(): SettingsStore & { data: Map<string, string> } {
 }
 
 describe('settings', () => {
-  it('start with no style notes: nothing personal ships in the app', async () => {
+  it('start with empty style notes', async () => {
     expect(DEFAULT_SETTINGS.styleNotes).toBe('');
     expect((await loadSettings(memoryStore())).styleNotes).toBe('');
   });
 
   it('keep the style notes on the phone, line breaks and all', async () => {
     const store = memoryStore();
-    const notes = 'Answer in Spanish.\n- Indent code with tabs.\n- Sizes are a #define.';
+    const notes = 'Answer in Spanish.\n- Indent code with tabs.\n- Give distances in kilometres.';
     expect(await saveSettings(store, { ...DEFAULT_SETTINGS, styleNotes: `\n${notes}  ` })).toBe(true);
     expect(store.data.get('g2assistant.styleNotes')).toBe(notes);
     expect((await loadSettings(store)).styleNotes).toBe(notes);

@@ -2,8 +2,9 @@
 
 [![ci](https://github.com/Lutreras333/g2-assistant/actions/workflows/ci.yml/badge.svg)](https://github.com/Lutreras333/g2-assistant/actions/workflows/ci.yml)
 
-Ask Claude anything by voice and read the answer on Even Realities G2 glasses.
+Ask Claude a question by voice and read the answer on Even Realities G2 glasses.
 It can also translate a photographed sign or menu.
+I built it for everyday questions, study sessions and travel.
 
 **Status:** build 0.1.5 is on Even Hub beta and in use on my own G2; this repo is at 0.1.6. TypeScript, strict; 171 tests.
 
@@ -35,7 +36,7 @@ G2 glasses  <-- Bluetooth -->  your phone: Even app  <-- phone's internet -->  s
 | Hold the ring (or a temple) | "Starting mic..." then "Listening - speak now." |
 | Speak, then let go | The question appears as `Q: ...` and just the answer under it: `A: 2x` |
 | Ask for the working | Ask any way you like: "step by step", "show your work", "walk me through it", "unpack that", "how'd you get that?". You get the steps one per line, like on paper, then `A: ...` |
-| Want only the answer, even after asking about steps? | Say "just the answer" or "no steps" |
+| Say "just the answer" or "no steps" | You get only the answer, even for a problem that would otherwise show its working |
 | Tap once, then tap again | Same as holding, without holding |
 | Swipe down / up | Next / previous page of a long answer (`2/4 ▼` at the bottom right) |
 | Ask to graph, plot or sketch something | The picture appears on the left of the glasses, the answer beside it. "graph x squared from minus 3 to 3", "sketch sine and cosine on one graph", "compare the populations of Tokyo, Osaka and Kyoto as a bar chart" |
@@ -49,8 +50,8 @@ The phone page mirrors what the glasses show, keeps a history of questions and a
 ## Setup
 
 1. **Keys.**
-   - **Claude:** console.anthropic.com → API Keys (add a few dollars of credit under Billing).
-   - **Speech-to-text:** console.groq.com → API Keys. It's free with no card; the free tier allows 2,000 questions a day. You can use an OpenAI key instead if you prefer.
+   - **Claude:** console.anthropic.com, under API Keys (add a few dollars of credit under Billing).
+   - **Speech-to-text:** console.groq.com, under API Keys. It's free with no card; the free tier allows 2,000 questions a day. You can use an OpenAI key instead if you prefer.
 2. **Run the dev server** (PC and phone on the same Wi-Fi):
    ```
    npm install
@@ -75,19 +76,19 @@ In the simulator, hold the touch area (or use its long-press control) to talk th
 
 ## Choices worth knowing
 
-- **Answers only, unless you ask or the problem needs working.** Claude replies in separate fields: `wants_steps`, `steps` and `answer`. The glasses show only `answer` unless you asked for the working, or the question is a worked problem (an integral, a limit, a system of equations, a proof) whose honest working is three or more lines on paper. Then the steps come first, the way they would be written by hand (for an integral: the method, the u and du lines or the parts table, the back-substitution, the + C), and the final answer last. Clear wording settles it in the app (`src/modes.ts`): "step by step" always gives steps, and "just the answer" or "no long explanation" always gives only the answer, worked problem or not. For anything else Claude judges; this catches phrasings like "unpack that" or "give me the how, not just the what". In a test on 569 such questions, Claude's judgment of whether you asked matched the labels on all of them. That test was simulated with Claude agents, not run through the API, and predates the worked-problem rule.
+- **Answers only, unless you ask or the problem needs working.** Claude replies in separate fields: `wants_steps`, `steps` and `answer`. The glasses show only `answer` unless you asked for the working, or the question is a worked problem (an integral, a limit, a system of equations, a proof) whose honest working is three or more lines on paper. Then the steps come first, the way they would be written by hand (for an integral: the method, the u and du lines or the parts table, the back-substitution, the + C), and the final answer last. Clear wording settles it in the app (`src/modes.ts`): "step by step" always gives steps, and "just the answer" or "no long explanation" always gives only the answer, worked problem or not. Anything the patterns do not settle is left to Claude, for example "unpack that" or "give me the how, not just the what" (both are cases in `test/modes.test.ts`).
 - **Answers the way you'd write them by hand.** When the question is exact, the answer stays exact and simplified: 15/4, not 3.75; 2√3, not 3.46; π/6, not 0.52. The steps keep fractions too. Decimals appear only when the question asks for one (a decimal, a percentage, "roughly", "to two places") or its own numbers are decimals, money or measurements. An unwieldy exact answer gets ≈ and a decimal after it.
-- **Code on the glasses.** Code answers are laid out to fit: no blank lines, a lone `{` joins the line above, and indents are 2 spaces. Code pages break between lines, keep every indent, and the page number sits at the end of the last line, not on its own line. One C program used in testing went from 4 pages to 3.
-- **Your own style notes.** Settings → Style notes takes free-text instructions that are sent with every question, for example how you want code formatted or a language to answer in. They are stored on the phone with the other settings; none ship in the app (`askSystem` in `src/claude.ts`).
-- **Accuracy over speed for math.** Math questions and requested steps get Claude's `medium` effort (more thinking before it answers); other questions use `low`, so they're fast. The thinking is never shown, so it doesn't make the answer longer. Integrals, limits, series, proofs, differential equations and the rest of a calculus course (derivative tests, L'Hôpital, curve sketching, optimization, Riemann sums, definite integrals) get `high`: several lines of working where a slip anywhere spoils the answer. The prompt (`src/claude.ts`) spells out how each of those is written out by hand, line by line.
+- **Code on the glasses.** Code answers are laid out to fit: no blank lines, a lone `{` joins the line above, and indents are 2 spaces. Code pages break between lines, keep every indent, and the page number sits at the end of the last line, not on its own line. The sample C program in `test/display.test.ts` goes from 4 pages to 3.
+- **Your own style notes.** The Style notes box in Settings takes free-text instructions that are sent with every question, for example how you want code formatted or a language to answer in. They are stored on the phone with the other settings, and the default is empty. `askSystem` in `src/claude.ts` adds them after the built-in instructions.
+- **Accuracy over speed for math.** Math questions, programming questions and requested steps get Claude's `medium` effort (more thinking before it answers); other questions use `low`, so they're fast. The thinking is never shown, so it doesn't make the answer longer. Integrals, limits, series, proofs, differential equations, systems of equations and similar multi-step math problems get `high`: several lines of working where a slip anywhere spoils the answer. A word list in `src/modes.ts` (`HARD_MATH`) decides which questions those are, and the prompt in `src/claude.ts` says how the working is laid out, one operation per line.
 - **Model:** `claude-opus-5-5`. You can switch to `claude-haiku-5-5` in Settings for faster, cheaper answers, or to `claude-sonnet-5-5` for something in between.
 - **Safety fallback is on.** If Claude's safety filters wrongly decline a normal question, the request is retried on another model automatically (`fallbacks: "default"`).
 - **Graphs.** Claude can't send pictures, and the glasses can't draw pixels, only text, lists and images of at most 288x144 (16 shades of green). So Claude fills a `chart` field in its JSON (a function sampled into 40-80 points per curve, or a few bars), the app draws it on a 288x288 canvas on the phone (`src/chart.ts`), cuts it into two PNG tiles and sends them to two image containers; the text moves to the right half of the screen. Claude decides when a picture was asked for. A curve racing up an asymptote is clipped rather than flattening the rest.
-- **Which microphone.** Settings → Microphone: the glasses' mic array (default) or the phone's microphone, which also means any earbuds or clip-on mic the phone is using. Both deliver the same 16 kHz PCM, so nothing else changes. In a noisy place a mic 5 cm from your mouth beats the glasses' far-field array. Needs the `phone-microphone` permission (declared in app.json).
-- **Speech-to-text hygiene.** Whisper invents words when it hears silence, and echoes any vocabulary prompt back as the "transcription". So the app sends no prompt, never sends a recording that is pure silence (it says so on the glasses instead), and pins the spoken language to English (Settings → Spoken language; `auto` lets Whisper guess). Each entry on the phone page shows how long the recording was and how loud, to tell a mic problem from a recognition problem.
+- **Which microphone.** The Microphone setting picks the glasses' mic array (default) or the phone's microphone, which also means any earbuds or clip-on mic the phone is using. Both deliver the same 16 kHz PCM, so nothing else changes. In a noisy place a mic 5 cm from your mouth beats the glasses' far-field array. Needs the `phone-microphone` permission (declared in app.json).
+- **Speech-to-text hygiene.** Whisper invents words when it hears silence, and echoes any vocabulary prompt back as the "transcription". So the app sends no prompt, never sends a recording that is pure silence (it says so on the glasses instead), and pins the spoken language to English (the Spoken language setting; `auto` lets Whisper guess). Each entry on the phone page shows how long the recording was and how loud, to tell a mic problem from a recognition problem.
 - **Display rules.** The screen is 576x288 with about 10 lines of roughly 55 characters. Answers are plain text. Math symbols the font can draw (² ³ √ π ∫ ≤ →) are kept; others are rewritten (`xⁿ⁻¹` becomes `x^(n-1)`). Text is split into pages using Even's own font measurements (`@evenrealities/pretext`).
 - **Privacy.** Your voice goes to the speech-to-text service you picked (Groq or OpenAI); question text and photos go to Anthropic. Nothing else is sent anywhere.
-- **Later: speech-to-text on the phone itself.** An open model (Moonshine, via transformers.js) can run inside the app with no extra account, and works offline. Research measured 0.3–1.9 s per question on a laptop core; it needs a one-time 32–67 MB download and hasn't been tried on a phone yet.
+- **Not built: speech-to-text on the phone itself.** Every recording goes to the cloud service you picked; I have not tried running a model on the phone.
 
 ## Files
 
@@ -96,7 +97,7 @@ In the simulator, hold the touch area (or use its long-press control) to talk th
 | `src/app.ts` | Controller: hold or tap to talk, menu, conversation memory, cancelling |
 | `src/glasses.ts` | The glasses screen: one full-screen text container, paging, throttled updates |
 | `src/display.ts` | Fits text to the display: symbol cleanup, pages, the `Q:` header |
-| `src/modes.ts` | Brief, detailed, or let Claude decide? Reads clear requests and opt-outs; picks how hard Claude thinks |
+| `src/modes.ts` | Brief, detailed, or left to Claude: reads clear requests and opt-outs, and picks how hard Claude thinks |
 | `src/answer.ts` | The `{wants_steps, chart, steps, answer}` reply format: parsing (also mid-stream) and what gets shown |
 | `src/chart.ts` | Validates Claude's chart, plans the axes, draws it and cuts the PNG tiles |
 | `src/backend.ts` | The two cloud services behind one interface, plus the mock used by `?mock` |

@@ -25,36 +25,39 @@ function expectEveryPageFits(pages: string[]) {
   }
 }
 
-// The program from the first real session, as Claude first wrote it (it took 4 pages).
-const USER_CODE = `#include <stdio.h>
-#define SIZE 10
+// A sample C program (a ring buffer that keeps the last 4 readings), written the usual
+// way: 4-space indents, blank lines, each brace on its own line. Unchanged it takes 4 pages.
+const SAMPLE_QUESTION = 'Q: Write a ring buffer in C that keeps the last 4 readings.';
+const SAMPLE_CODE = `#include <stdio.h>
+#define CAP 4
 
-void findKey(int a[], int n, int key)
+int ring[CAP];
+int head = 0;
+int used = 0;
+
+void push(int value)
 {
-    int first = -1;
-    int last = -1;
-    int count = 0;
-
-    for (int i = 0; i < n; i++)
-    {
-        if (a[i] == key)
-        {
-            if (first == -1)
-                first = i;
-            last = i;
-            count++;
-        }
-    }
-
-    printf("First: %d\\n", first);
-    printf("Last: %d\\n", last);
-    printf("Count: %d\\n", count);
+    ring[(head + used) % CAP] = value;
+    if (used < CAP)
+        used++;
+    else
+        head = (head + 1) % CAP;
 }
 
 int main(void)
 {
-    int log[SIZE] = {0, 4, 0, 0, 7, 4, 1, 4, 3, 9};
-    findKey(log, SIZE, 4);
+    int readings[7] = {12, 7, 30, 4, 19, 25, 8};
+
+    for (int i = 0; i < 7; i++)
+    {
+        push(readings[i]);
+        if (used == CAP)
+        {
+            for (int k = 0; k < CAP; k++)
+                printf("%d ", ring[(head + k) % CAP]);
+            printf("\\n");
+        }
+    }
     return 0;
 }`;
 
@@ -116,36 +119,37 @@ describe('sanitize', () => {
 
 describe('compactCode', () => {
   it('lays C out for the glasses: no blank lines, "{" joins the line above, 2-space indents', () => {
-    expect(compactCode(USER_CODE)).toBe(
+    expect(compactCode(SAMPLE_CODE)).toBe(
       [
         '#include <stdio.h>',
-        '#define SIZE 10',
-        'void findKey(int a[], int n, int key) {',
-        '  int first = -1;',
-        '  int last = -1;',
-        '  int count = 0;',
-        '  for (int i = 0; i < n; i++) {',
-        '    if (a[i] == key) {',
-        '      if (first == -1)',
-        '        first = i;',
-        '      last = i;',
-        '      count++;',
-        '    }',
-        '  }',
-        '  printf("First: %d\\n", first);',
-        '  printf("Last: %d\\n", last);',
-        '  printf("Count: %d\\n", count);',
+        '#define CAP 4',
+        'int ring[CAP];',
+        'int head = 0;',
+        'int used = 0;',
+        'void push(int value) {',
+        '  ring[(head + used) % CAP] = value;',
+        '  if (used < CAP)',
+        '    used++;',
+        '  else',
+        '    head = (head + 1) % CAP;',
         '}',
         'int main(void) {',
-        '  int log[SIZE] = {0, 4, 0, 0, 7, 4, 1, 4, 3, 9};',
-        '  findKey(log, SIZE, 4);',
+        '  int readings[7] = {12, 7, 30, 4, 19, 25, 8};',
+        '  for (int i = 0; i < 7; i++) {',
+        '    push(readings[i]);',
+        '    if (used == CAP) {',
+        '      for (int k = 0; k < CAP; k++)',
+        '        printf("%d ", ring[(head + k) % CAP]);',
+        '      printf("\\n");',
+        '    }',
+        '  }',
         '  return 0;',
         '}',
       ].join('\n'),
     );
   });
 
-  it('keeps 2-space steps when a block comment (the return-code comment) is present, and pointers stay code', () => {
+  it('keeps 2-space steps when a block comment is present, and pointers stay code', () => {
     const c = [
       '/*',
       ' * returns 1 if valid, 0 if not',
@@ -213,8 +217,9 @@ describe('paginate', () => {
     expect(paginate('d/dx x² = 2x')).toEqual(['d/dx x² = 2x']);
   });
 
-  it('fits the real C program in 3 pages instead of 4, breaking only between lines and keeping every indent', () => {
-    const text = `Q: The code that I gave you, again.\nA: ${compactCode(USER_CODE)}`;
+  it('fits the sample C program in 3 pages instead of 4, breaking only between lines and keeping every indent', () => {
+    expect(paginate(`${SAMPLE_QUESTION}\nA: ${SAMPLE_CODE}`)).toHaveLength(4); // as written
+    const text = `${SAMPLE_QUESTION}\nA: ${compactCode(SAMPLE_CODE)}`;
     const pages = paginate(text);
     expect(pages).toHaveLength(3);
     expectEveryPageFits(pages);
