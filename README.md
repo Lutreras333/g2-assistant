@@ -8,6 +8,11 @@ I built it for everyday questions, study sessions and travel.
 
 **Status:** build 0.1.5 is on Even Hub beta and in use on my own G2; this repo is at 0.1.6. TypeScript, strict; 171 tests.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/flow-dark.svg">
+  <img alt="Diagram of how one spoken question travels. Left: the G2 glasses, which run none of this code. The ring or a temple (hold, speak, let go) and the microphone (16 kHz PCM frames) reach the phone over Bluetooth. Center: this web app on the phone, HTML and TypeScript inside the Even app, in seven stages. Record (src/app.ts): a silent recording is never sent. Transcribe (src/wav.ts, src/stt.ts): one WAV file goes over the internet to a speech-to-text service, Groq by default or OpenAI, and the question comes back as text. Decide (src/modes.ts): brief, detailed or left to Claude, and how hard to think. Ask (src/claude.ts): the question and mode go over the internet to the Claude API, which streams back a reply as JSON with the fields wants_steps, steps, answer and chart. Parse (src/answer.ts): the partial JSON is closed and parsed mid-stream. Page (src/display.ts): Even's font metrics, 10 lines to a page. Show (src/glasses.ts): one text container, updates throttled, sent over Bluetooth to the lens of the glasses, a 576x288 display, a page at a time. Parse, Page and Show repeat as the reply streams in." src="docs/img/flow-light.svg" width="880">
+</picture>
+
 What was interesting to build:
 
 - **A reply you can show before it is finished.** Claude answers in a small JSON shape (`wants_steps`, `steps`, `answer`, `chart`); the app closes the partial JSON and parses it mid-stream, so text appears on the lens while the reply is still arriving (`src/answer.ts`).
@@ -16,13 +21,12 @@ What was interesting to build:
 - **Deciding how much to say.** Word patterns settle the clear cases and Claude judges the rest; a labeled set of 1,262 question phrasings, written in speech-to-text style by separate Claude review passes (about 400 of them without access to the code), guards the patterns against forcing the wrong mode (`src/modes.ts`, `test/fixtures/`).
 - **Keeping speech-to-text from inventing words.** A recording under a loudness floor (RMS below about -56 dBFS: a dead or muted mic) is never sent, no vocabulary prompt goes with the audio (Whisper echoes prompts back as speech), and the phone page shows each recording's length and loudness, to tell a mic problem from a recognition problem (`src/app.ts`, `src/wav.ts`, `src/stt.ts`).
 
-## Where the code runs
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/paging-dark.svg">
+  <img alt="The sample C program in test/display.test.ts as paginate() in src/display.ts pages it, drawn as three outlines, each one 576x288 page of 10 lines of 27 px. Page 1 holds the question line (Q: Write a ring buffer in C that keeps the last 4 readings.) and the first nine lines of the answer, and its last line ends with the page number 1/3 and a down arrow. Page 2 holds the next ten lines and ends with 2/3 and a down arrow. Page 3 holds the last five lines and ends with 3/3. Every page breaks between lines and every indent is kept. A table gives the counts: as written, 33 lines and 4 pages; laid out by compactCode(), 25 lines and 3 pages." src="docs/img/paging-light.svg" width="880">
+</picture>
 
-```
-G2 glasses  <-- Bluetooth -->  your phone: Even app  <-- phone's internet -->  speech-to-text (Groq) + Claude API
-(display, mic,                 runs THIS web app
- ring/touch input)             (HTML + TypeScript)
-```
+## Where the code runs
 
 - **The glasses don't run any of this code.** They show text, record audio, and send taps and long-presses.
 - **The app runs on your phone, inside the Even app**, as a small web page. Through Even's SDK it draws text on the glasses, opens the glasses mic, and receives ring and temple input.
